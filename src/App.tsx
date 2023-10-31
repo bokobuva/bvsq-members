@@ -1,34 +1,47 @@
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import { useState } from "react";
+import { ReactNode } from "react";
+import { ChakraProvider, extendTheme } from "@chakra-ui/react";
+import colors from "./theme/colors.js"
+import icons from "./theme/icons.js"
+import ProtectedPageLayout from "./Protected/ProtectedPageLayout/ProtectedPageLayout.js";
+import MyProfile from "./MyProfile/MyProfile.js";
 import "./App.css";
 
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+
+const theme = extendTheme({
+  colors,
+  icons
+})
+
+
+export type LoggedUserProps = {
+  email: string,
+  emailVerified?: boolean,
+  id: string,
+  image?: string | null,
+  name: string,
+  password: string,
+  role: string
+  dateJoined?: string
+  gamesPlayed?: number,
+  teamName?: string
+  teamEmblem?: string
+  level?: number
+  experience?: number
+}
+
+
 const App: React.FC = () => {
-  const [count, setCount] = useState<number>(0);
 
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+      <ChakraProvider theme={theme}>
+        <Router>
+          <Routes>
+            <Route index path="/auth/my-profile" element={<ProtectedPageLayout children={<MyProfile />}/>} />
+            <Route path="/auth/account-settings" element={<ProtectedPageLayout children={<MyProfile />}/>} />
+          </Routes>
+        </Router>
+      </ChakraProvider>
   );
 };
 

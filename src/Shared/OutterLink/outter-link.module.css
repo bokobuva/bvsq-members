@@ -1,0 +1,10 @@
+.customLink svg {
+  display: inline;
+}
+
+@media (min-with: 769px) {
+  .customLink:not(:last-child) {
+    margin-left: 2.5rem;
+    margin-right: 0.75rem;
+  }
+}
