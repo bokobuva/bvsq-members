@@ -3,19 +3,17 @@ import { useLocation } from 'react-router-dom'
 import { Link } from "react-router-dom"
 
 type NavItemProps = {
-  key: string
   name: string,
   to: string
 }
 
-const NavItem = ({ key, name, to }: NavItemProps) => {
+const NavItem = ({ name, to }: NavItemProps) => {
   const location = useLocation()
   const pathname = location.pathname
   const isActive = pathname === to
 
   return (
     <Box
-      key={key}
       as={Link}
       to={to}
       >

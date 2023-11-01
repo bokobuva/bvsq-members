@@ -1,9 +1,9 @@
+import { ReactNode } from 'react'
 import { Box } from '@chakra-ui/react'
 import ProtectedPageDrawer from '../ProtectedPageDrawer/ProtectedPageDrawer'
 import ProtectedPageFooter from '../ProtectedPageFooter/ProtectedPageFooter'
 import ProtectedPageHeader from '../ProtectedPageHeader/ProtectedPageHeader'
 import { useDisclosure } from '@chakra-ui/react'
-import { ChildrenProps } from '../../App'
 import USER from "../../Shared/MemberInfoSection/MemberInfoSection"
 
 const STYLES = {
@@ -34,6 +34,10 @@ const STYLES = {
     },    
     
   },
+}
+
+type ChildrenProps = {
+  children: ReactNode
 }
 
 

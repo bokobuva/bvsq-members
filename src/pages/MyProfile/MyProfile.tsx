@@ -1,4 +1,4 @@
-import ProfilePage from '../Shared/ProfilePage/ProfilePage'
+import ProfilePage from '../../components/ProfilePage/ProfilePage'
 
 
 const MyProfile = () => {

@@ -1,7 +1,7 @@
 import { Box, Text, SimpleGrid, Flex, Heading, Grid, GridItem, Progress } from '@chakra-ui/react'
 import { Image } from '@chakra-ui/react';
 import ProtectedPageSection from '../ProtectedPageSection/ProtectedPageSection';
-import Logo2 from "../../../public/static/logo.png"
+import Logo from "../../../static/logo.png"
 import DefaultButton from '../DefaultButton/DefaultButton';
 import ProfileImage from '../ProfileImage/ProfileImage';
 import { ProfilePageProps } from '../../ProfilePage/ProfilePage';
@@ -114,9 +114,9 @@ const MemberInfoSection = ({ isMyprofile }: ProfilePageProps) => {
                       {USER.teamName ?? "Alpha company"}
                     </Text>
                       <Image 
-                        width={50}
-                        height={50}
-                        src={USER.teamEmblem ?? Logo2} 
+                        htmlWidth={50}
+                        htmlHeight={50}
+                        src={USER.teamEmblem ?? Logo} 
                         alt="Teams' emblem"
                       />
                     </Box>

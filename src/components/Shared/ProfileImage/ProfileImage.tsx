@@ -1,6 +1,6 @@
 import { Box } from '@chakra-ui/react'
 import { Image } from '@chakra-ui/react'
-import AvatarImage from "../../../public/static/avatar.jpg"
+import AvatarImage from "../../../static/avatar.jpg"
 
 const STYLES = {
   profileImageWrapperBW: {

@@ -12,8 +12,8 @@ import {
   Divider 
 } from '@chakra-ui/react'
 import { Link } from "react-router-dom"
-import AvatarImage from "../../../public/static/avatar.jpg"
-import { LoggedUserProps } from '../../App';
+import AvatarImage from "../../../static/avatar.jpg"
+import { LoggedUserProps } from '../../../App'
 
 const STYLES = {
   avatarStyles:{

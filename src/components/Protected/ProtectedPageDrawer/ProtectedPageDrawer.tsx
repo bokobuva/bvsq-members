@@ -6,10 +6,10 @@ import {
   Divider,
   VStack,
 } from '@chakra-ui/react'
-import smokeBackground from '../../../public/static/smoke.jpg'
+import smokeBackground from '../../../static/smoke.jpg'
 import { Link } from "react-router-dom"
 import { Image } from '@chakra-ui/react'
-import Logo from "../../../public/static/logo.png"
+import Logo from "../../../static/logo.png"
 import NavItem from '../ProtectedPageHeader/NavItem'
 
 type SidebarContentProps = {

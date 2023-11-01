@@ -1,9 +1,8 @@
-import { ReactNode } from "react";
 import { ChakraProvider, extendTheme } from "@chakra-ui/react";
 import colors from "./theme/colors.js"
 import icons from "./theme/icons.js"
-import ProtectedPageLayout from "./Protected/ProtectedPageLayout/ProtectedPageLayout.js";
-import MyProfile from "./MyProfile/MyProfile.js";
+import ProtectedPageLayout from "./components/Protected/ProtectedPageLayout/ProtectedPageLayout";
+import MyProfile from "./pages/MyProfile/MyProfile.js";
 import "./App.css";
 
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
