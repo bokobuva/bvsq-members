@@ -42,8 +42,6 @@ const STYLES = {
 const AvatarComponent = (props: LoggedUserProps) => {
   const [isOpenDropDown, setIsOpenDropDown] = useBoolean()
 
-  console.log("propsAvatar", props)
-
   return (
     <Menu >
       <Wrap as={MenuButton}>
