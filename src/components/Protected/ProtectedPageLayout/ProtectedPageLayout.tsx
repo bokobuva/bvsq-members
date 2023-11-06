@@ -4,7 +4,7 @@ import ProtectedPageDrawer from '../ProtectedPageDrawer/ProtectedPageDrawer'
 import ProtectedPageFooter from '../ProtectedPageFooter/ProtectedPageFooter'
 import ProtectedPageHeader from '../ProtectedPageHeader/ProtectedPageHeader'
 import { useDisclosure } from '@chakra-ui/react'
-import USER from "../../Shared/MemberInfoSection/MemberInfoSection"
+import { USER } from '../../../mock/dummyData'
 
 const STYLES = {
   mainWrapper: {
@@ -36,7 +36,7 @@ const STYLES = {
   },
 }
 
-type ChildrenProps = {
+interface ChildrenProps {
   children: ReactNode
 }
 
@@ -46,18 +46,18 @@ const ProtectedPageLayout = ({ children }: ChildrenProps) => {
   const {isOpen, onOpen, onClose} = useDisclosure()
 
   return (
-      <Box width="100vw">
-        <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
-        <Box sx={STYLES.mainWrapper}>
-          <ProtectedPageHeader onOpen={onOpen} loggedUser={USER}/>
-          <Box paddingTop='4rem' >
-            <Box as='main' sx={STYLES.boxWrapper}>
-              {children}
-            </Box>
+    <Box width="100vw">
+      <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
+      <Box sx={STYLES.mainWrapper}>
+        <ProtectedPageHeader onOpen={onOpen} loggedUserData={USER}/>
+        <Box paddingTop='4rem'>
+          <Box as='main' sx={STYLES.boxWrapper}>
+            {children}
           </Box>
-          <ProtectedPageFooter />
         </Box>
+        <ProtectedPageFooter />
       </Box>
+    </Box>
   )
 }
 

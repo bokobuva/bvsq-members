@@ -11,17 +11,19 @@ const STYLES = {
   }
 }
 
-type DefaultButtonProps = {
+interface DefaultButtonProps {
   onClick?: () => void
   children: ReactNode
   sx?: {}
   props?: {}
   bg?: string
+  type?: "button" | "submit" | "reset" | undefined
 }
 
-const DefaultButton = ({ onClick, children, sx, ...props }: DefaultButtonProps) => {
+const DefaultButton = ({ onClick, children, sx, type, ...props }: DefaultButtonProps) => {
+
   return (
-    <Button sx={{ ...STYLES.button, ...sx }} {...props} as={'button'} onClick={onClick}>{children}</Button>
+    <Button sx={{ ...STYLES.button, ...sx }} {...props} as={'button'} onClick={onClick} type={type} >{children}</Button>
   )
 }
 

@@ -2,7 +2,7 @@ import { Box, Flex } from '@chakra-ui/react'
 import { useLocation } from 'react-router-dom'
 import { Link } from "react-router-dom"
 
-type NavItemProps = {
+interface NavItemProps {
   name: string,
   to: string
 }

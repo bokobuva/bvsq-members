@@ -10,7 +10,7 @@ const STYLES = {
     }
   },
 }
-type MobileNavItemProps = {
+interface MobileNavItemProps {
   onOpen: () => void
 }
 

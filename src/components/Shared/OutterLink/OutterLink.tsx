@@ -1,7 +1,7 @@
-import { YouTubeIcon, InstagramIcon } from "../../../Utils/icons"
+import { YouTubeIcon, InstagramIcon } from "../../../utils/icons"
 import styles from "./outter-link.module.css"
 
-type OutterLinkProps = {
+interface OutterLinkProps {
   name: string,
   link: string,
   style?: {  },

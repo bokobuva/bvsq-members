@@ -1,7 +1,7 @@
 import { Heading, Box } from "@chakra-ui/react"
 import AvatarComponent from '../Avatar/AvatarComponent';
 import MobileNavItem from './MobileNavItem';
-import { LoggedUserProps } from "../../App";
+import { LoggedUserProps } from "../../../utils/types";
 
 const STYLES = { 
   headerStyles: {
@@ -39,14 +39,16 @@ const STYLES = {
   }
 }
 
-type HeaderProps = {
+interface HeaderProps {
   onOpen: () => void,
-  loggedUser: LoggedUserProps
+  loggedUserData: LoggedUserProps
 }
 
 
-const ProtectedPageHeader = ({ onOpen, loggedUser }: HeaderProps) => {
+const ProtectedPageHeader = ({ onOpen, loggedUserData }: HeaderProps) => {
   
+  const { user } = loggedUserData
+
   return (
     <>
       <Box sx={STYLES.headerStyles}>
@@ -58,7 +60,7 @@ const ProtectedPageHeader = ({ onOpen, loggedUser }: HeaderProps) => {
         </Heading>
 
         
-        <AvatarComponent user={loggedUser}/>
+        <AvatarComponent user={user}/>
       </Box>
     </>
   )

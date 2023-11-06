@@ -13,7 +13,7 @@ import {
 } from '@chakra-ui/react'
 import { Link } from "react-router-dom"
 import AvatarImage from "../../../static/avatar.jpg"
-import { LoggedUserProps } from '../../../App'
+import { LoggedUserProps } from '../../../utils/types'
 
 const STYLES = {
   avatarStyles:{
@@ -38,15 +38,18 @@ const STYLES = {
   }
 }
 
+
 const AvatarComponent = (props: LoggedUserProps) => {
   const [isOpenDropDown, setIsOpenDropDown] = useBoolean()
+
+  console.log("propsAvatar", props)
 
   return (
     <Menu >
       <Wrap as={MenuButton}>
         <WrapItem>
           <Avatar
-            src={props.image ?? AvatarImage}
+            src={props.user.image ?? AvatarImage}
             // sx={!props.image && STYLES.avatarStyles}
             _hover={{cursor: "pointer"}}
             onClick={setIsOpenDropDown.toggle}
@@ -57,7 +60,7 @@ const AvatarComponent = (props: LoggedUserProps) => {
       <MenuList sx={STYLES.menuListStyles}>
         <MenuItem sx={STYLES.menuItemStyles}>
           <Text size="sm" fontWeight="bold" fontSize="1.25rem">
-            {props.name}
+            {props.user.name}
           </Text>
         </MenuItem>
         <Divider />

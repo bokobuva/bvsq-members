@@ -4,7 +4,8 @@ import ProtectedPageSection from '../ProtectedPageSection/ProtectedPageSection';
 import Logo from "../../../static/logo.png"
 import DefaultButton from '../DefaultButton/DefaultButton';
 import ProfileImage from '../ProfileImage/ProfileImage';
-import { ProfilePageProps } from '../../ProfilePage/ProfilePage';
+import { ProfilePageProps } from '../../../utils/types';
+import { USER } from "../../../mock/dummyData"
 
 const generateStyles = () => ({
   simpleGridStyles: {
@@ -35,24 +36,12 @@ const generateStyles = () => ({
   }
 })
 
-export const USER = {
-  email : "username_1@email.com",
-  emailVerified: null,
-  id: "clmgpef4e000cv2zopx3d78ij",
-  image: null,
-  name: "User",
-  password: "$2b$10$VFRVTQb0riCuECOx7dC4RuxGu45W8NRZVeXt11AHP9QU5YSR.24Ua",
-  role:"user",
-  dateJoined: null,
-  gamesPlayed: null,
-  teamName: null,
-  teamEmblem: null,
-  level: null,
-  experience: null,
-}
+
 
 const MemberInfoSection = ({ isMyprofile }: ProfilePageProps) => {
   const STYLES = generateStyles()
+
+  const { user } = USER
 
   return (
     <>
@@ -60,7 +49,7 @@ const MemberInfoSection = ({ isMyprofile }: ProfilePageProps) => {
         <Flex direction={{base: "column", lg: "row"}} alignItems="flex-end" pb="1rem" mb="1rem">
 
           {/* profile picture*/}
-          <ProfileImage image={USER.image}/>
+          <ProfileImage image={user.image}/>
 
           <Box w="100%" pl={{base: 0, lg: "2rem"}}>
             <SimpleGrid columns={{base: 1, sm: 1, md:1, lg: 1}} spacing={4} sx={STYLES.simpleGridStyles}>
@@ -68,14 +57,14 @@ const MemberInfoSection = ({ isMyprofile }: ProfilePageProps) => {
               {/* player's basic info*/}
               <Box sx={STYLES.dataBoxStyles} w="-moz-fit-content"> 
                 <Heading variant="h2">
-                  {USER.name}
+                  {user.name}
                 </Heading>
                 <Flex direction={{base: "column", sm: "row",  md: "row"}} >
                   <Text as="p">
                     <Text as="span" mr="0.5rem">
                       Joined at: 
                     </Text>
-                    {USER.dateJoined ?? new Date().toLocaleDateString()} 
+                    {user.dateJoined ?? new Date().toLocaleDateString()} 
                   </Text>
                 </Flex>
               </Box>
@@ -100,23 +89,23 @@ const MemberInfoSection = ({ isMyprofile }: ProfilePageProps) => {
                   >
                     <Box textAlign="center">
                       <Text as="p">
-                        {USER.gamesPlayed ?? 0} 
+                        {user.gamesPlayed ?? 0} 
                       </Text>
                       <Text as="span" mr="0.5rem">
                           Games played 
                         </Text>
                     </Box>
-                    <Box  sx={{
+                    <Box sx={{
                       textAlign:"center",
                       "& img":{margin: "0 auto"}
                     }}>
                     <Text as="p" display="inline-block" >
-                      {USER.teamName ?? "Alpha company"}
+                      {user.teamName ?? "Alpha company"}
                     </Text>
                       <Image 
                         htmlWidth={50}
                         htmlHeight={50}
-                        src={USER.teamEmblem ?? Logo} 
+                        src={user.teamEmblem ?? Logo} 
                         alt="Teams' emblem"
                       />
                     </Box>
@@ -133,16 +122,16 @@ const MemberInfoSection = ({ isMyprofile }: ProfilePageProps) => {
                           <Text as="span" mr="0.5rem">
                             Lvl: 
                           </Text>
-                          {USER.level ?? 0}
+                          {user.level ?? 0}
                         </Text>
                         <Text as="p">
                           <Text as="span" mr="0.5rem">
                             Exp: 
                           </Text>
-                          {USER.experience ?? 0}
+                          {user.experience ?? 0}
                         </Text>
                       </Flex>
-                      <Progress borderRadius="0.25rem" colorScheme="main.customGrey" height="0.5rem" value={USER.level ?? 70}/>
+                      <Progress borderRadius="0.25rem" colorScheme="main.customGrey" height="0.5rem" value={user.level ?? 70}/>
                     </Box>
                   </GridItem>
                 </Grid>

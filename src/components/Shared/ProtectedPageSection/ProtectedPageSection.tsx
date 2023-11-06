@@ -18,7 +18,7 @@ const generateStyles = () => ({
   },
 })
 
-export type ProtectedPageSectionProps = {
+interface ProtectedPageSectionProps {
   children?: ReactNode,
   sx?: {}
 }

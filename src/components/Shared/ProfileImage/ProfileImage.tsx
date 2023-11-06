@@ -36,18 +36,18 @@ const STYLES = {
   },
 }
 
-type ProfileImageProps = {
-  image?: string | null
+interface ProfileImageProps {
+  image: string | null
 }
 
-const ProfileImage = (props: ProfileImageProps) => {
+const ProfileImage = ( { image }: ProfileImageProps) => {
   return (
     <Box w="-moz-fit-content" margin={{base: "0 auto 1rem auto", lg: "0"}}> 
-      <Box sx={props.image ? STYLES.profileImageWrapperColor : STYLES.profileImageWrapperBW}>
+      <Box sx={image ? STYLES.profileImageWrapperColor : STYLES.profileImageWrapperBW}>
         <Image 
           width={250}
           height={250}
-          src={props.image || AvatarImage}
+          src={image || AvatarImage}
           alt="Player's profile image"
         />
       </Box>

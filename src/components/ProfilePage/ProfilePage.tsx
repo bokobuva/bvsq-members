@@ -1,9 +1,6 @@
 import MemberInfoSection from '../Shared/MemberInfoSection/MemberInfoSection'
 import ProtectedPageSection from '../Shared/ProtectedPageSection/ProtectedPageSection'
-
-export type ProfilePageProps = {
-  isMyprofile: boolean
-}
+import { ProfilePageProps } from '../../utils/types'
 
 const ProfilePageContent = (props: ProfilePageProps) => {
   return (

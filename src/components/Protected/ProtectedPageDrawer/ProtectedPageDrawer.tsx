@@ -12,16 +12,17 @@ import { Image } from '@chakra-ui/react'
 import Logo from "../../../static/logo.png"
 import NavItem from '../ProtectedPageHeader/NavItem'
 
-type SidebarContentProps = {
+interface SidebarContentProps {
   onClose: () => void,
   display?: {}
   bg?: string
 }
 
-type ProtectedPageDrawerProps = {
+interface ProtectedPageDrawerProps {
   isOpen: boolean,
   onClose: () => void,
 }
+
 export default function ProtectedPageDrawer({ isOpen, onClose }: ProtectedPageDrawerProps) {
 
   return (
