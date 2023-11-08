@@ -6,7 +6,6 @@ const STYLES = {
     height: "50px",
     width: "100%",
     position: "static",
-    right: 0,
     backgroundColor: 'main.darkGrey',
     alignItems: "center",
     justifyContent: "space-between",

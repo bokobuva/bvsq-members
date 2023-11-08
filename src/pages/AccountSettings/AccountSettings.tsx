@@ -12,8 +12,6 @@ import AvatarImageComponent from '../../components/AvatarImageComponent/AvatarIm
 import ProfileImage from '../../components/Shared/ProfileImage/ProfileImage';
 import { USER }  from "../../mock/dummyData"
 
-
-
 const STYLES = {
   root:{
     "& .chakra-form-control":{
@@ -59,7 +57,6 @@ interface SubmitProps {
   password: string | null,
   confirmPassword: string | null,
 }
-
 
 const AccountSettings = () => {
   const [profileImg, setProfileImg] = useState<string | null>(USER.image)

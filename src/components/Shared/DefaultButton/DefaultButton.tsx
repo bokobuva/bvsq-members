@@ -5,7 +5,6 @@ const STYLES = {
   button: {
     '&:hover': {
       backgroundColor: 'main.armyGreenLight',
-      // color: 'main.armyGreen',
       cursor: 'pointer'
     }
   }

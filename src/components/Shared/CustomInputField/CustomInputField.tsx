@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { FormControl, Input, InputGroup, InputLeftAddon, Text, Textarea, InputRightElement, IconButton, Icon } from "@chakra-ui/react";
 import { WarningIcon, ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
-// import { FieldValues, UseFormRegister } from "react-hook-form";
 
 const STYLES = {
   contactFormInputStyles: {
@@ -24,7 +23,6 @@ const STYLES = {
       margin: "0 0.25rem 0.25rem 0",
     }
   },
-
   checkoutFormInputStyles:{
     '& input, & textarea': {
       backgroundColor: "rgba(211, 211, 211, 0.6)"
@@ -33,8 +31,6 @@ const STYLES = {
 }
 
 type fieldNameEnum = "password" | "confirmPassword" | "email" | "textArea" | "number"
-
-
 interface InputFieldProps {
   fieldName: fieldNameEnum,
   placeHolder: string,
@@ -44,7 +40,6 @@ interface InputFieldProps {
   fromContact?: boolean,
   noMb?: boolean
 }
-
 
 const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, type, register, errors, fromContact, noMb }) => {
 

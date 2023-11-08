@@ -6,7 +6,7 @@ import DefaultButton from '../DefaultButton/DefaultButton';
 import ProfileImage from '../ProfileImage/ProfileImage';
 import { ProfilePageProps } from '../../../utils/types';
 
-const generateStyles = () => ({
+const STYLES = {
   simpleGridStyles: {
     width: "100%"
   },
@@ -33,12 +33,11 @@ const generateStyles = () => ({
       backgroundColor: "#7A7A7A"
     }
   }
-})
+}
 
 
 
 const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
-  const STYLES = generateStyles()
 
   return (
     <ProtectedPageSection>
