@@ -47,7 +47,7 @@ const AvatarComponent = (props: LoggedUserProps) => {
       <Wrap as={MenuButton}>
         <WrapItem>
           <Avatar
-            src={props.user.image ?? AvatarImage}
+            src={props.image ?? AvatarImage}
             // sx={!props.image && STYLES.avatarStyles}
             _hover={{cursor: "pointer"}}
             onClick={setIsOpenDropDown.toggle}
@@ -58,7 +58,7 @@ const AvatarComponent = (props: LoggedUserProps) => {
       <MenuList sx={STYLES.menuListStyles}>
         <MenuItem sx={STYLES.menuItemStyles}>
           <Text size="sm" fontWeight="bold" fontSize="1.25rem">
-            {props.user.name}
+            {props.name}
           </Text>
         </MenuItem>
         <Divider />

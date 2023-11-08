@@ -4,12 +4,14 @@ import OutterLink from '../../Shared/OutterLink/OutterLink'
 const STYLES = {
   footerMainStyles:{
     height: "50px",
+    width: "100%",
+    position: "static",
+    right: 0,
     backgroundColor: 'main.darkGrey',
     alignItems: "center",
     justifyContent: "space-between",
     color: "white",
-    paddingLeft: "1rem",
-    paddingRight: "1rem",
+    paddings: "0 1rem",
     "& p": {
       display: "none",
     },
@@ -19,7 +21,7 @@ const STYLES = {
       "& p":{
         display: "inline-block",
       }
-    }
+    },
   }
 }
 

@@ -46,8 +46,6 @@ interface HeaderProps {
 
 
 const ProtectedPageHeader = ({ onOpen, loggedUserData }: HeaderProps) => {
-  
-  const { user } = loggedUserData
 
   return (
     <>
@@ -60,7 +58,7 @@ const ProtectedPageHeader = ({ onOpen, loggedUserData }: HeaderProps) => {
         </Heading>
 
         
-        <AvatarComponent user={user}/>
+        <AvatarComponent {...loggedUserData}/>
       </Box>
     </>
   )

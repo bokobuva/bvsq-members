@@ -1,9 +1,13 @@
-import ProfilePage from '../../components/ProfilePage/ProfilePage'
-
+import MemberInfoSection from "../../components/Shared/MemberInfoSection/MemberInfoSection"
+import ProtectedPageSection from "../../components/Shared/ProtectedPageSection/ProtectedPageSection"
+import { USER } from "../../mock/dummyData"
 
 const MyProfile = () => {
   return (
-    <ProfilePage isMyprofile={true}/>
+    <>
+      <MemberInfoSection isMyProfile={true} user={USER}/>
+      <ProtectedPageSection />
+    </>
   )
 }
 

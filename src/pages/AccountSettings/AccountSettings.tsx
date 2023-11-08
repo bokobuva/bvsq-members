@@ -10,6 +10,7 @@ import DefaultButton from '../../components/Shared/DefaultButton/DefaultButton';
 import { Link } from 'react-router-dom';
 import AvatarImageComponent from '../../components/AvatarImageComponent/AvatarImageComponent';
 import ProfileImage from '../../components/Shared/ProfileImage/ProfileImage';
+import { USER }  from "../../mock/dummyData"
 
 
 
@@ -61,7 +62,7 @@ interface SubmitProps {
 
 
 const AccountSettings = () => {
-  const [profileImg, setProfileImg] = useState<string | null>(null)
+  const [profileImg, setProfileImg] = useState<string | null>(USER.image)
   const { isOpen, onOpen, onClose } = useDisclosure()
 
   const validationSchema = Yup.object({
@@ -102,7 +103,7 @@ const AccountSettings = () => {
   return (
     <ProtectedPageSection>
       <Box py="4">
-        <Heading size='md' color="main.lightGrey" >
+        <Heading size='md'>
           Account Settings
         </Heading>
       </Box>
@@ -119,7 +120,7 @@ const AccountSettings = () => {
             <GridItem colSpan={{base: 3, md: 1}} pr={{base: 0, md: "0.5rem"}} mb={{base :"1.5rem", md: 0}}>
               {/* displaying current profile image */}
               <Box sx={{width: "fit-content", margin: "0 auto"}}>
-                <ProfileImage image={profileImg} />
+                <ProfileImage image={profileImg} fromMembers={false}/>
                 <DefaultButton bg='orange.600' onClick={onOpen}>Change Profile Image</DefaultButton>
               </Box>
 

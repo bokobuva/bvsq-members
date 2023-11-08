@@ -14,7 +14,7 @@ import NavItem from '../ProtectedPageHeader/NavItem'
 
 interface SidebarContentProps {
   onClose: () => void,
-  display?: {}
+  display?: object
   bg?: string
 }
 
@@ -27,7 +27,11 @@ export default function ProtectedPageDrawer({ isOpen, onClose }: ProtectedPageDr
 
   return (
     <Box minH="100vh" width="fit-content" position="fixed" >
-      <SidebarContent onClose={() => onClose} display={{ base: 'none', md: 'block' }} bg="main.darkGrey"/>
+      <SidebarContent 
+        onClose={onClose} 
+        display={{ base: 'none', md: 'block' }} 
+        bg="main.darkGrey"
+      />
       <Drawer
         isOpen={isOpen}
         placement="left"
@@ -44,7 +48,7 @@ export default function ProtectedPageDrawer({ isOpen, onClose }: ProtectedPageDr
   )
 }
 
-const SidebarContent = ({ onClose }: SidebarContentProps) => {
+const SidebarContent = ({ onClose, bg, display }: SidebarContentProps) => {
   const STYLES = {
     dimmedDiv: {
       backgroundImage: `url(${smokeBackground})`,
@@ -68,14 +72,15 @@ const SidebarContent = ({ onClose }: SidebarContentProps) => {
     // The following two arrays represent the routes towards the corresponding public and the pages with authorized access
     const PrivateRoutes = [
       { name: 'My Profile', href: '/auth/my-profile' },
-      { name: 'Account Settings', href: '/auth/account-settings'  },
+      { name: 'Account Settings', href: '/auth/account-settings' },
+      { name: 'Members', href: '/auth/members' },
     ]
     const PublicRoutes = [
       { name: 'Gallery', href: '/gallery' },
-      { name: 'News', href: '/news'  },
-      { name: 'Shop', href: '/shop'  },
-      { name: 'Contact', href: '/#contact'  },
-      { name: 'Shopping cart', href: 'cart'  },
+      { name: 'News', href: '/news' },
+      { name: 'Shop', href: '/shop' },
+      { name: 'Contact', href: '/#contact' },
+      { name: 'Shopping cart', href: 'cart' },
     ]
 
   return (
@@ -83,9 +88,12 @@ const SidebarContent = ({ onClose }: SidebarContentProps) => {
       w={{ base: 'full', md: "220px"}}
       pos="fixed"
       h="full"
-      // {...rest}
-      sx={STYLES.dimmedDiv} py="1.5rem"
-      >
+      sx={STYLES.dimmedDiv} 
+      py="1.5rem"
+      bg={bg}
+      display={display}
+      as="nav"
+    >
       <Box>
         <Box color="main.lightGrey">
           <CloseButton display={{ base: 'flex', md: 'none' }} onClick={onClose} color="whiteAlpha.900" />
@@ -99,9 +107,6 @@ const SidebarContent = ({ onClose }: SidebarContentProps) => {
           </Box>
           <Box>
             {PrivateRoutes.map((link) => (
-              // <NavItem  key={link.name} name={link.name} to={link.href}>
-              //   {link.name}
-              // </NavItem>
               <NavItem  key={link.name} name={link.name} to={link.href} />
             ))}
           </Box>
