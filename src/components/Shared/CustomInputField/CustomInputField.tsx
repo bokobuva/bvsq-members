@@ -32,15 +32,14 @@ const STYLES = {
   }
 }
 
-type fieldTypeEnum = "password" | "confirmPassword" | "email" | "textArea" | "number"
+type fieldNameEnum = "password" | "confirmPassword" | "email" | "textArea" | "number"
 
 
 interface InputFieldProps {
-  fieldName: fieldTypeEnum,
+  fieldName: fieldNameEnum,
   placeHolder: string,
   type?: string,
-  // register: (fieldName: fieldTypeEnum) => UseFormRegister<FieldValues>,
-  register: (fieldName: fieldTypeEnum) => object,
+  register: (fieldName: fieldNameEnum) => object,
   errors: any,
   fromContact?: boolean,
   noMb?: boolean
