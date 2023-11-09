@@ -31,3 +31,15 @@ export interface ProfilePageProps {
   isMyProfile: boolean
   user: MemberProps | undefined
 }
+
+export interface LoginToServerProps {
+  email: string,
+  password: string
+}
+
+
+// export interface ContextProps {
+//   handleLogin: (arg: LoginToServerProps) => object
+//   handleLogout: () => object
+//   handleGetSession: () => object
+// }

@@ -21,12 +21,13 @@ const SECTION_STYLES = {
 interface ProtectedPageSectionProps {
   children?: ReactNode,
   sx?: {}
+  rest?: object
 }
 
-const ProtectedPageSection = ( { children, sx }: ProtectedPageSectionProps ) => {
+const ProtectedPageSection = ( { children, sx, rest }: ProtectedPageSectionProps ) => {
 
   return (
-    <Box as='section' sx={{...SECTION_STYLES, ...sx}}>
+    <Box as='section' sx={{...SECTION_STYLES, ...sx}} {...rest}>
       <Box>
         {children}
       </Box>

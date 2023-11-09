@@ -55,7 +55,7 @@ const STYLES = {
 interface SubmitProps {
   email: string | null,
   password: string | null,
-  confirmPassword: string | null,
+  newPassword: string | null,
 }
 
 const AccountSettings = () => {
@@ -76,9 +76,15 @@ const AccountSettings = () => {
       .max(24, "Password should not be longer than 24 characters")
       .matches(passwordRegex, "Password should consist of atleast: one capital letter, one lowercase letter, a number and a special character")
       .nullable(),
-    confirmPassword: Yup.string()
+    newPassword: Yup.string()
+      .required("Password is required")
+      .min(8, "Password should be atleast 8 characters long")
+      .max(24, "Password should not be longer than 24 characters")
+      .matches(passwordRegex, "Password should consist of atleast: one capital letter, one lowercase letter, a number and a special character")
+      .nullable(),
+    confirmNewPassword: Yup.string()
       .required("You need to confirm your password")
-      .oneOf([Yup.ref("password"), ""], "Passwords don't match")
+      .oneOf([Yup.ref("newPassword"), ""], "Passwords don't match")
       .nullable(),
   })
 

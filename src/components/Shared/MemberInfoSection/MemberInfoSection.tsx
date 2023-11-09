@@ -32,7 +32,8 @@ const STYLES = {
     "& div[role='progressbar']":{
       backgroundColor: "#7A7A7A"
     }
-  }
+  },
+
 }
 
 
@@ -40,13 +41,26 @@ const STYLES = {
 const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
 
   return (
-    <ProtectedPageSection>
-      <Flex direction={{base: "column", lg: "row"}} alignItems="flex-end" pb="1rem" mb="1rem">
+    <ProtectedPageSection
+      // sx={{
+      //   display: "flex",
+      //   flexDirection: "column",
+      //   alignItems:"flex-end",
+      //   "@media(min-width: 992px)":{
+      //     flexDirection: "row",
+      //     // width: "100%",
+      //   }
+      // }}
+    >
+      <Flex direction={{base: "column", lg: "row"}} alignItems="flex-end" 
+        pb="1rem" 
+        mb="1rem"
+      >
 
         {/* profile picture*/}
         <ProfileImage image={user?.image} fromMembers={false}/>
 
-        <Box w="100%" pl={{base: 0, lg: "2rem"}}>
+        <Box  w="100%" pl={{base: 0, lg: "2rem"}}>
           <SimpleGrid columns={{base: 1, sm: 1, md:1, lg: 1}} spacing={4} sx={STYLES.simpleGridStyles}>
 
             {/* player's basic info*/}
@@ -135,7 +149,7 @@ const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
         </Box>
       </Flex>
       {isMyProfile && 
-        <SimpleGrid columns={{base:1, sm: 2}} spacing={2} maxWidth="400px" ml="auto">
+        <SimpleGrid columns={{base:1, sm: 2}} spacing={2} maxWidth="400px" ml="auto" mt="1rem">
           <DefaultButton bg='main.armyGreen'>REQUEST XP</DefaultButton>
           <DefaultButton bg='orange.600'>REQUEST PROMOTION</DefaultButton>
         </SimpleGrid>

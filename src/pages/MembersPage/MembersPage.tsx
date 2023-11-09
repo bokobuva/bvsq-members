@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { AxiosResponse } from "axios"
+import axios, { AxiosResponse } from "axios"
 import ProtectedPageSection from "../../components/Shared/ProtectedPageSection/ProtectedPageSection"
 import { Box, Heading, SimpleGrid } from "@chakra-ui/react"
 import { MemberProps } from "../../utils/types"
@@ -7,7 +7,6 @@ import { Members } from "../../mock/dummyData"
 import MemberCard from "./MemberCard"
 
 const MembersPage = () => {
-
   const [membersData, setMembersData] = useState<MemberProps[]>([]) 
 
   const handleFetchMembersData = async (data: MemberProps[]): Promise<void> => {

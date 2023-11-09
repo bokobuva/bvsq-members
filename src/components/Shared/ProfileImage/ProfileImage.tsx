@@ -29,11 +29,14 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
   }
 
   return (
-    <Box w="-moz-fit-content" margin={{base: "0 auto 1rem auto", lg: "0"}}> 
+    <Box w="-moz-fit-content" 
+      margin={fromMembers ? "0 auto" : {base: "0 auto 1rem auto", lg: "0"}} 
+      flexGrow={fromMembers ? 0 : 1}
+    > 
       <Box sx={STYLES.mainStyles}>
         <Image 
-          width={fromMembers ? 225 : 250}
-          height={fromMembers ? 225 : 250}
+          htmlWidth={fromMembers ? 225 : 250}
+          htmlHeight="auto"
           src={image || AvatarImage}
           alt="Player's profile image"
         />

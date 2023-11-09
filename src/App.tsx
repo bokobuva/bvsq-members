@@ -8,7 +8,7 @@ import MyProfile from "./pages/MyProfile/MyProfile.js";
 import AccountSettings from "./pages/AccountSettings/AccountSettings.js";
 import MembersPage from "./pages/MembersPage/MembersPage.js";
 import MemberProfilePage from "./pages/MemberProfilePage/MemberProfilePage.js";
-
+import { ContextProvider } from "./context/ContextProvider.js";
 
 const theme = extendTheme({
   colors,
@@ -17,17 +17,19 @@ const theme = extendTheme({
 
 const App: React.FC = () => {
   return (
-    <ChakraProvider theme={theme}>
-      <Router>
-        <Routes>
-          <Route index path="/auth/my-profile" element={<ProtectedPageLayout children={<MyProfile />}/>} />
-          <Route path="/auth/account-settings" element={<ProtectedPageLayout children={<AccountSettings />}/>} />
-          <Route path="/auth/members" element={<ProtectedPageLayout children={<MembersPage />}/>} />
-          <Route path="/auth/members/:name" element={<ProtectedPageLayout children={<MemberProfilePage/>}/>} />
-          <Route path="*" element={<Navigate to="/auth/my-profile" replace />} />
-        </Routes>
-      </Router>
-    </ChakraProvider>
+    <ContextProvider>
+      <ChakraProvider theme={theme}>
+        <Router>
+          <Routes>
+            <Route index path="/auth/my-profile" element={<ProtectedPageLayout children={<MyProfile />}/>} />
+            <Route path="/auth/account-settings" element={<ProtectedPageLayout children={<AccountSettings />}/>} />
+            <Route path="/auth/members" element={<ProtectedPageLayout children={<MembersPage />}/>} />
+            <Route path="/auth/members/:name" element={<ProtectedPageLayout children={<MemberProfilePage/>}/>} />
+            <Route path="*" element={<Navigate to="/auth/my-profile" replace />} />
+          </Routes>
+        </Router>
+      </ChakraProvider>
+    </ContextProvider>
   );
 };
 
