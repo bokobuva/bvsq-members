@@ -8,7 +8,7 @@ const SECTION_STYLES = {
     color: "#E4E6EB",
   },
   "& span":{
-    color: "#7A7A7A",
+    color: "main.customGrey",
     fontWeight: "bold",
   },
   "& > div":{

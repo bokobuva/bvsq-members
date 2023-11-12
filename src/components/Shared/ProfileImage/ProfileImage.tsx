@@ -28,12 +28,19 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
     },
   }
 
+  console.log("fromMembers", fromMembers)
+
   return (
     <Box w="-moz-fit-content" 
-      margin={fromMembers ? "0 auto" : {base: "0 auto 1rem auto", lg: "0"}} 
+      margin={fromMembers ? "0 auto" : {base: "0 auto 1rem auto", lg: "0"}}
       flexGrow={fromMembers ? 0 : 1}
     > 
-      <Box sx={STYLES.mainStyles}>
+      <Box 
+        sx={STYLES.mainStyles}
+        // flexGrow={fromMembers ? 0 : 1}
+        // flexGrow={1}
+        // margin={fromMembers ? "0 auto" : {base: "0 auto 1rem auto", lg: "0"}}
+      >
         <Image 
           htmlWidth={fromMembers ? 225 : 250}
           htmlHeight="auto"

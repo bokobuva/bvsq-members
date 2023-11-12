@@ -10,7 +10,7 @@ const STYLES = {
     alignItems: "center",
     justifyContent: "space-between",
     color: "white",
-    paddings: "0 1rem",
+    padding: "0 1rem",
     "& p": {
       display: "none",
     },

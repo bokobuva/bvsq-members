@@ -1,4 +1,4 @@
-import { Box, Text, SimpleGrid, Flex, Heading, Grid, GridItem, Progress } from '@chakra-ui/react'
+import { Box, Text, SimpleGrid, Flex, Heading, Grid, GridItem, Progress, useTheme } from '@chakra-ui/react'
 import { Image } from '@chakra-ui/react';
 import ProtectedPageSection from '../ProtectedPageSection/ProtectedPageSection';
 import Logo from "../../../static/logo.png"
@@ -6,7 +6,7 @@ import DefaultButton from '../DefaultButton/DefaultButton';
 import ProfileImage from '../ProfileImage/ProfileImage';
 import { ProfilePageProps } from '../../../utils/types';
 
-const STYLES = {
+const generateStyles = (theme: object) => ({
   simpleGridStyles: {
     width: "100%"
   },
@@ -28,125 +28,139 @@ const STYLES = {
   },
   teamInfoStyles: {
     borderRadius: "0.5rem",
-    border: "1px solid #7A7A7A",
+    border: `1px solid ${theme.colors.main.customGrey}`,
     "& div[role='progressbar']":{
-      backgroundColor: "#7A7A7A"
+      backgroundColor: `${theme.colors.main.customGrey}`
     }
   },
 
-}
+})
 
 
 
 const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
 
+  const theme = useTheme()
+  const STYLES = generateStyles(theme)
+
   return (
-    <ProtectedPageSection
-      // sx={{
-      //   display: "flex",
-      //   flexDirection: "column",
-      //   alignItems:"flex-end",
-      //   "@media(min-width: 992px)":{
-      //     flexDirection: "row",
-      //     // width: "100%",
-      //   }
-      // }}
-    >
-      <Flex direction={{base: "column", lg: "row"}} alignItems="flex-end" 
+    <ProtectedPageSection>
+      <Flex 
+        direction={{base: "column", lg: "row"}} 
+        alignItems="flex-end" 
         pb="1rem" 
         mb="1rem"
       >
 
         {/* profile picture*/}
         <ProfileImage image={user?.image} fromMembers={false}/>
+        <SimpleGrid 
+          columns={{base: 1, sm: 1, md:1, lg: 1}} 
+          spacing={4} 
+          sx={STYLES.simpleGridStyles}
+          pl={{base: 0, lg: "2rem"}}
+          flexGrow={0}
+        >
 
-        <Box  w="100%" pl={{base: 0, lg: "2rem"}}>
-          <SimpleGrid columns={{base: 1, sm: 1, md:1, lg: 1}} spacing={4} sx={STYLES.simpleGridStyles}>
+          {/* player's basic info*/}
+          <Box 
+            sx={STYLES.dataBoxStyles}
+            as={Flex}
+            alignItems={{base: "flex-start", sm: "flex-end"}}
+            w="100%"
+            flexDirection={{base: "column", sm: "row"}}
+          > 
+            <Heading variant="h2">
+              {user?.name}
+            </Heading>
+            <Text as="p" ml={{base: "0", sm: "1rem"}}>
+              <Text as="span" mr="0.5rem">
+                Joined at: 
+              </Text>
+              {user?.dateJoined ?? new Date().toLocaleDateString()} 
+            </Text>
+          </Box>
 
-            {/* player's basic info*/}
-            <Box sx={STYLES.dataBoxStyles} w="-moz-fit-content"> 
-              <Heading variant="h2">
-                {user?.name}
-              </Heading>
-              <Flex direction={{base: "column", sm: "row",  md: "row"}} >
-                <Text as="p">
-                  <Text as="span" mr="0.5rem">
-                    Joined at: 
-                  </Text>
-                  {user?.dateJoined ?? new Date().toLocaleDateString()} 
+          {/* player's achivements within their team*/}
+          <Grid 
+            height="100%"
+            templateRows={{base:'repeat(3, 1fr)', sm: 'repeat(2, 1fr)', md: 'repeat(1, 1fr)'}} 
+            templateColumns='repeat(8, 1fr)'
+            gap={{base: 2, sm: 1, lg: 0}}
+            p="0.5rem"
+            pr={{base: "0.5rem", lg: "1.5rem"}}
+            sx={STYLES.teamInfoStyles} maxH="220px"
+          >
+            <GridItem 
+              colSpan={{base: 8, lg: 4, xl: 3}} 
+              display="flex" 
+              justifyContent="space-around"
+              alignItems="center"
+              borderBottom={{base: "1px solid #7A7A7A", lg: "none"}}
+              rowSpan={2}
+              width={{base: "calc(100% - 1rem)", lg: "100%"}}
+              margin="0 auto"
+            >
+              <Text as="p" textAlign="center" px="0.15rem">
+                {user?.gamesPlayed ?? 0} 
+                <Text as="span" display="block" >
+                  Games played 
                 </Text>
-              </Flex>
-            </Box>
-
-            {/* player's achivements within their team*/}
-            <Box sx={STYLES.teamInfoStyles} maxH="200px">
-              <Grid 
-                height="100%"
-                templateRows={{base:'repeat(3, 1fr)', sm: 'repeat(2, 1fr)', md: 'repeat(1, 1fr)'}} 
-                templateColumns='repeat(8, 1fr)'
-                gap={{base: 2, sm: 1, lg: 0}}
-                p="0.5rem"
-                pr={{base: "initial", lg: "1.5rem"}}
+              </Text>
+              <Box 
+                sx={{
+                  textAlign:"center",
+                  padding: "1rem 0",
+                  "& img":{margin: "0 auto"}
+                }}
               >
-                <GridItem colSpan={{base: 8, lg: 4, xl: 3}} 
-                  display="flex" 
-                  justifyContent="space-around"
-                  alignItems="center"
-                  borderBottom={{base: "1px solid #7A7A7A", lg: "none"}}
-                  rowSpan={2}
-                  px="0.5rem"
+                <Text as="p" display="inline-block" >
+                  {user?.teamName ?? "Alpha company"}
+                </Text>
+                <Image 
+                  htmlWidth={50}
+                  htmlHeight={50}
+                  src={user?.teamEmblem ?? Logo} 
+                  alt="Teams' emblem"
+                />
+              </Box>
+            </GridItem>
+            <GridItem 
+              colSpan={{base: 8, lg: 4, xl: 5}} 
+              py="0.5rem" 
+              display="flex"
+              flexDirection="column-reverse" 
+              justifyContent="center"
+              px={{base: "0.5rem", lg: "1rem"}}
+            >
+                <Progress 
+                  borderRadius="0.25rem"
+                  height="0.5rem" 
+                  value={user?.level ?? 70}
+                  width="100%"
+                  display="block"
+                />
+                <Flex 
+                  justify="space-between" 
+                  w="100%" 
+                  mb="1rem"
                 >
-                  <Box textAlign="center">
-                    <Text as="p">
-                      {user?.gamesPlayed ?? 0} 
-                    </Text>
+                  <Text as="p">
                     <Text as="span" mr="0.5rem">
-                        Games played 
-                      </Text>
-                  </Box>
-                  <Box  sx={{
-                    textAlign:"center",
-                    "& img":{margin: "0 auto"}
-                  }}>
-                  <Text as="p" display="inline-block" >
-                    {user?.teamName ?? "Alpha company"}
+                      Lvl: 
+                    </Text>
+                    {user?.level ?? 0}
                   </Text>
-                    <Image 
-                      htmlWidth={50}
-                      htmlHeight={50}
-                      src={user?.teamEmblem ?? Logo} 
-                      alt="Teams' emblem"
-                    />
-                  </Box>
-                </GridItem>
-                <GridItem colSpan={{base: 8, lg: 4, xl: 5}} 
-                  py="0.5rem" 
-                  display="flex" 
-                  alignItems="center"
-                  px={{base: "0.5rem", lg: "1rem"}}
-                >
-                  <Box height="4rem" w="100%" >
-                    <Flex justify="space-between" w="100%" mb="1rem">
-                      <Text as="p">
-                        <Text as="span" mr="0.5rem">
-                          Lvl: 
-                        </Text>
-                        {user?.level ?? 0}
-                      </Text>
-                      <Text as="p">
-                        <Text as="span" mr="0.5rem">
-                          Exp: 
-                        </Text>
-                        {user?.experience ?? 0}
-                      </Text>
-                    </Flex>
-                    <Progress borderRadius="0.25rem" colorScheme="main.customGrey" height="0.5rem" value={user?.level ?? 70}/>
-                  </Box>
-                </GridItem>
-              </Grid>
-            </Box>
-          </SimpleGrid>
-        </Box>
+                  <Text as="p">
+                    <Text as="span" mr="0.5rem">
+                      Exp: 
+                    </Text>
+                    {user?.experience ?? 0}
+                  </Text>
+                </Flex>
+            </GridItem>
+          </Grid>
+        </SimpleGrid>
       </Flex>
       {isMyProfile && 
         <SimpleGrid columns={{base:1, sm: 2}} spacing={2} maxWidth="400px" ml="auto" mt="1rem">
