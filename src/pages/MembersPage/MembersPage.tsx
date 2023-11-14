@@ -23,7 +23,6 @@ const MembersPage = () => {
         sx={{
           marginBottom: "2rem"
         }}
-        
       >
         <Box py="4">
           <Heading size='lg'>
@@ -31,7 +30,38 @@ const MembersPage = () => {
           </Heading>
         </Box>
       </ProtectedPageSection>
-      <SimpleGrid columns={{base: 1, sm:2, md:3, lg: 3, xl: 4}} spacing={4}>
+      <ProtectedPageSection
+        sx={{
+          marginBottom: "0.5rem"
+        }}
+      >
+        <Box py="4">
+          <Heading size='md'>
+            Team Vipera
+          </Heading>
+        </Box>
+      </ProtectedPageSection>
+      
+      <SimpleGrid columns={{base: 1, sm:2, md:2, lg: 3, xl: 4}} spacing={4} mb="1.5rem" px="1rem">
+        {membersData.map(member => 
+          <MemberCard key={member.id} {...member}/>
+        )}
+      </SimpleGrid>
+
+      
+      <ProtectedPageSection
+        sx={{
+          marginBottom: "0.5rem"
+        }}
+      >
+        <Box py="4">
+          <Heading size='md'>
+            Team Ammodytes
+          </Heading>
+        </Box>
+      </ProtectedPageSection>
+      
+      <SimpleGrid columns={{base: 1, sm:2, md:2, lg: 3, xl: 4}} spacing={4} px="1rem">
         {membersData.map(member => 
           <MemberCard key={member.id} {...member}/>
         )}

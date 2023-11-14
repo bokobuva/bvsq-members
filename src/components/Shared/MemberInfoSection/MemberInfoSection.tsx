@@ -48,8 +48,7 @@ const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
       <Flex 
         direction={{base: "column", lg: "row"}} 
         alignItems="flex-end" 
-        pb="1rem" 
-        mb="1rem"
+        pb="1rem"
       >
 
         {/* profile picture*/}
@@ -73,7 +72,7 @@ const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
             <Heading variant="h2">
               {user?.name}
             </Heading>
-            <Text as="p" ml={{base: "0", sm: "1rem"}}>
+            <Text as="p" ml={{base: "0", sm: "1.5rem"}}>
               <Text as="span" mr="0.5rem">
                 Joined at: 
               </Text>
@@ -133,37 +132,37 @@ const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
               justifyContent="center"
               px={{base: "0.5rem", lg: "1rem"}}
             >
-                <Progress 
-                  borderRadius="0.25rem"
-                  height="0.5rem" 
-                  value={user?.level ?? 70}
-                  width="100%"
-                  display="block"
-                />
-                <Flex 
-                  justify="space-between" 
-                  w="100%" 
-                  mb="1rem"
-                >
-                  <Text as="p">
-                    <Text as="span" mr="0.5rem">
-                      Lvl: 
-                    </Text>
-                    {user?.level ?? 0}
+              <Progress 
+                borderRadius="0.25rem"
+                height="0.5rem" 
+                value={user?.level ?? 70}
+                width="100%"
+                display="block"
+              />
+              <Flex 
+                justify="space-between" 
+                w="100%" 
+                mb="1rem"
+              >
+                <Text as="p">
+                  <Text as="span" mr="0.5rem">
+                    Lvl: 
                   </Text>
-                  <Text as="p">
-                    <Text as="span" mr="0.5rem">
-                      Exp: 
-                    </Text>
-                    {user?.experience ?? 0}
+                  {user?.level ?? 0}
+                </Text>
+                <Text as="p">
+                  <Text as="span" mr="0.5rem">
+                    Exp: 
                   </Text>
-                </Flex>
+                  {user?.experience ?? 0}
+                </Text>
+              </Flex>
             </GridItem>
           </Grid>
         </SimpleGrid>
       </Flex>
       {isMyProfile && 
-        <SimpleGrid columns={{base:1, sm: 2}} spacing={2} maxWidth="400px" ml="auto" mt="1rem">
+        <SimpleGrid columns={{base:1, sm: 2}} spacing={2} maxWidth="400px" ml="auto">
           <DefaultButton bg='main.armyGreen'>REQUEST XP</DefaultButton>
           <DefaultButton bg='orange.600'>REQUEST PROMOTION</DefaultButton>
         </SimpleGrid>

@@ -4,7 +4,7 @@ import styles from "./outter-link.module.css"
 interface OutterLinkProps {
   name: string,
   link: string,
-  style?: {  },
+  style?: object,
   text?: string
 }
 

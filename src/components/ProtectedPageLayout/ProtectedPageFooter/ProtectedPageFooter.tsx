@@ -31,18 +31,20 @@ const ProtectedPageFooter = () => {
 
   return (
     <Flex sx={STYLES.footerMainStyles}>
-        <Box sx={{fontSize: "14px"}}>&copy; {`${CURRENT_YEAR} Black Vipers Squad.`} <Text as="p">All rights reserved</Text></Box>
-        <Box>
-          <OutterLink
-            name="youtube"
-            link="https://www.youtube.com/watch?v=g9wvjJTKF8A"
-            style={{ marginRight: '1em' }}
-          />
-          <OutterLink
-            name="instagram"
-            link="https://www.instagram.com/blackviperssquad/"
-          />
-        </Box>
+      <Box sx={{fontSize: "14px"}}>
+        &copy; {`${CURRENT_YEAR} Black Vipers Squad.`} <Text as="p">All rights reserved</Text>
+      </Box>
+      <Box>
+        <OutterLink
+          name="youtube"
+          link="https://www.youtube.com/watch?v=g9wvjJTKF8A"
+          style={{ marginRight: '1em' }}
+        />
+        <OutterLink
+          name="instagram"
+          link="https://www.instagram.com/blackviperssquad/"
+        />
+      </Box>
     </Flex>
   )
 }

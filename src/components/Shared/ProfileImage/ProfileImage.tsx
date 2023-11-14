@@ -15,6 +15,7 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
       height: fromMembers ? "150px" : "160px",
       borderRadius: "50%",
       overflow: "hidden",
+      margin: "0 auto",
       "& img":{
         verticalAlign: "middle",
         filter: image ? "none" : "grayscale(200%) brightness(60%)",
@@ -22,24 +23,20 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
         width: "100%"
       },
       "@media(min-width: 769px)":{
-        width: fromMembers ? "150px" : "200px",
-        height: fromMembers ? "150px" : "200px",
+        width: fromMembers ? "150px" : "215px",
+        height: fromMembers ? "150px" : "215px",
       }
     },
   }
 
-  console.log("fromMembers", fromMembers)
-
   return (
-    <Box w="-moz-fit-content" 
+    <Box w="fit-content" 
       margin={fromMembers ? "0 auto" : {base: "0 auto 1rem auto", lg: "0"}}
       flexGrow={fromMembers ? 0 : 1}
+      padding="0"
     > 
       <Box 
         sx={STYLES.mainStyles}
-        // flexGrow={fromMembers ? 0 : 1}
-        // flexGrow={1}
-        // margin={fromMembers ? "0 auto" : {base: "0 auto 1rem auto", lg: "0"}}
       >
         <Image 
           htmlWidth={fromMembers ? 225 : 250}
