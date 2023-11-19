@@ -1,17 +1,8 @@
-import { Box } from "@chakra-ui/react"
-import MemberInfoSection from "../../components/Shared/MemberInfoSection/MemberInfoSection"
-import ProtectedPageSection from "../../components/Shared/ProtectedPageSection/ProtectedPageSection"
 import { USER } from "../../mock/dummyData"
+import ProfilePageContent from "../../components/Shared/ProfilePageContent/ProfilePageContent"
 
 const MyProfile = () => {
-  return (
-    <>
-      <MemberInfoSection isMyProfile={true} user={USER}/>
-      <ProtectedPageSection>
-        <Box />
-      </ProtectedPageSection>
-    </>
-  )
+  return <ProfilePageContent isMyProfile={true} user={USER} />
 }
 
 export default MyProfile

@@ -23,8 +23,8 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
         width: "100%"
       },
       "@media(min-width: 769px)":{
-        width: fromMembers ? "150px" : "215px",
-        height: fromMembers ? "150px" : "215px",
+        width: fromMembers ? "150px" : "175px",
+        height: fromMembers ? "150px" : "175px",
       }
     },
   }
@@ -39,7 +39,7 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
         sx={STYLES.mainStyles}
       >
         <Image 
-          htmlWidth={fromMembers ? 225 : 250}
+          htmlWidth={225}
           htmlHeight="auto"
           src={image || AvatarImage}
           alt="Player's profile image"

@@ -4,7 +4,8 @@ import ProtectedPageSection from '../ProtectedPageSection/ProtectedPageSection';
 import Logo from "../../../static/logo.png"
 import DefaultButton from '../DefaultButton/DefaultButton';
 import ProfileImage from '../ProfileImage/ProfileImage';
-import { ProfilePageProps } from '../../../utils/types';
+import TabsContainer from '../ProfilePageTabs/TabsContainer';
+import { MemberInfoSectionProps } from '../../../utils/types';
 
 const generateStyles = (theme: object) => ({
   simpleGridStyles: {
@@ -37,8 +38,7 @@ const generateStyles = (theme: object) => ({
 })
 
 
-
-const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
+const MemberInfoSection = ({ isMyProfile, user, handleChangeTabIndex}: MemberInfoSectionProps) => {
 
   const theme = useTheme()
   const STYLES = generateStyles(theme)
@@ -57,7 +57,7 @@ const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
           columns={{base: 1, sm: 1, md:1, lg: 1}} 
           spacing={4} 
           sx={STYLES.simpleGridStyles}
-          pl={{base: 0, lg: "2rem"}}
+          pl={{base: 0, lg: "4rem"}}
           flexGrow={0}
         >
 
@@ -87,8 +87,8 @@ const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
             templateColumns='repeat(8, 1fr)'
             gap={{base: 2, sm: 1, lg: 0}}
             p="0.5rem"
-            pr={{base: "0.5rem", lg: "1.5rem"}}
-            sx={STYLES.teamInfoStyles} maxH="220px"
+            // pr={{base: "0.5rem", lg: "1.5rem"}}
+            sx={STYLES.teamInfoStyles} maxH={{base: "200px", lg:"100px"}}
           >
             <GridItem 
               colSpan={{base: 8, lg: 4, xl: 3}} 
@@ -130,7 +130,7 @@ const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
               display="flex"
               flexDirection="column-reverse" 
               justifyContent="center"
-              px={{base: "0.5rem", lg: "1rem"}}
+              px={{base: "0.5rem", lg: "2rem"}}
             >
               <Progress 
                 borderRadius="0.25rem"
@@ -161,12 +161,24 @@ const MemberInfoSection = ({ isMyProfile, user }: ProfilePageProps) => {
           </Grid>
         </SimpleGrid>
       </Flex>
-      {isMyProfile && 
-        <SimpleGrid columns={{base:1, sm: 2}} spacing={2} maxWidth="400px" ml="auto">
-          <DefaultButton bg='main.armyGreen'>REQUEST XP</DefaultButton>
-          <DefaultButton bg='orange.600'>REQUEST PROMOTION</DefaultButton>
-        </SimpleGrid>
-      }
+      <Flex
+        flexDirection={{base: "column-reverse", lg: "row"}}
+        justifyContent={{base: "center", lg: isMyProfile ? "space-between" : "flex-end"}}
+        alignItems="center"
+      >
+        <TabsContainer handleChangeTabIndex={handleChangeTabIndex}/>
+        {isMyProfile &&
+          <SimpleGrid 
+            columns={{base:1, sm: 2}} 
+            spacing={2} 
+            ml={{base: 0, lg: "auto"}} 
+            paddingBottom='0'
+          >
+            <DefaultButton bg='main.armyGreen'>REQUEST XP</DefaultButton>
+            <DefaultButton bg='orange.600'>REQUEST PROMOTION</DefaultButton>
+          </SimpleGrid>
+        }
+      </Flex>      
     </ProtectedPageSection>
   )
 }

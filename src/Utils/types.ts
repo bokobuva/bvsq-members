@@ -1,3 +1,10 @@
+import { ReactNode } from "react"
+
+export interface IsMyProfileProps {
+  isMyProfile: boolean
+  user: MemberProps | undefined
+}
+
 export interface LoggedUserProps {
   email: string,
   emailVerified: boolean | null,
@@ -27,9 +34,15 @@ export interface MemberProps {
   experience: number | null
 }
 
-export interface ProfilePageProps {
-  isMyProfile: boolean
-  user: MemberProps | undefined
+export interface MemberInfoSectionProps extends IsMyProfileProps {
+  tabIndex: number,
+  handleChangeTabIndex: (arg: number) => void
+}
+
+export interface ProfilePageProps extends IsMyProfileProps {
+  Tab1?: ReactNode,
+  Tab2?: ReactNode,
+  Tab3?: ReactNode,
 }
 
 export interface LoginToServerProps {

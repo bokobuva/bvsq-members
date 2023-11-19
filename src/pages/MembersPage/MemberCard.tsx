@@ -33,7 +33,7 @@ const MemberCard = (props: MemberProps) => {
         {props.name}
       </Heading>
 
-      <Text as="span" mr="0.5rem">
+      <Text as="span">
         {props.role}
       </Text>
       <Text as="p">
@@ -63,9 +63,7 @@ const MemberCard = (props: MemberProps) => {
             {props.experience ?? 0} 
           </Text>
         </Box>
-        <Box w="-webkit-fit-content" sx={{
-
-        }}>
+        <Box w="-webkit-fit-content">
           <Image
             htmlWidth="60px"
             htmlHeight="60px"

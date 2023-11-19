@@ -42,7 +42,7 @@ const ProtectedPageLayout = ({ children }: ChildrenProps) => {
   const {isOpen, onOpen, onClose} = useDisclosure()
 
   return (
-    < >
+    <>
       <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
       <Box sx={STYLES.mainWrapper}>
         <ProtectedPageHeader onOpen={onOpen} loggedUserData={USER}/>

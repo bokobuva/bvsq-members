@@ -1,8 +1,6 @@
-import MemberInfoSection from "../../components/Shared/MemberInfoSection/MemberInfoSection"
-import ProtectedPageSection from "../../components/Shared/ProtectedPageSection/ProtectedPageSection"
 import { useParams } from "react-router-dom"
 import { Members } from "../../mock/dummyData"
-import { Box } from "@chakra-ui/react"
+import ProfilePageContent from "../../components/Shared/ProfilePageContent/ProfilePageContent"
 
 const MemberProfilePage = () => {
 
@@ -10,14 +8,7 @@ const MemberProfilePage = () => {
 
   const USER = Members.find(user => user.name === name)
 
-  return (
-    <>
-      <MemberInfoSection isMyProfile={false} user={USER}/>
-      <ProtectedPageSection>
-        <Box />
-      </ProtectedPageSection>
-    </>
-  )
+  return <ProfilePageContent isMyProfile={false} user={USER} />
 }
 
 export default MemberProfilePage

@@ -39,7 +39,7 @@ export const ContextProvider: React.FC<ReactPortal> = ({ children }) => {
     // })
 
     // handleLogoutFromServer()
-    // handleGetSesion()
+    handleGetSesion()
   }, [])
 
   const contextObj = {

@@ -15,16 +15,19 @@ const ProtectedPageSection = ( { children, sx, to, isLink, rest  }: ProtectedPag
   const SECTION_STYLES = {
     maxWidth: isLink ? "280px" : "100%",
     width: "100%",
-    margin: "0 auto",
+    margin: isLink ? "0 auto" : "0 auto 1rem auto",
     height: "100%",
     bg: "main.darkGrey",
     borderRadius: "0.5rem",
     overflow: "hidden",
+    "&:last-child":{
+      marginBottom: "0",
+    },
     "& h2, h4, h6, p":{
       color: "#E4E6EB",
     },
     "& h6":{
-      marginBottom: "1.5rem",
+      marginBottom: isLink ? "0.5rem" : "1.5rem",
     },
     "& h6 ~ p":{
       margin: "0",
