@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { AxiosResponse } from "axios"
-import ProtectedPageSection from "../../components/Shared/ProtectedPageSection/ProtectedPageSection"
+import StyledBox from "../../components/Shared/StyledBox/StyledBox"
 import { Box, Heading } from "@chakra-ui/react"
 import { MemberProps } from "../../utils/types"
 import { Members } from "../../mock/dummyData"
@@ -19,17 +19,13 @@ const MembersPage = () => {
 
   return (
     <>
-      <ProtectedPageSection
-        sx={{
-          marginBottom: "2rem"
-        }}
+      <StyledBox
+        as='section'
       >
-        <Box py="4">
-          <Heading size='lg'>
-            BVSQ Members
-          </Heading>
-        </Box>
-      </ProtectedPageSection>
+        <Heading size='lg'>
+          BVSQ Members
+        </Heading>
+      </StyledBox>
       <TeamMembers 
         membersList={membersData}
         teamName="Vipera"

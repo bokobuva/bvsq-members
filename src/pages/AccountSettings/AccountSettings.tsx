@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Box, Heading, Button, SimpleGrid, Grid, GridItem, useDisclosure } from '@chakra-ui/react'
-import ProtectedPageSection from '../../components/Shared/ProtectedPageSection/ProtectedPageSection'
+import StyledBox from '../../components/Shared/StyledBox/StyledBox'
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import CustomInputField from '../../components/Shared/CustomInputField/CustomInputField'
@@ -104,25 +104,23 @@ const AccountSettings = () => {
   
 
   return (
-    <ProtectedPageSection>
-      <Box py="4">
-        <Heading size='md'>
+    <StyledBox as="section">
+        <Heading size='lg'>
           Account Settings
         </Heading>
-      </Box>
-      <Box py="4">
         <form onSubmit={handleSubmit(onSubmit)}>
           <Grid
             templateRows={{base:'repeat(2, 1fr)', md: 'repeat(1, 1fr)'}} 
             templateColumns='repeat(3, 1fr)'
             mb="1.5rem"
-            pb="1.5rem"
+            py="2rem"
+            px={{base: 0, lg: "4rem"}}
             borderBottom="1px solid #7A7A7A"
             sx={STYLES.root}
           >
             <GridItem colSpan={{base: 3, md: 1}} pr={{base: 0, md: "0.5rem"}} mb={{base :"1.5rem", md: 0}}>
               {/* displaying current profile image */}
-              <Box sx={{width: "fit-content", margin: "0 auto"}}>
+              <Box width="fit-content" marginRight={{base: "0", lg: "auto"}}>
                 <ProfileImage image={profileImg} fromMembers={false}/>
                 <DefaultButton bg='orange.600' onClick={onOpen}>Change Profile Image</DefaultButton>
               </Box>
@@ -184,8 +182,8 @@ const AccountSettings = () => {
             </DefaultButton>
           </SimpleGrid>
         </form>
-      </Box>
-    </ProtectedPageSection>
+      
+    </StyledBox>
   )
 }
 

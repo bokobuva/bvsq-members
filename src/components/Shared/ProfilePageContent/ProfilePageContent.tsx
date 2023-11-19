@@ -9,7 +9,7 @@ const ProfilePageContent = (props: ProfilePageProps) => {
 
   const [tabIndex, setTabIndex] = useState<number>(0)
 
-  const componentArr = [ <OverviewTab />, <GalleryTab />, <TierTab /> ]
+  const componentArr = [ <OverviewTab {...props.user}/>, <GalleryTab {...props.user}/>, <TierTab {...props.user}/> ]
 
   const handleChangeTabIndex = (argTabIndex: number) => {
     setTabIndex(argTabIndex)

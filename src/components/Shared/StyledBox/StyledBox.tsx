@@ -1,25 +1,27 @@
 import { ReactNode } from 'react'
 import { Box } from "@chakra-ui/react"
-import { Link} from 'react-router-dom'
+import { Link, } from 'react-router-dom'
 
-interface ProtectedPageSectionProps {
+interface StyledBoxProps {
+  as: "link" | "div" | "section"
   children?: ReactNode,
   sx?: object
   rest?: object,
   isLink?: boolean
-  to?: string | undefined
+  to?: string
 }
 
-const ProtectedPageSection = ( { children, sx, to, isLink, rest  }: ProtectedPageSectionProps ) => {
+const StyledBox = ( props: StyledBoxProps ) => {
 
   const SECTION_STYLES = {
-    maxWidth: isLink ? "280px" : "100%",
+    maxWidth: props.isLink ? "280px" : "100%",
     width: "100%",
-    margin: isLink ? "0 auto" : "0 auto 1rem auto",
+    margin: props.isLink ? "0 auto" : "0 auto 1rem auto",
     height: "100%",
     bg: "main.darkGrey",
     borderRadius: "0.5rem",
     overflow: "hidden",
+    padding: "1rem",
     "&:last-child":{
       marginBottom: "0",
     },
@@ -27,7 +29,7 @@ const ProtectedPageSection = ( { children, sx, to, isLink, rest  }: ProtectedPag
       color: "#E4E6EB",
     },
     "& h6":{
-      marginBottom: isLink ? "0.5rem" : "1.5rem",
+      marginBottom: props.isLink ? "0.5rem" : "1.5rem",
     },
     "& h6 ~ p":{
       margin: "0",
@@ -40,23 +42,19 @@ const ProtectedPageSection = ( { children, sx, to, isLink, rest  }: ProtectedPag
       color: "main.customGrey",
       fontWeight: "bold",
     },
-    "& > div":{
-      padding: isLink ? "0" : '1rem',
-      borderRadius: "0.5rem"
-    },
   }
   
   return (
     <Box 
-      as={isLink ? Link : 'section'} 
-      to={to}
-      padding={isLink ? "1rem" : "initial"}
-      sx={{...SECTION_STYLES, ...sx}} 
-      {...rest}
+      as={props.as === "link" ? Link : props.as} 
+      to={props.to}
+      padding={props.isLink ? "1rem" : "initial"}
+      sx={{...SECTION_STYLES, ...props.sx}} 
+      {...props.rest}
     >
-        {children}
+        {props.children}
     </Box>
   )
 }
 
-export default ProtectedPageSection
+export default StyledBox

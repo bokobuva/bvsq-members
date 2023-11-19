@@ -1,26 +1,5 @@
 import { ReactNode } from "react"
 
-export interface IsMyProfileProps {
-  isMyProfile: boolean
-  user: MemberProps | undefined
-}
-
-export interface LoggedUserProps {
-  email: string,
-  emailVerified: boolean | null,
-  id: string,
-  image?: string | null,
-  name: string,
-  password: string,
-  role: string
-  dateJoined: string | null
-  gamesPlayed: number | null,
-  teamName: string | null
-  teamEmblem: string | null
-  level: number | null
-  experience: number | null
-}
-
 export interface MemberProps {
   id: string,
   image: string | null,
@@ -33,6 +12,19 @@ export interface MemberProps {
   level: number | null
   experience: number | null
 }
+
+export interface IsMyProfileProps {
+  isMyProfile: boolean
+  // user: MemberProps | undefined
+  user: MemberProps
+}
+
+export interface LoggedUserProps extends MemberProps {
+  email: string,
+  emailVerified: boolean | null,
+  password: string,
+}
+
 
 export interface MemberInfoSectionProps extends IsMyProfileProps {
   tabIndex: number,

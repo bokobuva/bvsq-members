@@ -1,6 +1,6 @@
 import { Box, Text, SimpleGrid, Flex, Heading, Grid, GridItem, Progress, useTheme } from '@chakra-ui/react'
 import { Image } from '@chakra-ui/react';
-import ProtectedPageSection from '../ProtectedPageSection/ProtectedPageSection';
+import StyledBox from '../StyledBox/StyledBox';
 import Logo from "../../../static/logo.png"
 import DefaultButton from '../DefaultButton/DefaultButton';
 import ProfileImage from '../ProfileImage/ProfileImage';
@@ -44,7 +44,7 @@ const MemberInfoSection = ({ isMyProfile, user, handleChangeTabIndex}: MemberInf
   const STYLES = generateStyles(theme)
 
   return (
-    <ProtectedPageSection>
+    <StyledBox as="section">
       <Flex 
         direction={{base: "column", lg: "row"}} 
         alignItems="flex-end" 
@@ -179,7 +179,7 @@ const MemberInfoSection = ({ isMyProfile, user, handleChangeTabIndex}: MemberInf
           </SimpleGrid>
         }
       </Flex>      
-    </ProtectedPageSection>
+    </StyledBox>
   )
 }
 

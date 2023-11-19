@@ -28,6 +28,7 @@ const TabsContainer = ({ handleChangeTabIndex }: TabsContainerProps) => {
       onChange={index => handleChangeTabIndex(index)}
       color="main.customGrey"
       py={0}
+      mr={{base: 0, lg: "auto"}}
     >
       <TabList w="100%">
         <Tab sx={STYLES.tabStyles}>Profile</Tab>

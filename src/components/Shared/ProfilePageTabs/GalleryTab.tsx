@@ -1,6 +1,7 @@
 import React from 'react'
+import { MemberProps } from '../../../utils/types'
 
-const GalleryTab = () => {
+const GalleryTab = (props: MemberProps) => {
   return (
     <div>GalleryTab</div>
   )

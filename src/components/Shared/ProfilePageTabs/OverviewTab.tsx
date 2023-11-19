@@ -1,36 +1,54 @@
-// import React from 'react'
-import { Grid, GridItem, Box, Heading } from '@chakra-ui/react'
-import ProtectedPageSection from '../ProtectedPageSection/ProtectedPageSection'
+import { Box, Heading, Flex } from '@chakra-ui/react'
+import StyledBox from '../StyledBox/StyledBox'
+import { MemberProps } from '../../../utils/types'
 
-const OverviewTab = () => {
+
+
+const OverviewTab = ({ id, name }: MemberProps) => {
+
   return (
-    <Grid
-        templateColumns='repeat(6, 1fr)'
-        gap={4}
+    <Flex
+      width="100%"
+      flexDirection={{base: "column", lg: "row"}}
+      as="section"
+    >
+
+      {/* history data */}
+      <Box 
+        width={{base: "100%", lg: "33.333%"}}
+        pr={{base: "0", lg: "0.5rem"}}
+        mb={{base: "1rem", lg: "0"}}
+        flexGrow={1}
       >
-
-        {/* history data */}
-        <GridItem 
-          colSpan={{base: 6, lg: 2}}
+        <StyledBox
+          as="div"
         >
-          <ProtectedPageSection>
-            <Heading />
-            <Box />
-          </ProtectedPageSection>
-          <ProtectedPageSection>
-            <Box />
-          </ProtectedPageSection>
-        </GridItem>
-
-        {/* feeds */}
-        <GridItem
-          colSpan={{base: 6, lg: 4}}
+          <Heading as="h6" fontSize="1.275rem">
+            History of Activities
+          </Heading>
+        </StyledBox>
+        <StyledBox
+          as="div"
         >
-          <ProtectedPageSection>
-            <Box />
-          </ProtectedPageSection>
-        </GridItem>
-      </Grid>
+          <Box />
+        </StyledBox>
+      </Box>
+
+      {/* feeds */}
+        <StyledBox
+          as="div"
+          sx={{
+            width: "100%",
+            marginLeft: "0",
+            "@media(min-width: 992px)":{
+              width: "66.666%",
+              marginLeft: "0.5rem",
+              flexGrow: "0"
+            }
+          }}
+        >
+        </StyledBox>
+    </Flex>
   )
 }
 

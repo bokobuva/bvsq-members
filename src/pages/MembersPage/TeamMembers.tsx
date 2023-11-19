@@ -1,6 +1,6 @@
-import { Heading, SimpleGrid, Box } from '@chakra-ui/react'
+import { Heading, SimpleGrid } from '@chakra-ui/react'
 import MemberCard from './MemberCard'
-import ProtectedPageSection from '../../components/Shared/ProtectedPageSection/ProtectedPageSection'
+import StyledBox from '../../components/Shared/StyledBox/StyledBox'
 import { MemberProps } from '../../utils/types'
 
 interface TeamMembersProps {
@@ -12,17 +12,13 @@ const TeamMembers = ({ membersList, teamName}: TeamMembersProps ) => {
 
   return (
     <>
-      <ProtectedPageSection
-        sx={{
-          marginBottom: "0.5rem"
-        }}
+      <StyledBox
+        as="div"
       >
-        <Box py="4">
-          <Heading size='md'>
-            {`Team ${teamName}`}
-          </Heading>
-        </Box>
-      </ProtectedPageSection>
+        <Heading size='md'>
+          {`Team ${teamName}`}
+        </Heading>
+      </StyledBox>
       
       <SimpleGrid 
         columns={{base: 1, sm:2, md:2, lg: 3, xl: 4}} 

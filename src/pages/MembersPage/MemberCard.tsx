@@ -3,21 +3,20 @@ import { Heading, Text, Flex, Box, Image } from '@chakra-ui/react'
 import Logo from "../../static/logo.png"
 import ProfileImage from '../../components/Shared/ProfileImage/ProfileImage'
 import { MemberProps } from '../../utils/types'
-import ProtectedPageSection from '../../components/Shared/ProtectedPageSection/ProtectedPageSection'
+import StyledBox from '../../components/Shared/StyledBox/StyledBox'
 
 const MemberCard = (props: MemberProps) => {
 
   return (
-    <ProtectedPageSection
+    <StyledBox
       sx={{
-        // textAlign: "center",
         transition: "transform 0.3s ease-in-out",
         _hover :{
           cursor: "pointer",
           transform: "scale(1.02)"
         }
       }}
-      isLink
+      as='link'
       to={`/auth/members/${props.name}`}
     >
 
@@ -42,7 +41,13 @@ const MemberCard = (props: MemberProps) => {
         </Text>
         {props.dateJoined ?? new Date().toLocaleDateString()} 
       </Text>
-      <Flex justifyContent="space-between" alignItems="center">
+      <Flex 
+        justifyContent="space-between" 
+        alignItems="center" 
+        sx={{
+          paddingInlineStart: "0",
+          paddingInlineEnd: "0"
+        }}>
         <Box maxWidth="60%">
           <Text as="p">
             <Text as="span" mr="0.5rem">
@@ -72,7 +77,7 @@ const MemberCard = (props: MemberProps) => {
           />
         </Box>
       </Flex>
-    </ProtectedPageSection>
+    </StyledBox>
   )
 }
 
