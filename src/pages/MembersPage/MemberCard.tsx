@@ -1,9 +1,9 @@
-// import React from 'react'
 import { Heading, Text, Flex, Box, Image } from '@chakra-ui/react'
 import Logo from "../../static/logo.png"
 import ProfileImage from '../../components/Shared/ProfileImage/ProfileImage'
 import { MemberProps } from '../../utils/types'
 import StyledBox from '../../components/Shared/StyledBox/StyledBox'
+
 
 const MemberCard = (props: MemberProps) => {
 
@@ -17,7 +17,7 @@ const MemberCard = (props: MemberProps) => {
         }
       }}
       as='link'
-      to={`/auth/members/${props.name}`}
+      to={`/auth/members/${props.id}`}
     >
 
       {/* profile picture*/}

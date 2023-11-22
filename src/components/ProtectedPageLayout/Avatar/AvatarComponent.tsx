@@ -13,7 +13,7 @@ import {
 } from '@chakra-ui/react'
 import { Link } from "react-router-dom"
 import AvatarImage from "../../../static/avatar.jpg"
-import { LoggedUserProps } from '../../../utils/types'
+import { UserProfileProps } from '../../../utils/types'
 
 const STYLES = {
   avatarStyles:{
@@ -39,7 +39,7 @@ const STYLES = {
 }
 
 
-const AvatarComponent = (props: LoggedUserProps) => {
+const AvatarComponent = (props: UserProfileProps) => {
   const [isOpenDropDown, setIsOpenDropDown] = useBoolean()
 
   return (

@@ -1,14 +1,16 @@
 import { useParams } from "react-router-dom"
-import { Members } from "../../mock/dummyData"
 import ProfilePageContent from "../../components/Shared/ProfilePageContent/ProfilePageContent"
+import { useFetchUserProfileData } from "../../hooks/hooks"
 
 const MemberProfilePage = () => {
 
-  const { name } = useParams()
+  const { id } = useParams()
 
-  const USER = Members.find(user => user.name === name)
+  const { userData } = useFetchUserProfileData(id)
 
-  return <ProfilePageContent isMyProfile={false} user={USER} />
+  return (userData && 
+    <ProfilePageContent isMyProfile={false} user={userData} />
+  )
 }
 
 export default MemberProfilePage

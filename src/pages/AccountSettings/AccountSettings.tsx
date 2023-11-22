@@ -101,88 +101,90 @@ const AccountSettings = () => {
   }
   // const onChange = (event => console.log("event.target", event)
 
-  
-
   return (
     <StyledBox as="section">
-        <Heading size='lg'>
-          Account Settings
-        </Heading>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Grid
-            templateRows={{base:'repeat(2, 1fr)', md: 'repeat(1, 1fr)'}} 
-            templateColumns='repeat(3, 1fr)'
-            mb="1.5rem"
-            py="2rem"
-            px={{base: 0, lg: "4rem"}}
-            borderBottom="1px solid #7A7A7A"
-            sx={STYLES.root}
+      <Heading size='lg'>
+        Account Settings
+      </Heading>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Grid
+          templateRows={{base:'repeat(2, 1fr)', md: 'repeat(1, 1fr)'}} 
+          templateColumns='repeat(3, 1fr)'
+          mb="1.5rem"
+          py="2rem"
+          px={{base: 0, lg: "4rem"}}
+          borderBottom="1px solid #7A7A7A"
+          sx={STYLES.root}
+        >
+          <GridItem colSpan={{base: 3, md: 1}} pr={{base: 0, md: "0.5rem"}} mb={{base :"1.5rem", md: 0}}>
+            {/* displaying current profile image */}
+            <Box width="fit-content" marginRight={{base: "0", lg: "auto"}}>
+              <ProfileImage image={profileImg} fromMembers={false}/>
+              <DefaultButton bg='orange.600' onClick={onOpen}>Change Profile Image</DefaultButton>
+            </Box>
+
+            {/* modal component that pops-up once change prof image button is clicked */}
+            {isOpen && <AvatarImageComponent 
+              setProfileImg={setProfileImg}
+              onCloseModal={onClose}
+              isOpen={isOpen}
+            />}
+          </GridItem>
+
+          <GridItem 
+            colSpan={{base: 3, md: 2}}
+            pl={{base: 0, md: "0.5rem"}}
+            sx={STYLES.gridItemInputWrapper}
+            display="flex"
+            flexDirection="column"
+            justifyContent="space-around"
           >
-            <GridItem colSpan={{base: 3, md: 1}} pr={{base: 0, md: "0.5rem"}} mb={{base :"1.5rem", md: 0}}>
-              {/* displaying current profile image */}
-              <Box width="fit-content" marginRight={{base: "0", lg: "auto"}}>
-                <ProfileImage image={profileImg} fromMembers={false}/>
-                <DefaultButton bg='orange.600' onClick={onOpen}>Change Profile Image</DefaultButton>
-              </Box>
-
-              {/* modal component that pops-up once change prof image button is clicked */}
-              {isOpen && <AvatarImageComponent 
-                setProfileImg={setProfileImg}
-                onCloseModal={onClose}
-                isOpen={isOpen}
-              />}
-            </GridItem>
-
-            <GridItem 
-              colSpan={{base: 3, md: 2}}
-              pl={{base: 0, md: "0.5rem"}}
-              sx={STYLES.gridItemInputWrapper}
-              display="flex"
-              flexDirection="column"
-              justifyContent="space-around"
-            >
-              <CustomInputField
-                fieldName="email"
-                placeHolder="E-mail"
-                register={() => register("email")}
-                errors={errors}
-                noMb
-              />
-              <CustomInputField
-                fieldName="password"
-                placeHolder="Password"
-                register={() => register("password")}
-                errors={errors}
-                noMb
-              />
-              <CustomInputField
-                fieldName="confirmPassword"
-                placeHolder="Confirm Password"
-                register={() => register("confirmPassword")}
-                errors={errors}
-                noMb
-              />
-            </GridItem>
-          </Grid>
-          <SimpleGrid columns={{base:2, sm: 2}} spacing={2} maxWidth="400px" ml="auto">
-            <Button
-              as={Link}
-              to="/auth/my-profile"
-            >
-              Cancel
-            </Button>
-            <DefaultButton 
-              type="submit"
-              sx={{
-                backgroundColor: "main.armyGreen",
-                color: "white"
-              }}
-            >
-              Save
-            </DefaultButton>
-          </SimpleGrid>
-        </form>
-      
+            <CustomInputField
+              fieldName="email"
+              placeHolder="E-mail"
+              register={() => register("email")}
+              errors={errors}
+              noMb
+            />
+            <CustomInputField
+              fieldName="password"
+              placeHolder="Password"
+              register={() => register("password")}
+              errors={errors}
+              noMb
+            />
+            <CustomInputField
+              fieldName="confirmPassword"
+              placeHolder="Confirm Password"
+              register={() => register("confirmPassword")}
+              errors={errors}
+              noMb
+            />
+          </GridItem>
+        </Grid>
+        <SimpleGrid 
+          columns={{base:2, sm: 2}}
+          spacing={2}
+          maxWidth="400px"
+          ml="auto"
+        >
+          <Button
+            as={Link}
+            to="/auth/my-profile"
+          >
+            Cancel
+          </Button>
+          <DefaultButton 
+            type="submit"
+            sx={{
+              backgroundColor: "main.armyGreen",
+              color: "white"
+            }}
+          >
+            Save
+          </DefaultButton>
+        </SimpleGrid>
+      </form>
     </StyledBox>
   )
 }

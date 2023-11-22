@@ -2,9 +2,9 @@ import { Box, Heading, Flex } from '@chakra-ui/react'
 import StyledBox from '../StyledBox/StyledBox'
 import { MemberProps } from '../../../utils/types'
 
-
-
 const OverviewTab = ({ id, name }: MemberProps) => {
+
+  
 
   return (
     <Flex

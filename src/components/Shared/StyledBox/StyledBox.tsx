@@ -52,7 +52,7 @@ const StyledBox = ( props: StyledBoxProps ) => {
       sx={{...SECTION_STYLES, ...props.sx}} 
       {...props.rest}
     >
-        {props.children}
+      {props.children}
     </Box>
   )
 }

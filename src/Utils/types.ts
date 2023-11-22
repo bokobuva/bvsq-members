@@ -15,14 +15,13 @@ export interface MemberProps {
 
 export interface IsMyProfileProps {
   isMyProfile: boolean
-  // user: MemberProps | undefined
   user: MemberProps
 }
 
-export interface LoggedUserProps extends MemberProps {
-  email: string,
-  emailVerified: boolean | null,
-  password: string,
+export interface UserProfileProps extends MemberProps {
+  email?: string,
+  emailVerified?: boolean | null,
+  password?: string,
 }
 
 

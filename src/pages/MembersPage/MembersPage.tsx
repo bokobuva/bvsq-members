@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { AxiosResponse } from "axios"
 import StyledBox from "../../components/Shared/StyledBox/StyledBox"
-import { Box, Heading } from "@chakra-ui/react"
+import { Heading } from "@chakra-ui/react"
 import { MemberProps } from "../../utils/types"
 import { Members } from "../../mock/dummyData"
 import TeamMembers from "./TeamMembers"
@@ -13,6 +13,7 @@ const MembersPage = () => {
     const response: AxiosResponse<MemberProps[] | any> = await data;
     setMembersData([...response])
   };
+
   useEffect(() => {
     handleFetchMembersData(Members)
   }, [])
@@ -26,14 +27,18 @@ const MembersPage = () => {
           BVSQ Members
         </Heading>
       </StyledBox>
-      <TeamMembers 
-        membersList={membersData}
-        teamName="Vipera"
-      />
-      <TeamMembers 
-        membersList={membersData}
-        teamName="Ammodytes"
-      />
+      {
+        <>
+          <TeamMembers 
+            membersList={membersData}
+            teamName="Vipera"
+          />
+          <TeamMembers 
+            membersList={membersData}
+            teamName="Ammodytes"
+          />
+        </>
+      }
     </>
   )
 }

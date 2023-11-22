@@ -24,7 +24,7 @@ const App: React.FC = () => {
             <Route index path="/auth/my-profile" element={<ProtectedPageLayout children={<MyProfile />}/>} />
             <Route path="/auth/account-settings" element={<ProtectedPageLayout children={<AccountSettings />}/>} />
             <Route path="/auth/members" element={<ProtectedPageLayout children={<MembersPage />}/>} />
-            <Route path="/auth/members/:name" element={<ProtectedPageLayout children={<MemberProfilePage/>}/>} />
+            <Route path="/auth/members/:id" element={<ProtectedPageLayout children={<MemberProfilePage/>}/>} />
             <Route path="*" element={<Navigate to="/auth/my-profile" replace />} />
           </Routes>
         </Router>

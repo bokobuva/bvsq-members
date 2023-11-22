@@ -22,7 +22,15 @@ interface DefaultButtonProps {
 const DefaultButton = ({ onClick, children, sx, type, ...props }: DefaultButtonProps) => {
 
   return (
-    <Button sx={{ ...STYLES.button, ...sx }} {...props} as={'button'} onClick={onClick} type={type} >{children}</Button>
+    <Button 
+      sx={{ ...STYLES.button, ...sx }}
+      as={'button'} 
+      onClick={onClick}
+      type={type}
+      {...props}
+    >
+      {children}
+    </Button>
   )
 }
 

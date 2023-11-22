@@ -87,8 +87,8 @@ const MemberInfoSection = ({ isMyProfile, user, handleChangeTabIndex}: MemberInf
             templateColumns='repeat(8, 1fr)'
             gap={{base: 2, sm: 1, lg: 0}}
             p="0.5rem"
-            // pr={{base: "0.5rem", lg: "1.5rem"}}
-            sx={STYLES.teamInfoStyles} maxH={{base: "200px", lg:"100px"}}
+            sx={STYLES.teamInfoStyles} 
+            maxH={{base: "200px", lg:"100px"}}
           >
             <GridItem 
               colSpan={{base: 8, lg: 4, xl: 3}} 

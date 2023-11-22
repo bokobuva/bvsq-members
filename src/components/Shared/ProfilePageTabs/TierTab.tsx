@@ -1,4 +1,4 @@
-import React from 'react'
+// import React from 'react'
 import { MemberProps } from '../../../utils/types'
 
 const TierTab = (props: MemberProps) => {

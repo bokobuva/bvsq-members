@@ -4,19 +4,19 @@ import Member3Image from "../static/profile_img_1.jpg"
 import { MemberProps } from "../utils/types"
 
 export const USER = {
-    email : "username_1@email.com",
-    emailVerified: null,
-    id: "clmgpef4e000cv2zopx3d78ij",
-    image: Member1Image,
-    name: "User",
-    password: "$2b$10$VFRVTQb0riCuECOx7dC4RuxGu45W8NRZVeXt11AHP9QU5YSR.24Ua",
-    role: "Member",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
+  email : "username_1@email.com",
+  emailVerified: null,
+  id: "clmgpef4e000cv2zopx3d78ij",
+  image: Member1Image,
+  name: "User",
+  password: "$2b$10$VFRVTQb0riCuECOx7dC4RuxGu45W8NRZVeXt11AHP9QU5YSR.24Ua",
+  role: "Member",
+  dateJoined: null,
+  gamesPlayed: null,
+  teamName: null,
+  teamEmblem: null,
+  level: null,
+  experience: null,
 }
 
 export const Members: MemberProps[] = [
@@ -116,4 +116,16 @@ export const Members: MemberProps[] = [
     level: null,
     experience: null,
   },
+  {
+    id: "clmgpef4e000cv2zopx3d78ij",
+    image: Member1Image,
+    name: "User",
+    role: "Member",
+    dateJoined: null,
+    gamesPlayed: null,
+    teamName: null,
+    teamEmblem: null,
+    level: null,
+    experience: null,
+  }
 ]

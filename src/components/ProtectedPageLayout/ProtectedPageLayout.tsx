@@ -19,18 +19,9 @@ const STYLES = {
     padding: "1rem",
     maxWidth: '1200px',
     margin: "0 auto",
-    // "& > section:not(:last-of-type)" :{
-    //   marginBottom: "1rem"
-    // },
     "@media(min-width: 550px)" :{
       padding: "2rem"
-    },    
-    "@media(min-width: 769px)":{
-      // "& > section:not(:last-of-type)":{
-      //   marginBottom: "2rem"
-      // },
-    },    
-    
+    }, 
   },
 }
 

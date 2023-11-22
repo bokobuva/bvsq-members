@@ -25,7 +25,7 @@ export const ContextProvider: React.FC<ReactPortal> = ({ children }) => {
   const handleGetSesion = () => {
     const session = axios.get('/api/session')
 
-    console.log("session", session)
+    // console.log("session", session)
   }
 
   const handleLogoutFromServer = () => {
