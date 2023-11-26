@@ -5,6 +5,7 @@ import ProtectedPageFooter from './ProtectedPageFooter/ProtectedPageFooter'
 import ProtectedPageHeader from './ProtectedPageHeader/ProtectedPageHeader'
 import { useDisclosure } from '@chakra-ui/react'
 import { USER } from '../../mock/dummyData'
+// import { useLocation } from 'react-router-dom'
 
 const STYLES = {
   mainWrapper: {

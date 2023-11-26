@@ -1,9 +1,9 @@
 import Member1Image from "../static/avatar_1.jpg"
 import Member2Image from "../static/avatar.jpg"
 import Member3Image from "../static/profile_img_1.jpg"
-import { MemberProps } from "../utils/types"
+import { MemberProps, UserProfileProps } from "../utils/types"
 
-export const USER = {
+export const USER: UserProfileProps = {
   email : "username_1@email.com",
   emailVerified: null,
   id: "clmgpef4e000cv2zopx3d78ij",

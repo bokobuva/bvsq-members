@@ -21,12 +21,14 @@ const ProfilePageContent = (props: ProfilePageProps) => {
 
   return (
     <>
+      {/* first section in a profile page */}
       <MemberInfoSection
         handleChangeTabIndex={handleChangeTabIndex} 
         tabIndex={tabIndex}
         isMyProfile={props.isMyProfile} 
         user={props.user}
       />
+      {/* tabs in profile page */}
       {componentArr[tabIndex]}
     </>
   )

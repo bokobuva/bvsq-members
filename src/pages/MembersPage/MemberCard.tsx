@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { Context } from '../../context/ContextProvider'
 import { Heading, Text, Flex, Box, Image } from '@chakra-ui/react'
 import Logo from "../../static/logo.png"
 import ProfileImage from '../../components/Shared/ProfileImage/ProfileImage'
@@ -6,6 +8,8 @@ import StyledBox from '../../components/Shared/StyledBox/StyledBox'
 
 
 const MemberCard = (props: MemberProps) => {
+
+  const { loggedUser } = useContext(Context)
 
   return (
     <StyledBox
@@ -17,7 +21,7 @@ const MemberCard = (props: MemberProps) => {
         }
       }}
       as='link'
-      to={`/auth/members/${props.id}`}
+      to={loggedUser.id === props.id ? "/auth/my-profile" : `/auth/members/${props.id}`}
     >
 
       {/* profile picture*/}

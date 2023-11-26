@@ -1,22 +1,15 @@
-import { useEffect, useState } from "react"
-import { AxiosResponse } from "axios"
+// import { useEffect, useState } from "react"
+// import { AxiosResponse } from "axios"
 import StyledBox from "../../components/Shared/StyledBox/StyledBox"
 import { Heading } from "@chakra-ui/react"
-import { MemberProps } from "../../utils/types"
+// import { MemberProps } from "../../utils/types"
 import { Members } from "../../mock/dummyData"
 import TeamMembers from "./TeamMembers"
+import { useFetchArrayOfData } from "../../hooks/hooks"
 
 const MembersPage = () => {
-  const [membersData, setMembersData] = useState<MemberProps[]>([]) 
-
-  const handleFetchMembersData = async (data: MemberProps[] | any): Promise<void> => {
-    const response: AxiosResponse<MemberProps[] | any> = await data;
-    setMembersData([...response])
-  };
-
-  useEffect(() => {
-    handleFetchMembersData(Members)
-  }, [])
+  
+  const  { dataArr } = useFetchArrayOfData(Members)
 
   return (
     <>
@@ -30,11 +23,11 @@ const MembersPage = () => {
       {
         <>
           <TeamMembers 
-            membersList={membersData}
+            membersList={dataArr}
             teamName="Vipera"
           />
           <TeamMembers 
-            membersList={membersData}
+            membersList={dataArr}
             teamName="Ammodytes"
           />
         </>

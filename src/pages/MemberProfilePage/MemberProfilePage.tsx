@@ -6,7 +6,7 @@ const MemberProfilePage = () => {
 
   const { id } = useParams()
 
-  const { userData } = useFetchUserProfileData(id)
+  const { userData } = useFetchUserProfileData(id || "")
 
   return (userData && 
     <ProfilePageContent isMyProfile={false} user={userData} />
