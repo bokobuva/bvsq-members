@@ -1,7 +1,7 @@
 import { Heading, Box } from "@chakra-ui/react"
 import AvatarComponent from '../Avatar/AvatarComponent';
 import MobileNavItem from './MobileNavItem';
-import { LoggedUserProps } from "../../../utils/types";
+import { UserProfileProps } from "../../../utils/types";
 
 const STYLES = { 
   headerStyles: {
@@ -41,7 +41,7 @@ const STYLES = {
 
 interface HeaderProps {
   onOpen: () => void,
-  loggedUserData: LoggedUserProps
+  loggedUserData: UserProfileProps
 }
 
 

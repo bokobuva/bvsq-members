@@ -1,3 +1,5 @@
+import axios from 'axios'
+import { useContext } from 'react'
 import { 
   Wrap, 
   WrapItem, 
@@ -11,9 +13,10 @@ import {
   Text, 
   Divider 
 } from '@chakra-ui/react'
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import AvatarImage from "../../../static/avatar.jpg"
 import { UserProfileProps } from '../../../utils/types'
+import { Context } from '../../../context/ContextProvider'
 
 const STYLES = {
   avatarStyles:{
@@ -40,7 +43,16 @@ const STYLES = {
 
 
 const AvatarComponent = (props: UserProfileProps) => {
-  const [isOpenDropDown, setIsOpenDropDown] = useBoolean()
+  const [, setIsOpenDropDown] = useBoolean()
+  const navigate = useNavigate()
+
+  const { changeIsLogged } = useContext(Context)
+   
+  const handleLogoutFromServer = () => {
+    axios.post("/api/logout")
+      .then(() => {changeIsLogged(false); navigate('/login')})
+  }
+
 
   return (
     <Menu >
@@ -80,7 +92,7 @@ const AvatarComponent = (props: UserProfileProps) => {
         </MenuItem>
         <Divider />
         <MenuItem sx={STYLES.menuItemStyles} 
-          // onClick={signOut}
+          onClick={handleLogoutFromServer}
         >
           Sign Out
         </MenuItem>

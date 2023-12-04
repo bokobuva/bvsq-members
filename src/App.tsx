@@ -1,9 +1,7 @@
 import "./App.css";
 import { ChakraProvider, extendTheme } from "@chakra-ui/react";
 import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
+  // BrowserRouter as Router,
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
@@ -16,7 +14,6 @@ import MembersPage from "./pages/MembersPage/MembersPage.js";
 import MemberProfilePage from "./pages/MemberProfilePage/MemberProfilePage.js";
 import { ContextProvider } from "./context/ContextProvider.js";
 import LoginPage from "./pages/LoginPage/LoginPage.js";
-import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute.js";
 import ErrorPage from "./pages/ErrorPage/ErrorPage.js";
 
 const theme = extendTheme({
@@ -26,30 +23,29 @@ const theme = extendTheme({
 
 const router = createBrowserRouter([
   {
-    path: "/auth/",
-    element: <ProtectedRoute />,
+    path: "/",    
     errorElement: <ErrorPage />,
     children: [
       {
-        path: "my-profile",
+        path: "auth/my-profile",
         element: <ProtectedPageLayout children={<MyProfile />} />,
         // loader: teamLoader,
       },
       {
-        path: "account-settings",
+        path: "auth/account-settings",
         element: <ProtectedPageLayout children={<AccountSettings />} />,
       },
       {
-        path: "members",
+        path: "auth/members",
         element: <ProtectedPageLayout children={<MembersPage />} />,
       },
       {
-        path: "members/:id",
+        path: "auth/members/:id",
         element: <ProtectedPageLayout children={<MemberProfilePage />} />,
       },
       {
         path: "*",
-        element: <ProtectedPageLayout children={<MyProfile />} />
+        element: <ErrorPage />
       }
     ],
   },
@@ -63,17 +59,18 @@ const router = createBrowserRouter([
 
 
 const App: React.FC = () => {
-
   return (
     <ContextProvider>
       <ChakraProvider theme={theme}>
         <RouterProvider router={router} />
-        <Router>
+        {/* <Router>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
-            <Route element={<ProtectedRoute />} />
+            <Route element={<ProtectedRoute> 
+              <Route path="auth/my-profile"  element={<ProtectedPageLayout children={<MyProfile />} />} />
+            </ProtectedRoute>} />
           </Routes>
-        </Router>
+        </Router> */}
       </ChakraProvider>
     </ContextProvider>
   );

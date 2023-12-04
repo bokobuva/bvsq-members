@@ -7,7 +7,6 @@ import {
 } from "react";
 // import { reducer, initialState } from "./reducer";
 // import { constants } from "../constants/FEConstants";
-import { LoginToServerProps } from "../utils/types";
 import axios from "axios";
 import { UserProfileProps } from "../utils/types";
 import { USER } from "../mock/dummyData";
@@ -17,6 +16,9 @@ interface ContextState {
   loggedUser: UserProfileProps,
   session: SessionProps,
   isAuthenticated: boolean
+  desiredRoute?: string,
+  isLogged: boolean
+  changeIsLogged: (logged: boolean) => void
 }
 
 interface ContextProviderProps  {
@@ -48,21 +50,25 @@ const initialSession = {
 export const Context = createContext<ContextState>({
   loggedUser: initialLoggedUser, 
   session: initialSession, 
-  isAuthenticated: false
+  isAuthenticated: false,
+  desiredRoute: undefined,
+  isLogged: false,
+  changeIsLogged: (_arg: boolean) => {} 
 });
 
 export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: ContextProviderProps) => {
-
   const [loggedUser, setLoggedUser] = useState<UserProfileProps>(initialLoggedUser)
   const [session, setSession] = useState<SessionProps>(initialSession)
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false)
+  const [desiredRoute, setDesiredRoute] = useState<string>()
+  const [isLogged, setIsLogged] = useState<boolean>(false)
 
-  const handleLoginToServer = (_arg: LoginToServerProps) => {
-     axios.post("/api/login", {
-      email: _arg.email,
-      password: _arg.password
-    }).then(() => handleGetSession())
+  //this function is called each time a member loggs in or logs out from their account
+  const changeIsLogged = (_arg: boolean) => {
+    setIsLogged(_arg);
+    setIsAuthenticated(_arg)
   }
+
 
   const handleGetSession = () => {
     axios.get('/api/session')
@@ -80,33 +86,27 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
           setIsAuthenticated(false)
       }})
   }
-
-  const handleLogoutFromServer = () => {
-    axios.post("/api/logout")
-    .then(() => handleGetSession())
-  }
+  
 
   useEffect(() => {
-    // if(!isAuthenticated) {
-    //   handleLoginToServer({
-    //     email: 'aleksandar.sarov@yahoo.com', 
-    //     password:'bvsq21!!'
-    //   })
-      
-    // }
 
-    // handleLogoutFromServer()
+    const desiredRouteInStorage = localStorage.getItem("desiredRoute")
 
-    // !(session.statusText === "OK") && handleLogoutFromServer()
+    if(isAuthenticated && desiredRouteInStorage) {
+      setDesiredRoute(desiredRouteInStorage)
+    }
 
-    
+    handleGetSession()
 
-  }, [isAuthenticated, session.statusText])
+  }, [isAuthenticated, session.statusText, isLogged])
 
   const contextObj = {
     loggedUser,
     session,
-    isAuthenticated
+    isAuthenticated,
+    desiredRoute,
+    isLogged,
+    changeIsLogged
   }
 
   return <Context.Provider value={contextObj}>{children}</Context.Provider>;

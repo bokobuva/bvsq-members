@@ -37,8 +37,8 @@ export interface ProfilePageProps extends IsMyProfileProps {
 }
 
 export interface LoginToServerProps {
-  email: string,
-  password: string
+  email: string | null,
+  password: string | null
 }
 
 

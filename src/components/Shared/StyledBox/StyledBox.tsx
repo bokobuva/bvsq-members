@@ -45,15 +45,28 @@ const StyledBox = ( props: StyledBoxProps ) => {
   }
   
   return (
-    <Box 
-      as={props.as === "link" ? Link : props.as} 
-      to={props.to}
-      padding={props.isLink ? "1rem" : "initial"}
-      sx={{...SECTION_STYLES, ...props.sx}} 
-      {...props.rest}
-    >
-      {props.children}
-    </Box>
+      <>
+      {props.as === "link" ?
+        <Box 
+          as={Link} 
+          to={props.to}
+          padding={props.isLink ? "1rem" : "initial"}
+          sx={{...SECTION_STYLES, ...props.sx}} 
+          {...props.rest}
+        >
+          {props.children}
+        </Box>
+        :
+        <Box 
+          as={props.as} 
+          padding={props.isLink ? "1rem" : "initial"}
+          sx={{...SECTION_STYLES, ...props.sx}} 
+          {...props.rest}
+        >
+          {props.children}
+        </Box>
+      }
+    </>
   )
 }
 
