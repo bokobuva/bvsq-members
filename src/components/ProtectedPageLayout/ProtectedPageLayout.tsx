@@ -1,10 +1,12 @@
-import { ReactNode } from 'react'
+import { ReactNode, useContext, useEffect } from 'react'
 import { Box } from '@chakra-ui/react'
 import ProtectedPageDrawer from './ProtectedPageDrawer/ProtectedPageDrawer'
 import ProtectedPageFooter from './ProtectedPageFooter/ProtectedPageFooter'
 import ProtectedPageHeader from './ProtectedPageHeader/ProtectedPageHeader'
 import { useDisclosure } from '@chakra-ui/react'
 import { USER } from '../../mock/dummyData'
+import { Context } from '../../context/ContextProvider'
+import { useLocation } from 'react-router-dom'
 
 const STYLES = {
   mainWrapper: {
@@ -31,9 +33,18 @@ interface ChildrenProps {
 
 const ProtectedPageLayout = ({ children }: ChildrenProps) => {
   const {isOpen, onOpen, onClose} = useDisclosure()
+  const { isAuthenticated, isLogged } = useContext(Context)
 
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+
+    (isLogged && !isAuthenticated) && localStorage.setItem("desiredRoute", pathname)
+
+  }, [isLogged, isAuthenticated])
+
+  
   return (
-
     <>
       <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
       <Box sx={STYLES.mainWrapper}>

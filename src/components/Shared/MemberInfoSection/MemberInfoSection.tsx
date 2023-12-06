@@ -4,7 +4,6 @@ import StyledBox from '../StyledBox/StyledBox';
 import Logo from "../../../static/logo.png"
 import DefaultButton from '../DefaultButton/DefaultButton';
 import ProfileImage from '../ProfileImage/ProfileImage';
-import TabsContainer from '../ProfilePageTabs/TabsContainer';
 import { MemberInfoSectionProps } from '../../../utils/types';
 
 const generateStyles = (theme: object) => ({
@@ -38,7 +37,7 @@ const generateStyles = (theme: object) => ({
 })
 
 
-const MemberInfoSection = ({ isMyProfile, user, handleChangeTabIndex}: MemberInfoSectionProps) => {
+const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
 
   const theme = useTheme()
   const STYLES = generateStyles(theme)
@@ -166,7 +165,6 @@ const MemberInfoSection = ({ isMyProfile, user, handleChangeTabIndex}: MemberInf
         justifyContent={{base: "center", lg: isMyProfile ? "space-between" : "flex-end"}}
         alignItems="center"
       >
-        <TabsContainer handleChangeTabIndex={handleChangeTabIndex}/>
         {isMyProfile &&
           <SimpleGrid 
             columns={{base:1, sm: 2}} 

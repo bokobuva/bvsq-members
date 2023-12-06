@@ -2,9 +2,7 @@ import { Box, Heading, Flex } from '@chakra-ui/react'
 import StyledBox from '../StyledBox/StyledBox'
 import { MemberProps } from '../../../utils/types'
 
-const OverviewTab = ({ id, name }: MemberProps) => {
-
-  
+const Overview = ({ id, name }: MemberProps) => {
 
   return (
     <Flex
@@ -52,4 +50,4 @@ const OverviewTab = ({ id, name }: MemberProps) => {
   )
 }
 
-export default OverviewTab
+export default Overview

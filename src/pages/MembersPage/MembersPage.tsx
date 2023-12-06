@@ -5,11 +5,11 @@ import { Heading } from "@chakra-ui/react"
 // import { MemberProps } from "../../utils/types"
 import { Members } from "../../mock/dummyData"
 import TeamMembers from "./TeamMembers"
-import { useFetchArrayOfData } from "../../hooks/hooks"
+import { useFetchAllMemebers } from "../../hooks/hooks"
 
 const MembersPage = () => {
   
-  const  { dataArr } = useFetchArrayOfData(Members)
+  const  { dataArr } = useFetchAllMemebers(Members)
 
   return (
     <>

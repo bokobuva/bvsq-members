@@ -8,23 +8,21 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { useMutation } from '@tanstack/react-query';
 
 const LoginPage: React.FC = () => {
-  const { session, changeIsLogged } = useContext(Context);
+  const { changeIsLogged } = useContext(Context);
   const navigate = useNavigate()
 
-  console.log("session", session)
-
-  const handleLoginToServer = ({email, password}: LoginToServerProps) => {
-    axios.post("/api/login", {
-     email,
-     password
-   }).then(res => {
-       if(res.data.success) {
-        changeIsLogged(true)
-        navigate("/auth/my-profile")
-      }})
- }
+  const handleLoginToServer = useMutation({
+    mutationFn: (loginData: LoginToServerProps) => 
+      axios.post("/api/login", loginData)
+          .then(res => {
+            if(res.data.success) {
+              changeIsLogged(true)
+              navigate("/")
+          }})
+  })
 
   const validationSchema = Yup.object({
     email: Yup.string()
@@ -44,18 +42,13 @@ const LoginPage: React.FC = () => {
     console.log('wrong')
   }
 
-
-  // if (isAuthenticated) {
-  //   return <Navigate to="/auth/my-profile" replace />;
-  // }
-
   return (
     <Box height="100vh">
       <Box>
         <h1>This is Login page!</h1>
       </Box>
       <Box width="30%" margin="0 auto">
-        <form onSubmit={handleSubmit(handleLoginToServer, onError)}>
+        <form onSubmit={handleSubmit((values) => handleLoginToServer.mutate(values), onError)}>
           <Box marginTop="2.5rem">
             <CustomInputField
               fieldName="email"
@@ -72,7 +65,7 @@ const LoginPage: React.FC = () => {
               noMb
             />
           </Box>
-          <Button bg="main.armyGreen" type="submit" >SIGN IN</Button>
+          <Button bg="main.armyGreen" type="submit">SIGN IN</Button>
         </form>
       </Box>
     </Box>

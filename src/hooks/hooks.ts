@@ -1,9 +1,13 @@
 // import { useEffect, useState, useContext } from "react"
 import { useEffect, useState } from "react"
-import { AxiosResponse } from "axios"
-import { UserProfileProps, MemberProps } from "../utils/types"
+import axios, { AxiosResponse } from "axios"
+import { UserProfileProps, MemberProps, LoginToServerProps } from "../utils/types"
 import { Members } from "../mock/dummyData"
+import { useMutation } from "@tanstack/react-query"
 
+// FETTCHING DATA THE OLD CLASSIC WAY
+
+//fetching the Profile Data for the user that has logged in
 export const useFetchUserProfileData = (ID: string) => {
 
   const [userData, setUserData] = useState<MemberProps>() 
@@ -25,7 +29,8 @@ export const useFetchUserProfileData = (ID: string) => {
 }
 
 
-export const useFetchArrayOfData = (_dataArr: MemberProps[] | any) => {
+// Fetching the Array Data for the All members page
+export const useFetchAllMemebers = (_dataArr: MemberProps[] | any) => {
 
   const [dataArr, setDataArr] = useState<MemberProps[] | any>([]) 
 
@@ -44,3 +49,6 @@ export const useFetchArrayOfData = (_dataArr: MemberProps[] | any) => {
 
   return { dataArr }
 }
+
+// REACT QUERY TRYOUTS
+

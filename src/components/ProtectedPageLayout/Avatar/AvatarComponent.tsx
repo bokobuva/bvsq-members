@@ -13,10 +13,11 @@ import {
   Text, 
   Divider 
 } from '@chakra-ui/react'
-import { Link, useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import AvatarImage from "../../../static/avatar.jpg"
 import { UserProfileProps } from '../../../utils/types'
 import { Context } from '../../../context/ContextProvider'
+import { useMutation } from '@tanstack/react-query'
 
 const STYLES = {
   avatarStyles:{
@@ -44,14 +45,14 @@ const STYLES = {
 
 const AvatarComponent = (props: UserProfileProps) => {
   const [, setIsOpenDropDown] = useBoolean()
-  const navigate = useNavigate()
 
   const { changeIsLogged } = useContext(Context)
-   
-  const handleLogoutFromServer = () => {
-    axios.post("/api/logout")
-      .then(() => {changeIsLogged(false); navigate('/login')})
-  }
+
+  const handleLogoutFromServer = useMutation({
+    mutationFn: () => 
+      axios.post("/api/logout")
+           .then(() => changeIsLogged(false))
+  })
 
 
   return (
@@ -60,7 +61,6 @@ const AvatarComponent = (props: UserProfileProps) => {
         <WrapItem>
           <Avatar
             src={props.image ?? AvatarImage}
-            // sx={!props.image && STYLES.avatarStyles}
             _hover={{cursor: "pointer"}}
             onClick={setIsOpenDropDown.toggle}
           />
@@ -92,7 +92,7 @@ const AvatarComponent = (props: UserProfileProps) => {
         </MenuItem>
         <Divider />
         <MenuItem sx={STYLES.menuItemStyles} 
-          onClick={handleLogoutFromServer}
+          onClick={() => handleLogoutFromServer.mutate()}
         >
           Sign Out
         </MenuItem>

@@ -26,14 +26,13 @@ export interface UserProfileProps extends MemberProps {
 
 
 export interface MemberInfoSectionProps extends IsMyProfileProps {
-  tabIndex: number,
-  handleChangeTabIndex: (arg: number) => void
+  // tabIndex: number,
 }
 
 export interface ProfilePageProps extends IsMyProfileProps {
-  Tab1?: ReactNode,
-  Tab2?: ReactNode,
-  Tab3?: ReactNode,
+  // Tab1?: ReactNode,
+  // Tab2?: ReactNode,
+  // Tab3?: ReactNode,
 }
 
 export interface LoginToServerProps {

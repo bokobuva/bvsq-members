@@ -1,35 +1,29 @@
 import { useEffect, useContext } from 'react';
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { Context } from '../../context/ContextProvider';
 
-interface ProtecteRouteProps {
-  children: JSX.Element | JSX.Element[]
-}
-
-
-export const ProtectedRoute = ({ children }: ProtecteRouteProps) => {
+const ProtectedRoute = () => {
   const navigate = useNavigate();
 
-  const { isAuthenticated, desiredRoute, isLogged } = useContext(Context)
-  const { pathname } = useLocation()
+  const { isAuthenticated, isLogged } = useContext(Context)
+  const desiredRoute = localStorage.getItem("desiredRoute");
 
   useEffect(() => {
-    if(isLogged) {
-      navigate("/auth/my-profile")
-    }
-    else if (!isAuthenticated) {
-      localStorage.setItem("desiredRoute", pathname)
-      navigate("/login");
-    }
 
-    // navigate("/auth/my-profile")
+    if (!isAuthenticated) {
+      navigate("/login");
+    } else if (isLogged && isAuthenticated) {
+      navigate(desiredRoute || "/auth/my-profile")
+      localStorage.getItem("desiredRoute")
+    }
 
   }, [isAuthenticated, desiredRoute, isLogged])
   
   return (
     <>
-      {children}
       <Outlet />
     </>
   );
 };
+
+export default ProtectedRoute

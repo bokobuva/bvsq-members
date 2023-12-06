@@ -16,7 +16,6 @@ interface ContextState {
   loggedUser: UserProfileProps,
   session: SessionProps,
   isAuthenticated: boolean
-  desiredRoute?: string,
   isLogged: boolean
   changeIsLogged: (logged: boolean) => void
 }
@@ -51,7 +50,6 @@ export const Context = createContext<ContextState>({
   loggedUser: initialLoggedUser, 
   session: initialSession, 
   isAuthenticated: false,
-  desiredRoute: undefined,
   isLogged: false,
   changeIsLogged: (_arg: boolean) => {} 
 });
@@ -60,15 +58,12 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
   const [loggedUser, setLoggedUser] = useState<UserProfileProps>(initialLoggedUser)
   const [session, setSession] = useState<SessionProps>(initialSession)
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false)
-  const [desiredRoute, setDesiredRoute] = useState<string>()
   const [isLogged, setIsLogged] = useState<boolean>(false)
 
   //this function is called each time a member loggs in or logs out from their account
-  const changeIsLogged = (_arg: boolean) => {
-    setIsLogged(_arg);
-    setIsAuthenticated(_arg)
-  }
-
+  const changeIsLogged = (_arg: boolean) => (
+    setIsLogged(_arg), setIsAuthenticated(_arg)
+  )
 
   const handleGetSession = () => {
     axios.get('/api/session')
@@ -90,21 +85,16 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
 
   useEffect(() => {
 
-    const desiredRouteInStorage = localStorage.getItem("desiredRoute")
-
-    if(isAuthenticated && desiredRouteInStorage) {
-      setDesiredRoute(desiredRouteInStorage)
-    }
+    isAuthenticated && localStorage.removeItem("desiredRoute")
 
     handleGetSession()
 
-  }, [isAuthenticated, session.statusText, isLogged])
+  }, [isAuthenticated, isLogged])
 
   const contextObj = {
     loggedUser,
     session,
     isAuthenticated,
-    desiredRoute,
     isLogged,
     changeIsLogged
   }
