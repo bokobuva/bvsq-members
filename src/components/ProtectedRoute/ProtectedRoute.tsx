@@ -1,23 +1,21 @@
 import { useEffect, useContext } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { Context } from '../../context/ContextProvider';
 
 const ProtectedRoute = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation()
+  const { handleGetSession } = useContext(Context)
 
-  const { isAuthenticated, isLogged } = useContext(Context)
-  const desiredRoute = localStorage.getItem("desiredRoute");
+  const handleGetSessionError = () => {
+    localStorage.setItem("desiredRoute", pathname)
+    navigate("/login")
+  }
+  
 
   useEffect(() => {
-
-    if (!isAuthenticated) {
-      navigate("/login");
-    } else if (isLogged && isAuthenticated) {
-      navigate(desiredRoute || "/auth/my-profile")
-      localStorage.getItem("desiredRoute")
-    }
-
-  }, [isAuthenticated, desiredRoute, isLogged])
+    handleGetSession(() => null, () => handleGetSessionError())
+  }, [])
   
   return (
     <>

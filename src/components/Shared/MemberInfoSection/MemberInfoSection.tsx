@@ -4,7 +4,7 @@ import StyledBox from '../StyledBox/StyledBox';
 import Logo from "../../../static/logo.png"
 import DefaultButton from '../DefaultButton/DefaultButton';
 import ProfileImage from '../ProfileImage/ProfileImage';
-import { MemberInfoSectionProps } from '../../../utils/types';
+import { IsMyProfileProps } from '../../../utils/types';
 
 const generateStyles = (theme: object) => ({
   simpleGridStyles: {
@@ -37,7 +37,7 @@ const generateStyles = (theme: object) => ({
 })
 
 
-const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
+const MemberInfoSection = (props: IsMyProfileProps) => {
 
   const theme = useTheme()
   const STYLES = generateStyles(theme)
@@ -51,7 +51,7 @@ const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
       >
 
         {/* profile picture*/}
-        <ProfileImage image={user?.image} fromMembers={false}/>
+        <ProfileImage image={props?.image} fromMembers={false}/>
         <SimpleGrid 
           columns={{base: 1, sm: 1, md:1, lg: 1}} 
           spacing={4} 
@@ -69,13 +69,13 @@ const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
             flexDirection={{base: "column", sm: "row"}}
           > 
             <Heading variant="h2">
-              {user?.name}
+              {props?.name}
             </Heading>
             <Text as="p" ml={{base: "0", sm: "1.5rem"}}>
               <Text as="span" mr="0.5rem">
                 Joined at: 
               </Text>
-              {user?.dateJoined ?? new Date().toLocaleDateString()} 
+              {props?.dateJoined ?? new Date().toLocaleDateString()} 
             </Text>
           </Box>
 
@@ -100,7 +100,7 @@ const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
               margin="0 auto"
             >
               <Text as="p" textAlign="center" px="0.15rem">
-                {user?.gamesPlayed ?? 0} 
+                {props?.gamesPlayed ?? 0} 
                 <Text as="span" display="block" >
                   Games played 
                 </Text>
@@ -113,12 +113,12 @@ const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
                 }}
               >
                 <Text as="p" display="inline-block" >
-                  {user?.teamName ?? "Alpha company"}
+                  {props?.teamName ?? "Alpha company"}
                 </Text>
                 <Image 
                   htmlWidth={50}
                   htmlHeight={50}
-                  src={user?.teamEmblem ?? Logo} 
+                  src={props?.teamEmblem ?? Logo} 
                   alt="Teams' emblem"
                 />
               </Box>
@@ -134,7 +134,7 @@ const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
               <Progress 
                 borderRadius="0.25rem"
                 height="0.5rem" 
-                value={user?.level ?? 70}
+                value={props?.level ?? 70}
                 width="100%"
                 display="block"
               />
@@ -147,13 +147,13 @@ const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
                   <Text as="span" mr="0.5rem">
                     Lvl: 
                   </Text>
-                  {user?.level ?? 0}
+                  {props?.level ?? 0}
                 </Text>
                 <Text as="p">
                   <Text as="span" mr="0.5rem">
                     Exp: 
                   </Text>
-                  {user?.experience ?? 0}
+                  {props?.experience ?? 0}
                 </Text>
               </Flex>
             </GridItem>
@@ -162,10 +162,10 @@ const MemberInfoSection = ({ isMyProfile, user}: MemberInfoSectionProps) => {
       </Flex>
       <Flex
         flexDirection={{base: "column-reverse", lg: "row"}}
-        justifyContent={{base: "center", lg: isMyProfile ? "space-between" : "flex-end"}}
+        justifyContent={{base: "center", lg: props.isMyProfile ? "space-between" : "flex-end"}}
         alignItems="center"
       >
-        {isMyProfile &&
+        {props.isMyProfile &&
           <SimpleGrid 
             columns={{base:1, sm: 2}} 
             spacing={2} 

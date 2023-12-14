@@ -17,7 +17,6 @@ import ErrorPage from "./pages/ErrorPage/ErrorPage.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.js";
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-
 const theme = extendTheme({
   colors,
   icons,
@@ -25,30 +24,30 @@ const theme = extendTheme({
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: "/auth/",
     element: <ProtectedRoute />,
     errorElement: <ErrorPage />,
     children: [
       {
-        path: "auth/my-profile",
+        path: "my-profile",
         element: <ProtectedPageLayout children={<MyProfile />} />,
       },
       {
-        path: "auth/account-settings",
+        path: "account-settings",
         element: <ProtectedPageLayout children={<AccountSettings />} />,
       },
       {
-        path: "auth/members",
+        path: "members",
         element: <ProtectedPageLayout children={<MembersPage />} />,
       },
       {
-        path: "auth/members/:id",
+        path: "members/:id",
         element: <ProtectedPageLayout children={<MemberProfilePage />} />,
       },
       {
         path: "*",
         element: <ErrorPage />
-      }
+      },
     ],
   },
   {
@@ -58,10 +57,12 @@ const router = createBrowserRouter([
   },
 ]);
 
+
 const queryClient = new QueryClient()
 
 
-const App: React.FC = () => {
+const App: React.FC = () => {  
+
   return (
     <QueryClientProvider client={queryClient}>
       <ContextProvider>

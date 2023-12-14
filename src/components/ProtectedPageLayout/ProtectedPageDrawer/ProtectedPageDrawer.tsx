@@ -99,7 +99,8 @@ const SidebarContent = ({ onClose, bg, display }: SidebarContentProps) => {
           <CloseButton display={{ base: 'flex', md: 'none' }} onClick={onClose} color="whiteAlpha.900" />
         </Box>
         <VStack align="space-between">
-          <Box as={Link} 
+          <Box 
+            as={Link} 
             to="/"
             sx={STYLES.logoBoxStyles}
           >

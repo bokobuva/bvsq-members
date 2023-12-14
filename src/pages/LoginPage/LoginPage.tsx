@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import {  Box, Button } from '@chakra-ui/react';
 import { Context } from '../../context/ContextProvider';
 import CustomInputField from '../../components/Shared/CustomInputField/CustomInputField';
@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 
 const LoginPage: React.FC = () => {
-  const { changeIsLogged } = useContext(Context);
+  const { handleGetSession } = useContext(Context);
   const navigate = useNavigate()
 
   const handleLoginToServer = useMutation({
@@ -19,8 +19,8 @@ const LoginPage: React.FC = () => {
       axios.post("/api/login", loginData)
           .then(res => {
             if(res.data.success) {
-              changeIsLogged(true)
-              navigate("/")
+              // changeIsLogged(true)
+              navigate("/auth/my-profile")
           }})
   })
 
@@ -42,8 +42,16 @@ const LoginPage: React.FC = () => {
     console.log('wrong')
   }
 
+  useEffect(() => {
+    const desireRouteStorage = localStorage.getItem("desiredRoute")
+    const desiredRoute = desireRouteStorage || "/auth/my-profile"
+    handleGetSession(() => navigate(desiredRoute), () => null)
+  }, [])
+
+  // if(isLogged) return <Navigate to={desiredRoute} />
+
   return (
-    <Box height="100vh">
+    <Box height="100vh" textAlign="center" paddingTop="10rem">
       <Box>
         <h1>This is Login page!</h1>
       </Box>
