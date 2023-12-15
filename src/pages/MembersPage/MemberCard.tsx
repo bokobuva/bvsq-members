@@ -6,6 +6,18 @@ import ProfileImage from '../../components/Shared/ProfileImage/ProfileImage'
 import { MemberProps } from '../../utils/types'
 import StyledBox from '../../components/Shared/StyledBox/StyledBox'
 
+const STYLES = {
+  mainCardWrapper :{
+    transition: "transform 0.3s ease-in-out",
+    padding: "1rem 1rem 0 1rem",
+    maxWidth: "300px",
+    "&:hover" :{
+      cursor: "pointer",
+      transform: "scale(1.02)"
+    },
+  }
+}
+
 
 const MemberCard = (props: MemberProps) => {
 
@@ -13,13 +25,7 @@ const MemberCard = (props: MemberProps) => {
 
   return (
     <StyledBox
-      sx={{
-        transition: "transform 0.3s ease-in-out",
-        _hover :{
-          cursor: "pointer",
-          transform: "scale(1.02)"
-        }
-      }}
+      sx={STYLES.mainCardWrapper}
       as='link'
       to={loggedUser.id === props.id ? "/auth/my-profile" : `/auth/members/${props.id}`}
     >

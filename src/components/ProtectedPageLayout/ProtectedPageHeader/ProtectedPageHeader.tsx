@@ -22,7 +22,7 @@ const STYLES = {
       paddingLeft: "2rem",
       paddingRight: "2rem",
     },
-    "@media(min-width: 769px)":{
+    "@media(min-width: 768px)":{
       left: "220px"
     }
   },
@@ -33,7 +33,7 @@ const STYLES = {
       width: "90%",
       textAlign: "center"
     },
-    "@media(min-width: 769px)":{
+    "@media(min-width: 768px)":{
       textAlign: "left"
     }
   }

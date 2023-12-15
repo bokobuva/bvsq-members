@@ -50,7 +50,7 @@ const StyledBox = ( props: StyledBoxProps ) => {
         <Box 
           as={Link} 
           to={props.to}
-          padding={props.isLink ? "1rem" : "initial"}
+          padding="1rem"
           sx={{...SECTION_STYLES, ...props.sx}} 
           {...props.rest}
         >
@@ -59,7 +59,7 @@ const StyledBox = ( props: StyledBoxProps ) => {
         :
         <Box 
           as={props.as} 
-          padding={props.isLink ? "1rem" : "initial"}
+          padding="initial"
           sx={{...SECTION_STYLES, ...props.sx}} 
           {...props.rest}
         >

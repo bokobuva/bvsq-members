@@ -8,9 +8,11 @@ import { USER } from '../../mock/dummyData'
 
 const STYLES = {
   mainWrapper: {
+    fontSize: "16px",
     minH: "100dvh",
     backgroundColor: "#0b0d0d",
-    "@media(min-width: 769px)":{
+    overflow: "hidden",
+    "@media(min-width: 768px)":{
       paddingLeft: "220px",
     }
   },
@@ -31,7 +33,6 @@ interface ChildrenProps {
 
 const ProtectedPageLayout = ({ children }: ChildrenProps) => {
   const {isOpen, onOpen, onClose} = useDisclosure()
-
   
   return (
     <>
@@ -39,7 +40,7 @@ const ProtectedPageLayout = ({ children }: ChildrenProps) => {
       <Box sx={STYLES.mainWrapper}>
         <ProtectedPageHeader onOpen={onOpen} loggedUserData={USER}/>
         <Box paddingTop="4rem">
-          <Box as='main' sx={STYLES.boxWrapper}>
+          <Box as='main' sx={STYLES.boxWrapper} >
             {children}
           </Box>
         </Box>

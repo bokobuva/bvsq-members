@@ -38,12 +38,14 @@ const initialSession = {
   statusText: "",
 };
 
+type SessionArg = (() => void) | (() => null)
+
 interface ContextState {
   loggedUser: UserProfileProps;
   session: SessionProps;
   handleGetSession: (
-    arg1: (() => void) | (() => null),
-    arg2: (() => void) | (() => null)
+    arg1: SessionArg ,
+    arg2: SessionArg 
   ) => void;
 }
 
@@ -60,10 +62,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
     useState<UserProfileProps>(initialLoggedUser);
   const [session, setSession] = useState<SessionProps>(initialSession);
 
-  const handleGetSession = (
-    navigateToSuccess: (() => void) | (() => null),
-    navigateToError: (() => void) | (() => null)
-  ) => {
+  const handleGetSession = (navigateToSuccess: SessionArg, navigateToError: SessionArg) => {
     axios
       .get("/api/session")
       .then((res) => {

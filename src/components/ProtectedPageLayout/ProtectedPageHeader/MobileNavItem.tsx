@@ -5,7 +5,7 @@ const STYLES = {
   hamburgerMenuStyles: {
     alignItems: "center",
     justifyContent: "flex-start",
-    "@media(min-width: 769px)":{
+    "@media(min-width: 768px)":{
       display: "none"
     }
   },
