@@ -9,7 +9,7 @@ const MemberProfilePage = () => {
   const { userData } = useFetchUserProfileData(id || "")
 
   return (userData && 
-    <ProfilePageContent isMyProfile={false} user={userData} />
+    <ProfilePageContent isMyProfile={false} {...userData} />
   )
 }
 

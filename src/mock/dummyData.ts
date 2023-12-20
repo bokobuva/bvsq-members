@@ -1,7 +1,10 @@
 import Member1Image from "../static/avatar_1.jpg"
 import Member2Image from "../static/avatar.jpg"
 import Member3Image from "../static/profile_img_1.jpg"
-import { MemberProps, UserProfileProps } from "../utils/types"
+import LargeImage from "../static/large_img.jpg"
+import Gun from "../static/gun.avif"
+import Gun2 from "../static/gun2.avif"
+import { MemberProps, UserProfileProps, TierDataProps, TierImageProps } from "../utils/types"
 
 export const USER: UserProfileProps = {
   email : "username_1@email.com",
@@ -129,3 +132,58 @@ export const Members: MemberProps[] = [
     experience: null,
   }
 ]
+
+
+export const Tier1: TierImageProps[] = [
+  {
+    imageId: "1",
+    imageSrc: Member1Image
+  }, 
+  {
+    imageId: "2",
+    imageSrc: Member2Image
+  }, 
+  {
+    imageId: "3",
+    imageSrc: Member3Image
+  }, 
+  {
+    imageId: "4",
+    imageSrc: LargeImage
+  }, 
+  {
+    imageId: "12",
+    imageSrc: Gun
+  }, 
+  {
+    imageId: "13",
+    imageSrc: Gun2
+  }, 
+]
+
+export const Tier2: TierImageProps[] = [
+  {
+    imageId: "8",
+    imageSrc: Member1Image
+  }, 
+  {
+    imageId: "9",
+    imageSrc: Member2Image
+  }, 
+]
+export const Tier3: TierImageProps[] = [
+  {
+    imageId: "10",
+    imageSrc: Member1Image
+  }, 
+  {
+    imageId: "11",
+    imageSrc: Member2Image
+  },
+]
+
+export const TierData: string = JSON.stringify({
+  "tier1": { "tierId": "1", "arr": Tier1 },
+  "tier2": { "tierId": "2", "arr": Tier2 },
+  "tier3": { "tierId": "3", "arr": Tier3 },
+})

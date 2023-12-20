@@ -17,11 +17,10 @@ const LoginPage: React.FC = () => {
   const handleLoginToServer = useMutation({
     mutationFn: (loginData: LoginToServerProps) => 
       axios.post("/api/login", loginData)
-          .then(res => {
-            if(res.data.success) {
-              // changeIsLogged(true)
-              navigate("/auth/my-profile")
-          }})
+        .then(res => {
+          if(res.status === 200) {
+            navigate("/auth/my-profile")
+        }})
   })
 
   const validationSchema = Yup.object({

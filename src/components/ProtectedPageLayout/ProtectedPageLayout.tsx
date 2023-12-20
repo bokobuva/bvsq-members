@@ -28,24 +28,39 @@ const STYLES = {
 }
 
 interface ChildrenProps {
-  children: ReactNode
+  children: ReactNode,
+  isTierImage?: boolean
 }
 
-const ProtectedPageLayout = ({ children }: ChildrenProps) => {
+const ProtectedPageLayout = ({ children, isTierImage }: ChildrenProps) => {
   const {isOpen, onOpen, onClose} = useDisclosure()
   
   return (
     <>
-      <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
-      <Box sx={STYLES.mainWrapper}>
-        <ProtectedPageHeader onOpen={onOpen} loggedUserData={USER}/>
-        <Box paddingTop="4rem">
-          <Box as='main' sx={STYLES.boxWrapper} >
-            {children}
+      {!isTierImage ?
+        <>
+          <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
+          <Box sx={STYLES.mainWrapper}>
+            <ProtectedPageHeader onOpen={onOpen} loggedUserData={USER}/>
+            <Box paddingTop="4rem">
+              <Box as='main' sx={STYLES.boxWrapper} >
+                {children}
+              </Box>
+            </Box>
+            <ProtectedPageFooter />
           </Box>
+        </>
+      :
+        <Box sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#0b0d0d",
+          minHeight: "100dvh"
+        }}>
+          {children}
         </Box>
-        <ProtectedPageFooter />
-      </Box>
+      }
     </>
   )
 }

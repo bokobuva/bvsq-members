@@ -1,9 +1,8 @@
 import MemberInfoSection from "../MemberInfoSection/MemberInfoSection";
 import { IsMyProfileProps } from "../../../utils/types";
-// import Overview from './OverView'
-import { Flex, Heading, Box, Text, SimpleGrid } from "@chakra-ui/react";
+import { Flex, Heading, Box } from "@chakra-ui/react";
 import StyledBox from "../StyledBox/StyledBox";
-import TierBox from "./TierBox";
+import Tier from "./Tier";
 
 const ProfilePageContent = (props: IsMyProfileProps) => {
   return (
@@ -52,53 +51,8 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
         <Heading as="h6" fontSize="1.275rem">
           Gear
         </Heading>
-        <Text as="span" fontStyle="italic">
-          *A tier is unlocked once all the fields in the current one are filled!
-        </Text>
-        <Text>TIER I</Text>
-        <SimpleGrid
-          columns={{ base: 2, sm: 3, md: 3, lg: 4, xl: 5 }}
-          spacing={{ base: 2, sm: 4 }}
-          mb="1rem"
-        >
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-        </SimpleGrid>
-        <Text>TIER II</Text>
-        <SimpleGrid
-          columns={{ base: 1, sm: 3, md: 3, lg: 4, xl: 5 }}
-          spacing={4}
-          mb="1rem"
-        >
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-        </SimpleGrid>
-        <Text>TIER III</Text>
-        <SimpleGrid
-          columns={{ base: 1, sm: 3, md: 3, lg: 4, xl: 5 }}
-          spacing={4}
-        >
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-          <TierBox />
-        </SimpleGrid>
+        {/* <Tier id={props.id} isMyprofile={props.isMyProfile}/> */}
+        <Tier {...props}/>
       </StyledBox>
     </>
   );

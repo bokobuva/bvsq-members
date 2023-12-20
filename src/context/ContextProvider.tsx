@@ -4,13 +4,15 @@ import {
   // useEffect,
   ReactNode,
   useState,
+  Dispatch,
+  SetStateAction
 } from "react";
 // import { reducer, initialState } from "./reducer";
 // import { constants } from "../constants/FEConstants";
 import axios from "axios";
 import { UserProfileProps } from "../utils/types";
 import { USER } from "../mock/dummyData";
-import { SessionProps } from "../utils/types";
+import { SessionProps, TierDataProps } from "../utils/types";
 
 interface ContextProviderProps {
   children: ReactNode;
@@ -38,6 +40,8 @@ const initialSession = {
   statusText: "",
 };
 
+const initialTierData = {}
+
 type SessionArg = (() => void) | (() => null)
 
 interface ContextState {
@@ -47,12 +51,16 @@ interface ContextState {
     arg1: SessionArg ,
     arg2: SessionArg 
   ) => void;
+  tierData: TierDataProps
+  setTierData: Dispatch<SetStateAction<TierDataProps>>
 }
 
 export const Context = createContext<ContextState>({
   loggedUser: initialLoggedUser,
   session: initialSession,
   handleGetSession: () => {},
+  tierData: {},
+  setTierData: () => {}
 });
 
 export const ContextProvider: React.FC<ContextProviderProps> = ({
@@ -61,6 +69,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
   const [loggedUser, setLoggedUser] =
     useState<UserProfileProps>(initialLoggedUser);
   const [session, setSession] = useState<SessionProps>(initialSession);
+  const [tierData, setTierData] = useState<TierDataProps>(initialTierData)
 
   const handleGetSession = (navigateToSuccess: SessionArg, navigateToError: SessionArg) => {
     axios
@@ -89,6 +98,8 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
     loggedUser,
     session,
     handleGetSession,
+    tierData, 
+    setTierData
   };
 
   return <Context.Provider value={contextObj}>{children}</Context.Provider>;

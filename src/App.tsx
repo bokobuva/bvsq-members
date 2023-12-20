@@ -17,6 +17,8 @@ import ErrorPage from "./pages/ErrorPage/ErrorPage.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.js";
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import TierPage from "./pages/TierPage/TierPage.js";
+
 const theme = extendTheme({
   colors,
   icons,
@@ -43,6 +45,10 @@ const router = createBrowserRouter([
       {
         path: "members/:id",
         element: <ProtectedPageLayout children={<MemberProfilePage />} />,
+      },
+      {
+        path: ":tier/:imageId",
+        element: <ProtectedPageLayout children={<TierPage />} isTierImage/>,
       },
       {
         path: "*",

@@ -8,7 +8,7 @@ const MyProfile = () => {
 
   return (
       userData && 
-      <ProfilePageContent isMyProfile={true} user={userData} />
+      <ProfilePageContent isMyProfile={true} {...userData} />
     )
 }
 

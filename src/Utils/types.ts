@@ -31,3 +31,22 @@ export interface SessionProps {
   status: number,
   statusText: string
 }
+
+export interface TierImageProps {
+  imageId: string,
+  imageSrc: string
+}
+
+export interface TierProps {
+  title: string
+  tierId: string,
+  arr: TierImageProps[],
+}
+
+export interface TierDataProps {
+  [key: string]: TierProps
+}
+
+// tierId, imageSrc // pri dodavanje na slika kon postoecki tier
+
+// nov tier propery title""//

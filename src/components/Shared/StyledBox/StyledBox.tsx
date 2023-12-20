@@ -9,6 +9,7 @@ interface StyledBoxProps {
   rest?: object,
   isLink?: boolean
   to?: string
+  target?: string
 }
 
 const StyledBox = ( props: StyledBoxProps ) => {
@@ -50,6 +51,7 @@ const StyledBox = ( props: StyledBoxProps ) => {
         <Box 
           as={Link} 
           to={props.to}
+          target={props.target || "_self"}
           padding="1rem"
           sx={{...SECTION_STYLES, ...props.sx}} 
           {...props.rest}
