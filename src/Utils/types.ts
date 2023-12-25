@@ -38,15 +38,9 @@ export interface TierImageProps {
 }
 
 export interface TierProps {
-  title: string
   tierId: string,
   arr: TierImageProps[],
 }
-
-export interface TierDataProps {
-  [key: string]: TierProps
-}
-
 // tierId, imageSrc // pri dodavanje na slika kon postoecki tier
 
 // nov tier propery title""//

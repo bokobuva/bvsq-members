@@ -14,62 +14,72 @@ import { TierImageProps } from "../../../utils/types";
 import { Context } from "../../../context/ContextProvider";
 
 interface RemoveImageFromTier {
-  tier: string
-  selectedTierImage: TierImageProps
-  setSelectedTierImage: Dispatch<SetStateAction<TierImageProps>>
-  isOpen: boolean
-  onClose: () => void,
+  tierId: string;
+  selectedTierImage: TierImageProps | {};
+  setSelectedTierImage: Dispatch<SetStateAction<TierImageProps | {}>>;
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-const RemoveImageFromTierAlert = ({tier, selectedTierImage, setSelectedTierImage, isOpen, onClose}: RemoveImageFromTier) => {
-  const { tierData, setTierData } = useContext(Context)
+const RemoveImageFromTierAlert = ({
+  tierId,
+  selectedTierImage,
+  setSelectedTierImage,
+  isOpen,
+  onClose,
+}: RemoveImageFromTier) => {
+  const { tierData, setTierData } = useContext(Context);
 
-  const removeItem = (tier: string, _imageId: string) => {
-    setTierData({...tierData,
-      tier: {
-        ...tierData.tier,
-        tierId: tierData.tier.tierId,
-        arr: [...tierData[tier].arr.filter(item => item.imageId !== _imageId)]
-      }
-    })
-    
-    debugger
-    setSelectedTierImage({})
-    onClose()
-  }
+  const removeItem = (tierId: string, _imageId: string) => {
+    setTierData([
+      ...tierData.map((tier) =>
+        tier.tierId === tierId
+          ? {
+              ...tier,
+              arr: tier.arr.filter((image) => image.imageId !== _imageId),
+            }
+          : tier
+      ),
+    ]);
+
+    setSelectedTierImage({});
+    onClose();
+  };
 
   const cancelRemoveItem = () => {
-    setSelectedTierImage({})
-    onClose()
-  }
-  
+    setSelectedTierImage({});
+    onClose();
+  };
+
   return (
     <AlertDialog
-      motionPreset='slideInBottom'
+      motionPreset="slideInBottom"
       onClose={onClose}
       isOpen={isOpen}
       isCentered
     >
-    <AlertDialogOverlay />
-    <AlertDialogContent>
-      <AlertDialogHeader>Remove image from tier</AlertDialogHeader>
-      <AlertDialogBody>
-        <Flex alignItems="center">
-          <Text marginLeft="2rem">
-            Are you sure you want to remove the image from tier?
-          </Text>
-        </Flex>
-      </AlertDialogBody>
-      <AlertDialogFooter>
-        <Button onClick={cancelRemoveItem}>
-          Cancel
-        </Button>
-        <Button colorScheme='red' ml={3} onClick={() => removeItem(tier, selectedTierImage.imageId)}>
-          Remove
-        </Button>
-      </AlertDialogFooter>
-    </AlertDialogContent>
-  </AlertDialog>
+      <AlertDialogOverlay />
+      <AlertDialogContent>
+        <AlertDialogHeader>Remove image from tier</AlertDialogHeader>
+        <AlertDialogBody>
+          <Flex alignItems="center">
+            <Text marginLeft="2rem">
+              Are you sure you want to remove the image from tier?
+            </Text>
+          </Flex>
+        </AlertDialogBody>
+        <AlertDialogFooter>
+          <Button onClick={cancelRemoveItem}>Cancel</Button>
+          <Button
+            colorScheme="red"
+            ml={3}
+            onClick={() => removeItem(tierId, selectedTierImage.imageId)}
+          >
+            Remove
+          </Button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 };
 

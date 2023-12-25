@@ -5,7 +5,7 @@ import { useFetchTierImage } from "../../hooks/hooks";
 const TierPage = () => {
   const { tier, imageId } = useParams();
 
-  const { tierImage } = useFetchTierImage(imageId || "", tier || "");
+  const { tierImage } = useFetchTierImage(imageId || "", parseInt(tier));
 
   return (
     tierImage && (
@@ -17,12 +17,9 @@ const TierPage = () => {
         
       >
         <Image
-          // htmlWidth="100%"
-          // htmlHeight="auto"
           loading="lazy"
           srcSet={tierImage.imageSrc}
           maxWidth="unset"
-          // objectFit="contain"
         />
       </Box>
     )

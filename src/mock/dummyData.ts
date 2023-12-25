@@ -4,7 +4,7 @@ import Member3Image from "../static/profile_img_1.jpg"
 import LargeImage from "../static/large_img.jpg"
 import Gun from "../static/gun.avif"
 import Gun2 from "../static/gun2.avif"
-import { MemberProps, UserProfileProps, TierDataProps, TierImageProps } from "../utils/types"
+import { MemberProps, UserProfileProps, TierImageProps } from "../utils/types"
 
 export const USER: UserProfileProps = {
   email : "username_1@email.com",
@@ -182,8 +182,8 @@ export const Tier3: TierImageProps[] = [
   },
 ]
 
-export const TierData: string = JSON.stringify({
-  "tier1": { "tierId": "1", "arr": Tier1 },
-  "tier2": { "tierId": "2", "arr": Tier2 },
-  "tier3": { "tierId": "3", "arr": Tier3 },
-})
+export const TierData: string = JSON.stringify([
+  { tierId: "1", arr: Tier1 },
+  { tierId: "2", arr: Tier2 },
+  { tierId: "3", arr: Tier3 },
+])

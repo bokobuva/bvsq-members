@@ -1,7 +1,7 @@
-import { useState, Dispatch, SetStateAction } from "react";
+import { useState } from "react";
 import StyledBox from "../StyledBox/StyledBox";
-import { Image, Box, Button, Tooltip, Text, useDisclosure } from "@chakra-ui/react";
-import { TierImageProps, TierDataProps } from "../../../utils/types";
+import { Image, Box, Button, Tooltip, useDisclosure } from "@chakra-ui/react";
+import { TierImageProps } from "../../../utils/types";
 import { Link } from "react-router-dom";
 import { TrashCanIcon } from "../../../utils/icons";
 import { FullScreenIcon } from "../../../utils/icons";
@@ -9,14 +9,16 @@ import RemoveImageFromTierAlert from "./RemoveImageFromTierAlert";
 
 interface TierImageBoxProps {
   image: TierImageProps;
-  tier: string;
+  tierId: string;
   isMyprofile: boolean;
+  index: number
 }
 
 const TierImageBox = ({
-  tier,
+  tierId,
   isMyprofile,
   image,
+  index
 }: TierImageBoxProps) => {
   const STYLES = {
     imgStyles: {
@@ -26,10 +28,9 @@ const TierImageBox = ({
     },
   };
 
-  const [selectedTierImage, setSelectedTierImage] = useState<TierImageProps>({});
-
+  const [selectedTierImage, setSelectedTierImage] = useState<TierImageProps | {}>({});
   const { isOpen, onOpen, onClose } = useDisclosure();
-
+  
   return (
     <>
       <StyledBox
@@ -89,7 +90,7 @@ const TierImageBox = ({
               maxWidth="1.5rem"
               as={Link}
               target="_blank"
-              to={`/auth/${tier}/${image.imageId}`}
+              to={`/auth/${index + 1}/${image.imageId}`}
             >
               <FullScreenIcon />
             </Box>
@@ -122,7 +123,7 @@ const TierImageBox = ({
       </StyledBox>
       {isOpen && (
         <RemoveImageFromTierAlert
-          tier={tier}
+          tierId={tierId}
           selectedTierImage={selectedTierImage}
           setSelectedTierImage={setSelectedTierImage}
           isOpen={isOpen}

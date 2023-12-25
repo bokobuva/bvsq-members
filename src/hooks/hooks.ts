@@ -3,7 +3,7 @@ import { AxiosResponse } from "axios";
 import {
   UserProfileProps,
   MemberProps,
-  TierDataProps,
+  TierProps,
   TierImageProps
 } from "../utils/types";
 import { Members, TierData } from "../mock/dummyData";
@@ -53,11 +53,10 @@ export const useFetchAllMemebers = (_dataArr: MemberProps[] | any) => {
 };
 
 export const useFetchTierData = (ID: string) => {
-  // const [tierData, setTierData] = useState<TierDataProps>({});
 
   const { tierData, setTierData } = useContext(Context)
 
-  const handleFetchData = async (data: TierDataProps | any): Promise<void> => {
+  const handleFetchData = async (data: TierProps[] | any): Promise<void> => {
     const response = await data
     setTierData(JSON.parse(response));
   };
@@ -71,35 +70,41 @@ export const useFetchTierData = (ID: string) => {
   return { tierData };
 };
 
-export const useFetchTierImage = (ID: string, tier:string ) => {
+export const useFetchTierImage = (ID: string, index:number) => {
   const [tierImage, setTierImage] = useState<string>("")
+  const data = JSON.parse(TierData)
+  console.log("data", data)
 
-  const handleFetchImage = async (data: TierDataProps | any): Promise<void> => {
-    const response = await data[tier].arr.find((el:TierImageProps) => el.imageId === ID)
+  const handleFetchImage = async (data: TierProps[]): Promise<void> => {
+    const response = await data[+index -1].arr.find((el:TierImageProps) => el.imageId === ID)
     setTierImage(response)
   }
 
   useEffect(() => {
     // setTimeout(() => {
-      handleFetchImage(JSON.parse(TierData))
-    // }, 2000)
+      handleFetchImage(data)
+    // }, 6000)
   }, [])
 
   return { tierImage }
 }
 
 
-export const useDeleteTierImage = (ID: string, tier: string ) => {
+// export const useDeleteTierImage = (tierId: string, ID: string) => {
+//   const { tierData, setTierData } = useContext(Context)
 
-  const handleDelete = () => TierData[tier].arr.filter(item => item.imageId !== ID)
+//   const handleDelete = () => {
+//     setTierData(tierData.map(tier => tier.tierId === tierId ? ({...tier, arr: tier.arr.filter(image => image.imageId !== ID)}) : tier))
+//     // }}))
+//   }
 
-  useEffect(() => {
-    setTimeout(() => {
-      handleDelete()
-    }, 2000)
-  }, [])
+//   useEffect(() => {
+//     setTimeout(() => {
+//       handleDelete()
+//     }, 2000)
+//   }, [])
 
-  return TierData 
-}
+//   return { tierData }
+// }
 
 // REACT QUERY TRYOUTS
