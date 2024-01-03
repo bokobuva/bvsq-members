@@ -1,5 +1,5 @@
 export interface MemberProps {
-  id: string,
+  id: number,
   image: string | null,
   name: string,
   role: string,
@@ -26,20 +26,41 @@ export interface LoginToServerProps {
   password: string | null
 }
 
+export interface SessionData {
+  email: string,
+  id: number,
+  image: string | null
+  last_active: string,
+  name: string,
+  ranks: [],
+  role: string
+}
+
 export interface SessionProps {
-  data: object,
-  status: number,
-  statusText: string
+  email:string
+  id: number
+  image: string | null
+  last_active: string
+  name: string
+  ranks: string[]
+  role: string
 }
 
 export interface TierImageProps {
-  imageId: string,
-  imageSrc: string
+  id: number,
+  url: string,
+  tier_id?: number,
+  created_at?: string,
+  updated_at?: string
 }
 
 export interface TierProps {
-  tierId: string,
-  arr: TierImageProps[],
+  id: number,
+  user_id: number,
+  order?: number,
+  created_at?: string,
+  updated_at?: string,
+  images: TierImageProps[],
 }
 // tierId, imageSrc // pri dodavanje na slika kon postoecki tier
 

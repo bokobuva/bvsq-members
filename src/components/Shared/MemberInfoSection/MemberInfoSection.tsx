@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { Context } from "../../../context/ContextProvider";
 import { Box, Text, SimpleGrid, Flex, Heading, Grid, GridItem, Progress, useTheme } from '@chakra-ui/react'
 import { Image } from '@chakra-ui/react';
 import StyledBox from '../StyledBox/StyledBox';
@@ -29,6 +31,7 @@ const generateStyles = (theme: object) => ({
   teamInfoStyles: {
     borderRadius: "0.5rem",
     border: `1px solid ${theme.colors.main.customGrey}`,
+    // border: `1px solid ${(theme) => theme.colors.main.customGrey}`,
     "& div[role='progressbar']":{
       backgroundColor: `${theme.colors.main.customGrey}`
     }
@@ -42,6 +45,8 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
   const theme = useTheme()
   const STYLES = generateStyles(theme)
 
+  const { session } = useContext(Context)
+
   return (
     <StyledBox as="section">
       <Flex 
@@ -51,7 +56,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
       >
 
         {/* profile picture*/}
-        <ProfileImage image={props?.image} fromMembers={false}/>
+        <ProfileImage image={session?.image} fromMembers={false}/>
         <SimpleGrid 
           columns={{base: 1, sm: 1, md:1, lg: 1}} 
           spacing={4} 
@@ -69,7 +74,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
             flexDirection={{base: "column", sm: "row"}}
           > 
             <Heading variant="h2">
-              {props?.name}
+              {session?.name}
             </Heading>
             <Text as="p" ml={{base: "0", sm: "1.5rem"}}>
               <Text as="span" mr="0.5rem">

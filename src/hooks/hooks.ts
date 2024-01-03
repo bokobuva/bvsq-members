@@ -1,5 +1,5 @@
 import { useEffect, useState, useContext } from "react";
-import { AxiosResponse } from "axios";
+import axios, { AxiosResponse } from "axios";
 import {
   UserProfileProps,
   MemberProps,
@@ -8,6 +8,7 @@ import {
 } from "../utils/types";
 import { Members, TierData } from "../mock/dummyData";
 import { Context } from "../context/ContextProvider";
+import { useQuery, useMutation } from "@tanstack/react-query";
 
 
 // import { useMutation } from "@tanstack/react-query";
@@ -15,13 +16,11 @@ import { Context } from "../context/ContextProvider";
 // FETTCHING DATA THE OLD CLASSIC WAY
 
 //fetching the Profile Data for the user that has logged in
-export const useFetchUserProfileData = (ID: string) => {
+export const useFetchUserProfileData = (ID: number) => {
   const [userData, setUserData] = useState<MemberProps>();
 
   const handleFetchUserData = async (data: MemberProps[]): Promise<void> => {
-    const response = await data.find(
-      (member: { id: string }) => member.id === ID
-    );
+    const response = await data.find((member => member.id === ID))
     setUserData(response);
   };
 
@@ -52,7 +51,7 @@ export const useFetchAllMemebers = (_dataArr: MemberProps[] | any) => {
   return { dataArr };
 };
 
-export const useFetchTierData = (ID: string) => {
+export const useFetchTierData = (ID: number) => {
 
   const { tierData, setTierData } = useContext(Context)
 
@@ -70,13 +69,14 @@ export const useFetchTierData = (ID: string) => {
   return { tierData };
 };
 
-export const useFetchTierImage = (ID: string, index:number) => {
-  const [tierImage, setTierImage] = useState<string>("")
+
+export const useFetchTierImage = (ID: number, index:number) => {
+  const [tierImage, setTierImage] = useState<TierImageProps | undefined>()
   const data = JSON.parse(TierData)
   console.log("data", data)
 
   const handleFetchImage = async (data: TierProps[]): Promise<void> => {
-    const response = await data[+index -1].arr.find((el:TierImageProps) => el.imageId === ID)
+    const response = await data[+index -1].images.find((el:TierImageProps) => el.id === ID)
     setTierImage(response)
   }
 
@@ -108,3 +108,17 @@ export const useFetchTierImage = (ID: string, index:number) => {
 // }
 
 // REACT QUERY TRYOUTS
+
+
+
+
+
+  // const deletePost = useMutation((id) => {
+  //   return axios.delete(`http://localhost:3004/posts/${id}`);
+  // });
+
+  // const mutation = useMutation({
+  //   mutationFn: (newTodo) => {
+  //     return axios.post('/todos', newTodo)
+  //   },
+  // })

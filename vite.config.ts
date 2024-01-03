@@ -10,6 +10,11 @@ export default defineConfig({
         target: "https://bvsq.mk/api-v2",
         changeOrigin: true,
         rewrite: path => path.replace(/^\/api/, "")
+      },
+      "/cdn":{
+        target: "https://bvsq.mk/cdn",
+        changeOrigin: true,
+        rewrite: path => path.replace(/^\/cdn/, "")
       }
     }
   }

@@ -6,30 +6,35 @@ import { Link } from "react-router-dom";
 import { TrashCanIcon } from "../../../utils/icons";
 import { FullScreenIcon } from "../../../utils/icons";
 import RemoveImageFromTierAlert from "./RemoveImageFromTierAlert";
+// import axios from "axios";
 
 interface TierImageBoxProps {
   image: TierImageProps;
-  tierId: string;
+  refetchTiers: () => void,
   isMyprofile: boolean;
   index: number
 }
 
 const TierImageBox = ({
-  tierId,
   isMyprofile,
   image,
-  index
+  index,
+  refetchTiers
 }: TierImageBoxProps) => {
   const STYLES = {
     imgStyles: {
-      filter: image.imageId ? "none" : "grayscale(95%) brightness(20%)",
+      filter: image.id ? "none" : "grayscale(95%) brightness(20%)",
       backfaceVisibility: "hidden",
       transition: "0.5s ease",
     },
   };
 
-  const [selectedTierImage, setSelectedTierImage] = useState<TierImageProps | {}>({});
+  const [selectedTierImage, setSelectedTierImage] = useState<TierImageProps | undefined>();
   const { isOpen, onOpen, onClose } = useDisclosure();
+
+  // const handleDeleteTierImage = (imageId: string) => {
+  //   axios.delete(`/api/tiers-image/${imageId}`);
+  // };
   
   return (
     <>
@@ -42,6 +47,7 @@ const TierImageBox = ({
           justifyContent: "center",
           alignItems: "center",
           position: "relative",
+          height: "156px",
           "&:hover": {
             "& div": {
               opacity: 1,
@@ -53,9 +59,10 @@ const TierImageBox = ({
         }}
       >
         <Image
-          src={image.imageSrc}
+          // src={image.url}
+          src={`/cdn/${image.url}`}
           maxH="140px"
-          alt="Image of the team logo"
+          alt="Tier image"
           sx={STYLES.imgStyles}
         />
         <Box
@@ -90,7 +97,7 @@ const TierImageBox = ({
               maxWidth="1.5rem"
               as={Link}
               target="_blank"
-              to={`/auth/${index + 1}/${image.imageId}`}
+              to={`/auth/${index + 1}/${image.id}`}
             >
               <FullScreenIcon />
             </Box>
@@ -123,11 +130,11 @@ const TierImageBox = ({
       </StyledBox>
       {isOpen && (
         <RemoveImageFromTierAlert
-          tierId={tierId}
           selectedTierImage={selectedTierImage}
           setSelectedTierImage={setSelectedTierImage}
           isOpen={isOpen}
           onClose={onClose}
+          refetchTiers={refetchTiers}
         />
       )}
     </>

@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useContext } from "react";
+import { Dispatch, SetStateAction, useRef } from "react";
 import {
   Flex,
   Text,
@@ -11,43 +11,40 @@ import {
   Button,
 } from "@chakra-ui/react";
 import { TierImageProps } from "../../../utils/types";
-import { Context } from "../../../context/ContextProvider";
+import axios from "axios";
+import { useMutation } from "@tanstack/react-query";
 
 interface RemoveImageFromTier {
-  tierId: string;
-  selectedTierImage: TierImageProps | {};
-  setSelectedTierImage: Dispatch<SetStateAction<TierImageProps | {}>>;
+  selectedTierImage: TierImageProps | undefined;
+  setSelectedTierImage: Dispatch<SetStateAction<TierImageProps | undefined>>;
   isOpen: boolean;
   onClose: () => void;
+  refetchTiers: () => void
 }
 
 const RemoveImageFromTierAlert = ({
-  tierId,
   selectedTierImage,
   setSelectedTierImage,
   isOpen,
   onClose,
+  refetchTiers
 }: RemoveImageFromTier) => {
-  const { tierData, setTierData } = useContext(Context);
 
-  const removeItem = (tierId: string, _imageId: string) => {
-    setTierData([
-      ...tierData.map((tier) =>
-        tier.tierId === tierId
-          ? {
-              ...tier,
-              arr: tier.arr.filter((image) => image.imageId !== _imageId),
-            }
-          : tier
-      ),
-    ]);
+  const alertRef = useRef<HTMLButtonElement>(null)
 
-    setSelectedTierImage({});
-    onClose();
-  };
+  const { mutate: deleteImage, error: imageError, isLoading: isDeleteImageLoading } = useMutation({
+    mutationFn: async (imageId: number) => {
+      axios.delete(`/api/tiers-image/${imageId}`)
+        .then(res => {
+          if(res.status === 200) {
+            refetchTiers()
+          }
+        })
+    }
+  })
 
   const cancelRemoveItem = () => {
-    setSelectedTierImage({});
+    setSelectedTierImage();
     onClose();
   };
 
@@ -57,7 +54,9 @@ const RemoveImageFromTierAlert = ({
       onClose={onClose}
       isOpen={isOpen}
       isCentered
+      leastDestructiveRef={alertRef}
     >
+      {isDeleteImageLoading && <Text>Deleting image...</Text>}
       <AlertDialogOverlay />
       <AlertDialogContent>
         <AlertDialogHeader>Remove image from tier</AlertDialogHeader>
@@ -73,7 +72,7 @@ const RemoveImageFromTierAlert = ({
           <Button
             colorScheme="red"
             ml={3}
-            onClick={() => removeItem(tierId, selectedTierImage.imageId)}
+            onClick={() => (selectedTierImage && deleteImage(selectedTierImage.id))}
           >
             Remove
           </Button>

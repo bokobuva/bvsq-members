@@ -18,26 +18,28 @@ interface ContextProviderProps {
   children: ReactNode;
 }
 
-const initialLoggedUser = {
-  id: "",
+
+
+const initialSession = {
+  email: "",
+  id: 0,
   image: null,
+  last_active: "",
   name: "",
+  ranks: [],
   role: "",
+};
+
+const initialLoggedUser = {
+  ...initialSession,
   dateJoined: "",
   gamesPlayed: 0,
   teamName: "",
   teamEmblem: "",
   level: 0,
   experience: 0,
-  email: "",
   emailVerified: null,
   password: "",
-};
-
-const initialSession = {
-  data: {},
-  status: 0,
-  statusText: "",
 };
 
 type SessionArg = (() => void) | (() => null)
@@ -71,24 +73,25 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
   const handleGetSession = (navigateToSuccess: SessionArg, navigateToError: SessionArg) => {
     axios
       .get("/api/session")
-      .then((res) => {
-        if (res?.statusText === "OK") {
-          setLoggedUser(USER);
-          setSession({
-            data: res.data,
-            status: res.status,
-            statusText: res.statusText,
-          });
-          navigateToSuccess();
-        }
-      })
-      .catch((error) => {
-        if (error.response?.statusText === "Unauthorized") {
-          setLoggedUser(initialLoggedUser);
-          setSession(initialSession);
-          navigateToError();
-        }
-      });
+        .then((res) => {
+          if (res?.statusText === "OK") {
+            setLoggedUser(USER);
+            // setSession({
+            //   data: res.data,
+            //   status: res.status,
+            //   statusText: res.statusText,
+            // });
+            setSession({...res.data});
+            navigateToSuccess();
+          }
+        })
+        .catch((error) => {
+          if (error.response?.statusText === "Unauthorized") {
+            // setLoggedUser(initialLoggedUser);
+            setSession(initialSession);
+            navigateToError();
+          }
+        });
   };
 
   const contextObj = {

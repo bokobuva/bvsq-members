@@ -9,7 +9,6 @@ import { MemberProps, UserProfileProps, TierImageProps } from "../utils/types"
 export const USER: UserProfileProps = {
   email : "username_1@email.com",
   emailVerified: null,
-  id: "clmgpef4e000cv2zopx3d78ij",
   image: Member1Image,
   name: "User",
   password: "$2b$10$VFRVTQb0riCuECOx7dC4RuxGu45W8NRZVeXt11AHP9QU5YSR.24Ua",
@@ -24,7 +23,7 @@ export const USER: UserProfileProps = {
 
 export const Members: MemberProps[] = [
   {
-    id: "1",
+    id: 1,
     image: Member2Image,
     name: "Member 1",
     role:"Commander",
@@ -36,7 +35,7 @@ export const Members: MemberProps[] = [
     experience: null,
   },
   {
-    id: "2",
+    id: 2,
     image: Member1Image,
     name: "Member 2",
     role: "Sergeant",
@@ -48,7 +47,7 @@ export const Members: MemberProps[] = [
     experience: null,
   },
   {
-    id: "3",
+    id: 12,
     image: Member3Image,
     name: "Member 3",
     role:"user",
@@ -60,7 +59,7 @@ export const Members: MemberProps[] = [
     experience: null,
   },
   {
-    id: "4",
+    id: 4,
     image: Member3Image,
     name: "Member 4",
     role:"Lieutenant",
@@ -72,7 +71,7 @@ export const Members: MemberProps[] = [
     experience: null,
   },
   {
-    id: "5",
+    id: 5,
     image: Member2Image,
     name: "Member 5",
     role:"Commander",
@@ -84,7 +83,7 @@ export const Members: MemberProps[] = [
     experience: null,
   },
   {
-    id: "6",
+    id: 6,
     image: Member1Image,
     name: "Member 6",
     role: "Sergeant",
@@ -96,7 +95,7 @@ export const Members: MemberProps[] = [
     experience: null,
   },
   {
-    id: "7",
+    id: 7,
     image: Member2Image,
     name: "Member 7",
     role:"user",
@@ -108,7 +107,7 @@ export const Members: MemberProps[] = [
     experience: null,
   },
   {
-    id: "8",
+    id: 8,
     image: Member3Image,
     name: "Member 8",
     role:"Lieutenant",
@@ -120,7 +119,7 @@ export const Members: MemberProps[] = [
     experience: null,
   },
   {
-    id: "clmgpef4e000cv2zopx3d78ij",
+    id: 3,
     image: Member1Image,
     name: "User",
     role: "Member",
@@ -136,54 +135,54 @@ export const Members: MemberProps[] = [
 
 export const Tier1: TierImageProps[] = [
   {
-    imageId: "1",
-    imageSrc: Member1Image
+    id: 1,
+    url: Member1Image
   }, 
   {
-    imageId: "2",
-    imageSrc: Member2Image
+    id: 2,
+    url: Member2Image
   }, 
   {
-    imageId: "3",
-    imageSrc: Member3Image
+    id: 3,
+    url: Member3Image
   }, 
   {
-    imageId: "4",
-    imageSrc: LargeImage
+    id: 4,
+    url: LargeImage
   }, 
   {
-    imageId: "12",
-    imageSrc: Gun
+    id: 12,
+    url: Gun
   }, 
   {
-    imageId: "13",
-    imageSrc: Gun2
+    id: 13,
+    url: Gun2
   }, 
 ]
 
 export const Tier2: TierImageProps[] = [
   {
-    imageId: "8",
-    imageSrc: Member1Image
+    id: 8,
+    url: Member1Image
   }, 
   {
-    imageId: "9",
-    imageSrc: Member2Image
+    id: 9,
+    url: Member2Image
   }, 
 ]
 export const Tier3: TierImageProps[] = [
   {
-    imageId: "10",
-    imageSrc: Member1Image
+    id: 10,
+    url: Member1Image
   }, 
   {
-    imageId: "11",
-    imageSrc: Member2Image
+    id: 11,
+    url: Member2Image
   },
 ]
 
 export const TierData: string = JSON.stringify([
-  { tierId: "1", arr: Tier1 },
-  { tierId: "2", arr: Tier2 },
-  { tierId: "3", arr: Tier3 },
+  { id: 1, images: Tier1 },
+  { id: 2, images: Tier2 },
+  { id: 3, images: Tier3 },
 ])

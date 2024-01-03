@@ -5,6 +5,7 @@ import StyledBox from "../StyledBox/StyledBox";
 import Tier from "./Tier";
 
 const ProfilePageContent = (props: IsMyProfileProps) => {
+
   return (
     <>
       {/* first section in a profile page */}
@@ -51,8 +52,8 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
         <Heading as="h6" fontSize="1.275rem">
           Gear
         </Heading>
-        {/* <Tier id={props.id} isMyprofile={props.isMyProfile}/> */}
-        <Tier {...props}/>
+        <Tier userId={props.id} isMyProfile={props.isMyProfile}/>
+        {/* <Tier {...props}/> */}
       </StyledBox>
     </>
   );
