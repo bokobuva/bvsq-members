@@ -47,8 +47,6 @@ const LoginPage: React.FC = () => {
     handleGetSession(() => navigate(desiredRoute), () => null)
   }, [])
 
-  // if(isLogged) return <Navigate to={desiredRoute} />
-
   return (
     <Box height="100vh" textAlign="center" paddingTop="10rem">
       <Box>

@@ -3,13 +3,12 @@ import { FormControl, Input, InputGroup, InputLeftAddon, Text, Textarea, InputRi
 import { WarningIcon, ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
 
 const STYLES = {
-  contactFormInputStyles: {
+ inputStyles: {
     '& input, & textarea': {
       border: 'none',
-      backgroundColor: 'rgba(100, 100, 100, 0.5)',
+      backgroundColor: "rgba(211, 211, 211, 0.6)",
       outline: 'none',
       outlineOffset: '0',
-      color: 'main.white',
       '&::placeholder': {
         color: 'main.customGrey'
       },
@@ -21,33 +20,29 @@ const STYLES = {
     "& svg": {
       fontSize: "13px",
       margin: "0 0.25rem 0.25rem 0",
+      verticalAlign: "sub"
     }
   },
-  checkoutFormInputStyles:{
-    '& input, & textarea': {
-      backgroundColor: "rgba(211, 211, 211, 0.6)"
-    }
-  }
 }
 
-type fieldNameEnum = "password" | "confirmPassword" | "email" | "textArea" | "number"
+type fieldNameEnum = "password" | "confirmPassword" | "email" | "textArea" | "number"| "title"
 interface InputFieldProps {
   fieldName: fieldNameEnum,
   placeHolder: string,
   type?: string,
   register: (fieldName: fieldNameEnum) => object,
   errors: any,
-  fromContact?: boolean,
-  noMb?: boolean
+  noMb?: boolean,
 }
 
-const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, type, register, errors, fromContact, noMb }) => {
+const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, type, register, errors, noMb }) => {
 
   const [show, setShow] = useState<boolean>(false)
   const handleClick = () => setShow(!show)
 
+  
   return (
-    <FormControl sx={fromContact ? STYLES.contactFormInputStyles : STYLES.checkoutFormInputStyles }>
+    <FormControl sx={ STYLES.inputStyles}>
       {type === "textArea" ?
         <Textarea
           {...register(fieldName)}
@@ -74,7 +69,7 @@ const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, t
               </IconButton>
             </InputRightElement>
           </InputGroup>
-        :
+          :
         <InputGroup>
           {fieldName === 'number' && <InputLeftAddon children="+389" />}
           <Input

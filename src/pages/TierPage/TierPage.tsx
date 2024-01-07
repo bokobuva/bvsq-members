@@ -1,11 +1,17 @@
 import { useParams } from "react-router-dom";
 import { Image, Box } from "@chakra-ui/react";
-import { useFetchTierImage } from "../../hooks/hooks";
+import { TierImageProps } from "../../utils/types";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 const TierPage = () => {
-  const { tier, imageId } = useParams();
+  const { imageId } = useParams();
 
-  const { tierImage } = useFetchTierImage(imageId || "", parseInt(tier));
+  const {data: tierImage, error: tiersError, isLoading: isTiersLoading} = useQuery<TierImageProps, Error>({
+    queryKey: ["tierImage", imageId],
+    queryFn: () =>
+      axios.get<TierImageProps>(`/api/tiers/image/${imageId}`).then((res) => res.data),
+  });
 
   return (
     tierImage && (
@@ -18,7 +24,7 @@ const TierPage = () => {
       >
         <Image
           loading="lazy"
-          srcSet={tierImage.imageSrc}
+          srcSet={`/cdn/${tierImage.url}`}
           maxWidth="unset"
         />
       </Box>

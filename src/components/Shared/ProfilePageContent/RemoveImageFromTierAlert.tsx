@@ -32,19 +32,17 @@ const RemoveImageFromTierAlert = ({
 
   const alertRef = useRef<HTMLButtonElement>(null)
 
-  const { mutate: deleteImage, error: imageError, isLoading: isDeleteImageLoading } = useMutation({
-    mutationFn: async (imageId: number) => {
-      axios.delete(`/api/tiers-image/${imageId}`)
-        .then(res => {
-          if(res.status === 200) {
-            refetchTiers()
-          }
-        })
-    }
+  const { mutate: deleteImage, error: imageError, isPending: isDeleteImageLoading } = useMutation({
+    mutationFn: async (imageId: number) => 
+      axios.delete(`/api/tiers-image/${imageId}`),
+    onError: () => {
+      console.error(imageError);
+    },
+    onSuccess: () => (refetchTiers(), onClose())
   })
 
   const cancelRemoveItem = () => {
-    setSelectedTierImage();
+    setSelectedTierImage(undefined);
     onClose();
   };
 

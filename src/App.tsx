@@ -47,7 +47,7 @@ const router = createBrowserRouter([
         element: <ProtectedPageLayout children={<MemberProfilePage />} />,
       },
       {
-        path: ":tier/:imageId",
+        path: ":imageId",
         element: <ProtectedPageLayout children={<TierPage />} isTierImage/>,
       },
       {

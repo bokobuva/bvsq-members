@@ -32,19 +32,17 @@ const RemoveTierAlert = ({
 
   const alertRef = useRef<HTMLButtonElement>(null)
 
-  const { mutate: deleteTier, error: deleteError, isLoading: isDeleteTierLoading } = useMutation({
-    mutationFn: async (tierId: number) => {
-      axios.delete(`/api/tiers/${tierId}`)
-        .then(res => {
-          if(res.status === 200) {
-            refetchTiers()
-          }
-        })
-    }
+  const { mutate: deleteTier, error: deleteError, isPending: isDeleteTierLoading } = useMutation({
+    mutationFn: async (tierId: number) => 
+      axios.delete(`/api/tiers/${tierId}`),
+    onError: () => {
+      console.error(deleteError);
+    },
+    onSuccess: () => (refetchTiers(), onClose())
   })
 
   const cancelRemoveItem = () => {
-    setSelectedTier();
+    setSelectedTier(undefined);
     onClose();
   };
 

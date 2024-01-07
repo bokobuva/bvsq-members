@@ -10,7 +10,6 @@ const MyProfile = () => {
   const [userData, setUserData] = useState<MemberProps>();
 
   const { session } = useContext(Context)
-  // const { userData } = useFetchUserProfileData(session.id)
 
   const handleFetchUserData = async (data: MemberProps[]): Promise<void> => {
     const response = await data.find((member => member.id === session.id))

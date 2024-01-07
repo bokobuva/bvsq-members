@@ -53,7 +53,6 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
           Gear
         </Heading>
         <Tier userId={props.id} isMyProfile={props.isMyProfile}/>
-        {/* <Tier {...props}/> */}
       </StyledBox>
     </>
   );

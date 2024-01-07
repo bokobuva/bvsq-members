@@ -49,6 +49,7 @@ export interface SessionProps {
 export interface TierImageProps {
   id: number,
   url: string,
+  title?: string,
   tier_id?: number,
   created_at?: string,
   updated_at?: string
@@ -62,6 +63,3 @@ export interface TierProps {
   updated_at?: string,
   images: TierImageProps[],
 }
-// tierId, imageSrc // pri dodavanje na slika kon postoecki tier
-
-// nov tier propery title""//
