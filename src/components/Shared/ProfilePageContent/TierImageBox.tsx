@@ -5,7 +5,7 @@ import { TierImageProps } from "../../../utils/types";
 import { Link } from "react-router-dom";
 import { TrashCanIcon } from "../../../utils/icons";
 import { FullScreenIcon } from "../../../utils/icons";
-import RemoveImageFromTierAlert from "./RemoveImageFromTierAlert";
+import RemoveImageFromTierAlert from "./Modals/RemoveImageFromTierAlert";
 
 interface TierImageBoxProps {
   image: TierImageProps;

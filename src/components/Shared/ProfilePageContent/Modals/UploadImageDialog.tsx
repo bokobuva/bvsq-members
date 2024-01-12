@@ -10,24 +10,24 @@ import {
   Image,
   Box,
 } from "@chakra-ui/react";
-import { TierProps } from "../../../utils/types";
+import { TierProps } from "../../../../utils/types";
 import axios from "axios";
 import { useMutation } from "@tanstack/react-query";
 import * as Yup from "yup";
 import { useForm } from "react-hook-form";
-import CustomInputField from "../CustomInputField/CustomInputField";
+import CustomInputField from "../../CustomInputField/CustomInputField";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { WarningIcon } from "@chakra-ui/icons";
 
 interface AddImageProps {
   isOpen: boolean;
   onClose: () => void;
-  tier: TierProps;
+  tier: TierProps | undefined;
   refetchTiers: () => void;
 }
 
 interface uploadImageData {
-  tierId: number;
+  tierId: number | undefined;
   image: string | ArrayBuffer | null| undefined;
   title: string | null;
 }
@@ -103,13 +103,12 @@ const UploadTierImageDialog = ({
       
       <ModalOverlay />
       <ModalContent>
-      <form onSubmit={handleSubmit((values) => uploadImage({tierId: tier.id, image: baseImage, title: values.title }))}>
+      <form onSubmit={handleSubmit((values) => uploadImage({tierId: tier?.id, image: baseImage, title: values.title }))}>
         <ModalBody>
           <>
             <Box textAlign="center">
               <Text marginLeft="2rem">Choose an image to upload</Text>
             </Box>
-            
               <Box marginTop="2.5rem">
                 <CustomInputField
                   fieldName="title"

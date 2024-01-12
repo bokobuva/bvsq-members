@@ -10,7 +10,7 @@ import {
   AlertDialogFooter,
   Button,
 } from "@chakra-ui/react";
-import { TierProps } from "../../../utils/types";
+import { TierProps } from "../../../../utils/types";
 import axios from "axios";
 import { useMutation } from "@tanstack/react-query";
 

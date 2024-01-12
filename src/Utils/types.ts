@@ -1,12 +1,14 @@
 export interface MemberProps {
   id: number,
-  image: string | null,
+  image: string | null, // string ke bide url-to od baza
   name: string,
-  role: string,
+  role: string, // ke se trgne
   dateJoined: string | null,
   gamesPlayed: number | null,
   teamName: string | null,
+  // rank: string | null
   teamEmblem: string | null,
+  //rankEmblem: string | null
   level: number | null,
   experience: number | null
 }

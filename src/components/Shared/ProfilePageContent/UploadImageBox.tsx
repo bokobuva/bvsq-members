@@ -2,17 +2,18 @@ import StyledBox from "../StyledBox/StyledBox";
 import {
   Image,
   Box,
-  useDisclosure,
   Text
 } from "@chakra-ui/react";
 import { AddIcon } from "@chakra-ui/icons";
-import { TierProps } from "../../../utils/types";
-import UploadTierImageDialog from "./UploadImageDialog";
+// import { TierProps } from "../../../utils/types";
 import Logo from "../../../static/logo.png";
 
 interface TierImageBoxProps {
-  refetchTiers: () => void;
-  tier: TierProps;
+  // isOpenAddImageDialog: boolean,
+  // refetchTiers: () => void;
+  // tier: TierProps;
+  // onCloseAddImageDialog: () => void,
+  onOpenAddImageDialog: () => void
 }
 
 const STYLES = {
@@ -36,12 +37,7 @@ const STYLES = {
   },
 };
 
-const UploadImageBox = ({ refetchTiers, tier }: TierImageBoxProps) => {
-  const {
-    isOpen: isOpenAddImageDialog,
-    onOpen: onOpenAddImageDialog,
-    onClose: onCloseAddImageDialog,
-  } = useDisclosure();
+const UploadImageBox = ({ onOpenAddImageDialog }: TierImageBoxProps) => {
 
   return (
     <>
@@ -103,14 +99,7 @@ const UploadImageBox = ({ refetchTiers, tier }: TierImageBoxProps) => {
           </Box>
         </Box>
       </StyledBox>
-      {isOpenAddImageDialog && (
-        <UploadTierImageDialog
-          isOpen={isOpenAddImageDialog}
-          onClose={onCloseAddImageDialog}
-          tier={tier}
-          refetchTiers={refetchTiers}
-        />
-      )}
+      
     </>
   );
 };
