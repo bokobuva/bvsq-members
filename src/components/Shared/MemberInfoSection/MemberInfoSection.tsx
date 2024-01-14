@@ -1,189 +1,261 @@
 import { useContext } from "react";
 import { Context } from "../../../context/ContextProvider";
-import { Box, Text, SimpleGrid, Flex, Heading, Grid, GridItem, Progress, useTheme } from '@chakra-ui/react'
-import { Image } from '@chakra-ui/react';
-import StyledBox from '../StyledBox/StyledBox';
-import Logo from "../../../static/logo.png"
-import DefaultButton from '../DefaultButton/DefaultButton';
-import ProfileImage from '../ProfileImage/ProfileImage';
-import { IsMyProfileProps } from '../../../utils/types';
+import {
+  Box,
+  Text,
+  SimpleGrid,
+  Flex,
+  Heading,
+  Grid,
+  GridItem,
+  Progress,
+  useTheme,
+  Icon,
+  WithCSSVar,
+  useDisclosure
+} from "@chakra-ui/react";
+import { Image } from "@chakra-ui/react";
+import StyledBox from "../StyledBox/StyledBox";
+import Logo from "../../../static/logo.png";
+import DefaultButton from "../DefaultButton/DefaultButton";
+import ProfileImage from "../ProfileImage/ProfileImage";
+import { IsMyProfileProps } from "../../../utils/types";
+import { PromotionIcon, ExperienceIcon } from "../../../utils/icons";
+import { Dict } from '@chakra-ui/utils';
+import ExperienceModal from "./Modals/ExperienceModal";
+import PromotionModal from "./Modals/PromotionModal";
 
-const generateStyles = (theme: object) => ({
+const generateStyles = (theme: WithCSSVar<Dict>) => ({
   simpleGridStyles: {
-    width: "100%"
+    width: "100%",
   },
   dataBoxStyles: {
     padding: "0.5rem",
     borderRadius: "0.5rem",
     overflow: "hidden",
-    "@media(min-width: 480px)":{
-      "& p:not(:last-of-type)":{
-        marginRight: "0.5rem"
+    "@media(min-width: 480px)": {
+      "& p:not(:last-of-type)": {
+        marginRight: "0.5rem",
       },
     },
-    "@media(min-width: 769px)":{
+    "@media(min-width: 769px)": {
       minHeight: "100%",
-      "& p:not(:last-of-type)":{
-        marginRight: "1rem"
+      "& p:not(:last-of-type)": {
+        marginRight: "1rem",
       },
-    }
+    },
   },
   teamInfoStyles: {
     borderRadius: "0.5rem",
     border: `1px solid ${theme.colors.main.customGrey}`,
-    // border: `1px solid ${(theme) => theme.colors.main.customGrey}`,
-    "& div[role='progressbar']":{
-      backgroundColor: `${theme.colors.main.customGrey}`
-    }
+    "& div[role='progressbar']": {
+      backgroundColor: `${theme.colors.main.customGrey}`,
+    },
   },
-
-})
-
+});
 
 const MemberInfoSection = (props: IsMyProfileProps) => {
+  const theme = useTheme();
+  const STYLES = generateStyles(theme);
 
-  const theme = useTheme()
-  const STYLES = generateStyles(theme)
+  const { session } = useContext(Context);
 
-  const { session } = useContext(Context)
+  const { isOpen: isOpenExperienceDialog, onOpen: openExperienceDialog, onClose: closeExperienceDialog } = useDisclosure()
+  const { isOpen: isOpenPromotionDialog, onOpen: openPromotionDialog, onClose: closePromotionDialog } = useDisclosure()
 
   return (
-    <StyledBox as="section">
-      <Flex 
-        direction={{base: "column", lg: "row"}} 
-        alignItems="flex-end" 
-        pb="1rem"
-      >
-
-        {/* profile picture*/}
-        <ProfileImage image={session?.image} fromMembers={false}/>
-        <SimpleGrid 
-          columns={{base: 1, sm: 1, md:1, lg: 1}} 
-          spacing={4} 
-          sx={STYLES.simpleGridStyles}
-          pl={{base: 0, lg: "4rem"}}
-          flexGrow={0}
+    <>
+      <StyledBox as="section">
+        <Flex
+          direction={{ base: "column", lg: "row" }}
+          alignItems="flex-end"
+          pb="1rem"
         >
-
-          {/* player's basic info*/}
-          <Box 
-            sx={STYLES.dataBoxStyles}
-            as={Flex}
-            alignItems={{base: "flex-start", sm: "flex-end"}}
-            w="100%"
-            flexDirection={{base: "column", sm: "row"}}
-          > 
-            <Heading variant="h2">
-              {session?.name}
-            </Heading>
-            <Text as="p" ml={{base: "0", sm: "1.5rem"}}>
-              <Text as="span" mr="0.5rem">
-                Joined at: 
-              </Text>
-              {props?.dateJoined ?? new Date().toLocaleDateString()} 
-            </Text>
-          </Box>
-
-          {/* player's achivements within their team*/}
-          <Grid 
-            height="100%"
-            templateRows={{base:'repeat(3, 1fr)', sm: 'repeat(2, 1fr)', md: 'repeat(1, 1fr)'}} 
-            templateColumns='repeat(8, 1fr)'
-            gap={{base: 2, sm: 1, lg: 0}}
-            p="0.5rem"
-            sx={STYLES.teamInfoStyles} 
-            maxH={{base: "200px", lg:"100px"}}
+          {/* profile picture*/}
+          <ProfileImage image={session?.image} fromMembers={false} />
+          <SimpleGrid
+            columns={{ base: 1, sm: 1, md: 1, lg: 1 }}
+            spacing={4}
+            sx={STYLES.simpleGridStyles}
+            pl={{ base: 0, lg: "4rem" }}
+            flexGrow={0}
           >
-            <GridItem 
-              colSpan={{base: 8, lg: 4, xl: 3}} 
-              display="flex" 
-              justifyContent="space-around"
-              alignItems="center"
-              borderBottom={{base: "1px solid #7A7A7A", lg: "none"}}
-              rowSpan={2}
-              width={{base: "calc(100% - 1rem)", lg: "100%"}}
-              margin="0 auto"
+            {/* player's basic info*/}
+            <Box
+              sx={STYLES.dataBoxStyles}
+              as={Flex}
+              alignItems={{ base: "flex-start", sm: "flex-end" }}
+              w="100%"
+              flexDirection={{ base: "column", sm: "row" }}
             >
-              <Text as="p" textAlign="center" px="0.15rem">
-                {props?.gamesPlayed ?? 0} 
-                <Text as="span" display="block" >
-                  Games played 
+              <Heading variant="h2">{session?.name}</Heading>
+              <Text as="p" ml={{ base: "0", sm: "1.5rem" }}>
+                <Text as="span" mr="0.5rem">
+                  Joined at:
                 </Text>
+                {props?.dateJoined ?? new Date().toLocaleDateString()}
               </Text>
-              <Box 
-                sx={{
-                  textAlign:"center",
-                  padding: "1rem 0",
-                  "& img":{margin: "0 auto"}
-                }}
+            </Box>
+
+            {/* player's achivements within their team*/}
+            <Grid
+              height="100%"
+              templateRows={{
+                base: "repeat(3, 1fr)",
+                sm: "repeat(2, 1fr)",
+                md: "repeat(1, 1fr)",
+              }}
+              templateColumns="repeat(8, 1fr)"
+              gap={{ base: 2, sm: 1, lg: 0 }}
+              p="0.5rem"
+              sx={STYLES.teamInfoStyles}
+              maxH={{ base: "200px", lg: "100px" }}
+            >
+              <GridItem
+                colSpan={{ base: 8, lg: 4, xl: 3 }}
+                display="flex"
+                justifyContent="space-around"
+                alignItems="center"
+                borderBottom={{ base: "1px solid #7A7A7A", lg: "none" }}
+                rowSpan={2}
+                width={{ base: "calc(100% - 1rem)", lg: "100%" }}
+                margin="0 auto"
               >
-                <Text as="p" display="inline-block" >
-                  {props?.teamName ?? "Alpha company"}
+                <Text as="p" textAlign="center" px="0.15rem">
+                  {props?.gamesPlayed ?? 0}
+                  <Text as="span" display="block">
+                    Games played
+                  </Text>
                 </Text>
-                <Image 
-                  htmlWidth={50}
-                  htmlHeight={50}
-                  src={props?.teamEmblem ?? Logo} 
-                  alt="Teams' emblem"
+                <Box
+                  sx={{
+                    textAlign: "center",
+                    padding: "1rem 0",
+                    "& img": { margin: "0 auto" },
+                  }}
+                >
+                  <Text as="p" display="inline-block">
+                    {props?.teamName ?? "Alpha company"}
+                  </Text>
+                  <Image
+                    htmlWidth={50}
+                    htmlHeight={50}
+                    src={props?.teamEmblem ?? Logo}
+                    alt="Teams' emblem"
+                  />
+                </Box>
+              </GridItem>
+              <GridItem
+                colSpan={{ base: 8, lg: 4, xl: 5 }}
+                py="0.5rem"
+                display="flex"
+                flexDirection="column-reverse"
+                justifyContent="center"
+                px={{ base: "0.5rem", lg: "2rem" }}
+              >
+                <Progress
+                  borderRadius="0.25rem"
+                  height="0.5rem"
+                  value={props?.level ?? 70}
+                  width="100%"
+                  display="block"
                 />
-              </Box>
-            </GridItem>
-            <GridItem 
-              colSpan={{base: 8, lg: 4, xl: 5}} 
-              py="0.5rem" 
-              display="flex"
-              flexDirection="column-reverse" 
-              justifyContent="center"
-              px={{base: "0.5rem", lg: "2rem"}}
-            >
-              <Progress 
-                borderRadius="0.25rem"
-                height="0.5rem" 
-                value={props?.level ?? 70}
-                width="100%"
-                display="block"
-              />
-              <Flex 
-                justify="space-between" 
-                w="100%" 
-                mb="1rem"
-              >
-                <Text as="p">
-                  <Text as="span" mr="0.5rem">
-                    Lvl: 
+                <Flex justify="space-between" w="100%" mb="1rem">
+                  <Text as="p">
+                    <Text as="span" mr="0.5rem">
+                      Lvl:
+                    </Text>
+                    {props?.level ?? 0}
                   </Text>
-                  {props?.level ?? 0}
-                </Text>
-                <Text as="p">
-                  <Text as="span" mr="0.5rem">
-                    Exp: 
+                  <Text as="p">
+                    <Text as="span" mr="0.5rem">
+                      Exp:
+                    </Text>
+                    {props?.experience ?? 0}
                   </Text>
-                  {props?.experience ?? 0}
-                </Text>
-              </Flex>
-            </GridItem>
-          </Grid>
-        </SimpleGrid>
-      </Flex>
-      <Flex
-        flexDirection={{base: "column-reverse", lg: "row"}}
-        justifyContent={{base: "center", lg: props.isMyProfile ? "space-between" : "flex-end"}}
-        alignItems="center"
-      >
-        {props.isMyProfile &&
-          <SimpleGrid 
-            columns={{base:1, sm: 2}} 
-            spacing={2} 
-            ml={{base: 0, lg: "auto"}} 
-            paddingBottom='0'
-          >
-            <DefaultButton bg='main.armyGreen'>REQUEST XP</DefaultButton>
-            <DefaultButton bg='orange.600'>REQUEST PROMOTION</DefaultButton>
+                </Flex>
+              </GridItem>
+            </Grid>
           </SimpleGrid>
-        }
-      </Flex>      
-    </StyledBox>
-  )
-}
+        </Flex>
+        <Flex
+          flexDirection={{ base: "column-reverse", lg: "row" }}
+          justifyContent={{
+            base: "center",
+            lg: props.isMyProfile ? "space-between" : "flex-end",
+          }}
+          alignItems="center"
+        >
+          {props.isMyProfile && (
+            <SimpleGrid
+              columns={{ base: 1, sm: 2 }}
+              spacing={2}
+              ml={{ base: 0, lg: "auto" }}
+              paddingBottom="0"
+            >
+              <DefaultButton 
+                onClick={openExperienceDialog}
+                sx={{
+                  backgroundColor: "main.armyGreen",
+                  "&:hover": {
+                    backgroundColor: "main.armyGreenLight",
+                    "& p":{
+                      color: "black"
+                    }
+                  },
+                  "& p": {
+                    color: "gray.800"
+                  },
+                  "& svg": {
+                    color: "yellow"
+                  }
+                }}>
+                  <Text as="p" display="inline" mr="0.25rem" >
+                    REQUEST XP
+                  </Text>
+                  <Icon as={ExperienceIcon} />
+              </DefaultButton>
+              <DefaultButton 
+                onClick={openPromotionDialog}
+                sx={{
+                backgroundColor: "orange.600",
+                "&:hover": {
+                  backgroundColor: "orange.800",
+                  "& p":{
+                    color: "black"
+                  }
+                },
+                "& p": {
+                  color: "gray.800"
+                },
+                "& svg": {
+                  color: "yellow"
+                }
+                
+              }}> 
+                <Text as="p" display="inline" mr="0.25rem" >
+                  REQUEST PROMOTION
+                </Text>
+                <Icon as={PromotionIcon} />
+              </DefaultButton>
+            </SimpleGrid>
+          )}
+        </Flex>
+      </StyledBox>
+      {isOpenExperienceDialog &&
+        <ExperienceModal
+          isOpen={isOpenExperienceDialog}
+          onClose={closeExperienceDialog}
+        />
+      }
+      {isOpenPromotionDialog &&
+        <PromotionModal
+          isOpen={isOpenPromotionDialog}
+          onClose={closePromotionDialog}
+        />
+      }
+    </>
+  );
+};
 
-export default MemberInfoSection
+export default MemberInfoSection;

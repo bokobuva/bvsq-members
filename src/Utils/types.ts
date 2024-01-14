@@ -65,3 +65,11 @@ export interface TierProps {
   updated_at?: string,
   images: TierImageProps[],
 }
+
+export interface ExperiencePromotionDataProps {
+  id: number;
+  type: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+}

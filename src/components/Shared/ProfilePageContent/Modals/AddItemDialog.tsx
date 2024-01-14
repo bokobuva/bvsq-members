@@ -178,7 +178,6 @@ const AddItemDialog = ({
                   errors={errors}
                   noMb
                 />
-                {/* <Box position={baseImage ? "static" : "relative"}  width="100%"> */}
                 <Box width="100%">
                   <Box sx={STYLES.inputImageBox}>
                     {baseImage ? (
@@ -262,7 +261,6 @@ const AddItemDialog = ({
                   backgroundColor: "main.armyGreen",
                   marginLeft: 3,
                 }}
-                // ml={3}
                 type="submit"
                 onClick={() => setIsMissingImage(true)}
               >
