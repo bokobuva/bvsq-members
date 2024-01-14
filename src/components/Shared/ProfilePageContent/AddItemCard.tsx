@@ -5,15 +5,10 @@ import {
   Text
 } from "@chakra-ui/react";
 import { AddIcon } from "@chakra-ui/icons";
-// import { TierProps } from "../../../utils/types";
 import Logo from "../../../static/logo.png";
 
 interface TierImageBoxProps {
-  // isOpenAddImageDialog: boolean,
-  // refetchTiers: () => void;
-  // tier: TierProps;
-  // onCloseAddImageDialog: () => void,
-  onOpenAddImageDialog: () => void
+  onOpenAddImageDialog: () => void,
 }
 
 const STYLES = {
@@ -37,35 +32,36 @@ const STYLES = {
   },
 };
 
-const UploadImageBox = ({ onOpenAddImageDialog }: TierImageBoxProps) => {
+const AddItemCard = ({ onOpenAddImageDialog }: TierImageBoxProps) => {
 
   return (
-    <>
-      <StyledBox
-        as="div"
-        sx={{
-          padding: 0,
-          backgroundColor: "#0b0d0d",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          position: "relative",
-          height: "156px",
-          "&:hover": {
-            cursor: "pointer",
-            "& div": {
-              opacity: 1,
-            },
-            "& img": {
-              opacity: "0.3",
-            },
+    <StyledBox
+      as="div"
+      sx={{
+        padding: 0,
+        backgroundColor: "#0b0d0d",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        position: "relative",
+        height: "135px",
+        alignSelf: "center",
+        width: "130px",
+        "&:hover": {
+          cursor: "pointer",
+          "& div": {
+            opacity: 1,
           },
-        }}
-        
-      >
+          "& img": {
+            opacity: "0.3",
+          },
+        },
+      }}
+      
+    >
         <Image
           src={Logo}
-          maxH="140px"
+          maxH="100px"
           alt="Tier image"
           sx={STYLES.imgStyles}
           onClick={() => onOpenAddImageDialog()}
@@ -98,10 +94,8 @@ const UploadImageBox = ({ onOpenAddImageDialog }: TierImageBoxProps) => {
             <AddIcon color="white" />
           </Box>
         </Box>
-      </StyledBox>
-      
-    </>
+    </StyledBox>
   );
 };
 
-export default UploadImageBox;
+export default AddItemCard;

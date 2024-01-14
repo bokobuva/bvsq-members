@@ -9,18 +9,19 @@ import {
   Tooltip,
   useMediaQuery
 } from "@chakra-ui/react";
-import TierImageBox from "./TierImageBox";
+import TierImageCard from "./TierImageCard";
 import axios from "axios";
 import { TierImageProps, TierProps } from "../../../utils/types";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import RemoveTierAlert from "./Modals/RemoveTierAlert";
+import DeleteTierAlert from "./Modals/DeleteTierAlert";
 import { CloseIcon } from "@chakra-ui/icons";
-import UploadImageBox from "./UploadImageBox";
+import AddItemCard from "./AddItemCard";
 import TierImagesSwiper from "./TierImagesSwiper/TierImagesSwiper";
 import { SwiperSlide } from 'swiper/react'
 import PhotoSlide from "./TierImagesSwiper/PhotoSlide";
 import photoSlideStyles from "./TierImagesSwiper/photosSwiper.module.css"
-import UploadTierImageDialog from "./Modals/UploadImageDialog";
+import AddItemDialog from "./Modals/AddItemDialog";
+import { AddIcon } from "@chakra-ui/icons";
 
 interface Tier {
   userId: number;
@@ -45,21 +46,21 @@ const STYLES = {
 
 const Tier = ({ userId, isMyProfile }: Tier) => {
   const [isMobile] = useMediaQuery('(max-width: 500px)')
+  const [isTabletmobileBreak] = useMediaQuery('(min-width: 650px)')
 
-  const { isOpen: isOpenTierAlertDialog, onOpen: openTierAlertDialog, onClose: onCloseTierAlertDialog } =
-    useDisclosure();
+  const { isOpen: isOpenTierAlertDialog, onOpen: openTierAlertDialog, onClose: onCloseTierAlertDialog } = useDisclosure(); // dialog for deleting a tier
 
-  const { isOpen: isOpenAddImageDialog, onOpen: onOpenAddImageDialog,  onClose: onCloseAddImageDialog } = useDisclosure();
+  const { isOpen: isOpenAddImageDialog, onOpen: onOpenAddImageDialog,  onClose: onCloseAddImageDialog } = useDisclosure(); // dialog for adding an item (image)
 
   const [selectedTier, setSelectedTier] = useState<TierProps | undefined>();
 
-  const {data: tiers, error: tiersError, isLoading: isTiersLoading, refetch: refetchTiers} = useQuery<TierProps[], Error>({
-    queryKey: ["tierData", userId],
+  const {data: tiers, error: tiersError, isLoading: isTiersLoading, refetch: refetchTiers} = useQuery<TierProps[], Error>({ // fetching tiers for the corresponding profile
+    queryKey: ["tierData", userId], 
     queryFn: () =>
       axios.get<TierProps[]>(`/api/tiers/${userId}`).then((res) => res.data),
   });
 
-  const { mutate: createTier, error: createTierError, isPending: isPendingCreateTier } = useMutation({
+  const { mutate: createTier, error: createTierError, isPending: isPendingCreateTier } = useMutation({// adding new tier
     mutationFn: () =>
       axios.post("/api/tiers"),
       onError:() => { console.log(createTierError) },
@@ -70,7 +71,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
     <>
       {isTiersLoading && <Text>Loading...</Text>}
       {isPendingCreateTier && <Text>Creating tier...</Text>}
-      {tiers?.map((tier, tierIndex) => (
+      {tiers?.map((tier, tierIndex) => ( // rendering each tier
         <Box
           key={tierIndex}
           sx={{
@@ -94,18 +95,18 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
             <Text display="inline-block"as="p">
               TIER {tierIndex + 1}
             </Text>
-            {isMyProfile && (
+            {isMyProfile && ( // tier add / delete buttons appear only in my profile
               <Box textAlign="end">
-                {/* <Tooltip label="Add Tier image" size="xs" placement="top">
-                  <IconButton
-                    sx={{...STYLES.iconBtnStyles,  marginRight:"0.5rem",}}
-                    aria-label="Add Tier image"
-                    icon={<AddIcon />}
-                    onClick={() => (setSelectedTier(tier), onOpenAddImageDialog())}
-                  />
-                </Tooltip> */}
                 {isMobile ?
+
                   <>
+                    <Tooltip label="Add item" size="xs" placement="top">
+                      <IconButton aria-label="Add item" 
+                        sx={{...STYLES.iconBtnStyles, minWidth: "1.5rem", marginRight: "0.5rem"}}
+                        onClick={() => (setSelectedTier(tier), onOpenAddImageDialog())}
+                        icon={<AddIcon />}
+                      />
+                    </Tooltip>
                     <Tooltip label="Delete Tier" size="xs" placement="top">
                       <IconButton aria-label="Delete Tier btn" 
                         sx={{...STYLES.iconBtnStyles, minWidth: "1.5rem"}}
@@ -126,31 +127,32 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
               </Box>
             )}
           </Box>
+          
           {isMobile ?
+            // rendering images in mobile phones
             <TierImagesSwiper>
               {tier.images.map((image: TierImageProps, index: number) => (
-                <Box margin="0 auto">
                   <SwiperSlide key={index} className={photoSlideStyles.swiperSlide}>
                     <PhotoSlide
                       id={image.id}
                       url={image.url}
+                     
                     />
                   </SwiperSlide>
-                  <Text color="white">{image.title}</Text>
-                </Box>
               ))}
 
             </TierImagesSwiper>
             :
+            // rendering images in tablet and higher viewport devices
             <SimpleGrid
-              columns={{ base: 1, sm: 2, md: 3, lg: 4, xl: 5 }}
+              columns={{ base: 1, sm: isTabletmobileBreak ? 3 : 2, md: 3, lg: 4, xl: 5 }}
               spacing={{ base: 2, sm: 4 }}
               mb="1rem"
               mt="0.5rem"
               sx={{borderRadius: "0.25rem"}}
             >
             {tier.images.map((image: TierImageProps, index: number) => (
-              <TierImageBox
+              <TierImageCard
                 isMyprofile={isMyProfile}
                 key={index}
                 image={image}
@@ -159,11 +161,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
             ))}
             {
               isMyProfile && 
-                <UploadImageBox 
-                  // refetchTiers={refetchTiers}
-                  // tier={tier}
-                  // isOpenAddImageDialog={isOpenAddImageDialog}
-                  // onCloseAddImageDialog={onCloseAddImageDialog}
+                <AddItemCard
                   onOpenAddImageDialog={onOpenAddImageDialog}
                 />
             }
@@ -182,7 +180,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
         </Box>
       )}
       {isOpenAddImageDialog && (
-        <UploadTierImageDialog
+        <AddItemDialog
           isOpen={isOpenAddImageDialog}
           onClose={onCloseAddImageDialog}
           tier={selectedTier}
@@ -190,7 +188,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
         />
       )}
       {isOpenTierAlertDialog && (
-        <RemoveTierAlert
+        <DeleteTierAlert
           isOpen={isOpenTierAlertDialog}
           onClose={onCloseTierAlertDialog}
           selectedTier={selectedTier}
