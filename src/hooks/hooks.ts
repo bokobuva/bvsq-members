@@ -73,7 +73,6 @@ export const useFetchTierData = (ID: number) => {
 export const useFetchTierImage = (ID: number, index:number) => {
   const [tierImage, setTierImage] = useState<TierImageProps | undefined>()
   const data = JSON.parse(TierData)
-  console.log("data", data)
 
   const handleFetchImage = async (data: TierProps[]): Promise<void> => {
     const response = await data[+index -1].images.find((el:TierImageProps) => el.id === ID)

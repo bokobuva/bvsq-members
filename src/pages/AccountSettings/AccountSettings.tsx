@@ -99,7 +99,6 @@ const AccountSettings = () => {
 
     return submitObject
   }
-  // const onChange = (event => console.log("event.target", event)
 
   return (
     <StyledBox as="section">
