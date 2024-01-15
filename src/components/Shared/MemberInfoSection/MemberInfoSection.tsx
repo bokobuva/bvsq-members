@@ -1,5 +1,3 @@
-import { useContext } from "react";
-import { Context } from "../../../context/ContextProvider";
 import {
   Box,
   Text,
@@ -19,11 +17,13 @@ import StyledBox from "../StyledBox/StyledBox";
 import Logo from "../../../static/logo.png";
 import DefaultButton from "../DefaultButton/DefaultButton";
 import ProfileImage from "../ProfileImage/ProfileImage";
-import { IsMyProfileProps } from "../../../utils/types";
+import { IsMyProfileProps, MemberProps } from "../../../utils/types";
 import { PromotionIcon, ExperienceIcon } from "../../../utils/icons";
 import { Dict } from '@chakra-ui/utils';
 import ExperienceModal from "./Modals/ExperienceModal";
 import PromotionModal from "./Modals/PromotionModal";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 const generateStyles = (theme: WithCSSVar<Dict>) => ({
   simpleGridStyles: {
@@ -58,10 +58,19 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
   const theme = useTheme();
   const STYLES = generateStyles(theme);
 
-  const { session } = useContext(Context);
 
   const { isOpen: isOpenExperienceDialog, onOpen: openExperienceDialog, onClose: closeExperienceDialog } = useDisclosure()
   const { isOpen: isOpenPromotionDialog, onOpen: openPromotionDialog, onClose: closePromotionDialog } = useDisclosure()
+
+  const {data: member, error, isLoading} = useQuery<MemberProps, Error>({ 
+    queryKey: ["member", props.id], 
+    queryFn: () =>
+      axios.get<IsMyProfileProps>(`/api/members/${props.id}`).then((res) => res.data),
+  });
+
+  const DATE_JOINED = new Date(member?.dateJoined)
+  const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
+  const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
 
   return (
     <>
@@ -72,12 +81,12 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
           pb="1rem"
         >
           {/* profile picture*/}
-          <ProfileImage image={session?.image} fromMembers={false} />
+          <ProfileImage image={member?.image} fromMembers={false} />
           <SimpleGrid
             columns={{ base: 1, sm: 1, md: 1, lg: 1 }}
             spacing={4}
             sx={STYLES.simpleGridStyles}
-            pl={{ base: 0, lg: "4rem" }}
+            pl={{ base: 0, lg: "2.5rem", xl: "4rem" }}
             flexGrow={0}
           >
             {/* player's basic info*/}
@@ -88,12 +97,12 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
               w="100%"
               flexDirection={{ base: "column", sm: "row" }}
             >
-              <Heading variant="h2">{session?.name}</Heading>
+              <Heading variant="h2">{member?.name}</Heading>
               <Text as="p" ml={{ base: "0", sm: "1.5rem" }}>
                 <Text as="span" mr="0.5rem">
-                  Joined at:
+                  Joined on:
                 </Text>
-                {props?.dateJoined ?? new Date().toLocaleDateString()}
+                {`${DATE_JOINED.getDate()}.${DATE_JOINED_MONTH_VALUE}.${DATE_JOINED.getFullYear()}`}
               </Text>
             </Box>
 
@@ -122,7 +131,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 margin="0 auto"
               >
                 <Text as="p" textAlign="center" px="0.15rem">
-                  {props?.gamesPlayed ?? 0}
+                  {member?.gamesPlayed}
                   <Text as="span" display="block">
                     Games played
                   </Text>
@@ -132,15 +141,18 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                     textAlign: "center",
                     padding: "1rem 0",
                     "& img": { margin: "0 auto" },
+                    "@media(min-width: 992px) and (max-width: 1012px)":{
+                      padding: "0.25rem 0"
+                    }
                   }}
                 >
                   <Text as="p" display="inline-block">
-                    {props?.teamName ?? "Alpha company"}
+                    {member?.rank ?? "Alpha company"}
                   </Text>
                   <Image
                     htmlWidth={50}
                     htmlHeight={50}
-                    src={props?.teamEmblem ?? Logo}
+                    src={member?.rankEmblem ?? Logo}
                     alt="Teams' emblem"
                   />
                 </Box>
@@ -156,7 +168,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 <Progress
                   borderRadius="0.25rem"
                   height="0.5rem"
-                  value={props?.level ?? 70}
+                  value={member?.level}
                   width="100%"
                   display="block"
                 />
@@ -165,13 +177,13 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                     <Text as="span" mr="0.5rem">
                       Lvl:
                     </Text>
-                    {props?.level ?? 0}
+                    {member?.level}
                   </Text>
                   <Text as="p">
                     <Text as="span" mr="0.5rem">
                       Exp:
                     </Text>
-                    {props?.experience ?? 0}
+                    {member?.experience}
                   </Text>
                 </Flex>
               </GridItem>

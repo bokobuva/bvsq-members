@@ -1,10 +1,11 @@
-import { ReactNode } from 'react'
-import { Box } from '@chakra-ui/react'
-import ProtectedPageDrawer from './ProtectedPageDrawer/ProtectedPageDrawer'
-import ProtectedPageFooter from './ProtectedPageFooter/ProtectedPageFooter'
-import ProtectedPageHeader from './ProtectedPageHeader/ProtectedPageHeader'
-import { useDisclosure } from '@chakra-ui/react'
-import { USER } from '../../mock/dummyData'
+import { ReactNode, useContext } from "react";
+import { Box } from "@chakra-ui/react";
+import ProtectedPageDrawer from "./ProtectedPageDrawer/ProtectedPageDrawer";
+import ProtectedPageFooter from "./ProtectedPageFooter/ProtectedPageFooter";
+import ProtectedPageHeader from "./ProtectedPageHeader/ProtectedPageHeader";
+import { useDisclosure } from "@chakra-ui/react";
+import { USER } from "../../mock/dummyData";
+import { Context } from "../../context/ContextProvider";
 
 const STYLES = {
   mainWrapper: {
@@ -12,57 +13,64 @@ const STYLES = {
     minH: "100dvh",
     backgroundColor: "#0b0d0d",
     overflow: "hidden",
-    "@media(min-width: 768px)":{
+    "@media(min-width: 768px)": {
       paddingLeft: "220px",
-    }
+    },
   },
   boxWrapper: {
     minH: "calc(100dvh - 114px)",
     padding: "1rem",
-    maxWidth: '1200px',
+    maxWidth: "1200px",
     margin: "0 auto",
-    "@media(min-width: 550px)" :{
-      padding: "2rem"
-    }, 
+    "@media(min-width: 550px)": {
+      padding: "2rem",
+    },
   },
-}
+};
 
 interface ChildrenProps {
-  children: ReactNode,
-  isTierImage?: boolean
+  children: ReactNode;
+  isTierImage?: boolean;
 }
 
 const ProtectedPageLayout = ({ children, isTierImage }: ChildrenProps) => {
-  const {isOpen, onOpen, onClose} = useDisclosure()
-  
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const { session } = useContext(Context);
+
   return (
     <>
-      {!isTierImage ?
+      {session.id !== 0 && (
         <>
-          <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
-          <Box sx={STYLES.mainWrapper}>
-            <ProtectedPageHeader onOpen={onOpen} loggedUserData={USER}/>
-            <Box paddingTop="4rem">
-              <Box as='main' sx={STYLES.boxWrapper} >
-                {children}
+          {!isTierImage ? (
+            <>
+              <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
+              <Box sx={STYLES.mainWrapper}>
+                <ProtectedPageHeader onOpen={onOpen} loggedUserData={USER} />
+                <Box paddingTop="4rem">
+                  <Box as="main" sx={STYLES.boxWrapper}>
+                    {children}
+                  </Box>
+                </Box>
+                <ProtectedPageFooter />
               </Box>
+            </>
+          ) : (
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                backgroundColor: "#0b0d0d",
+                minHeight: "100dvh",
+              }}
+            >
+              {children}
             </Box>
-            <ProtectedPageFooter />
-          </Box>
+          )}
         </>
-      :
-        <Box sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          backgroundColor: "#0b0d0d",
-          minHeight: "100dvh"
-        }}>
-          {children}
-        </Box>
-      }
+      )}
     </>
-  )
-}
+  );
+};
 
-export default ProtectedPageLayout
+export default ProtectedPageLayout;

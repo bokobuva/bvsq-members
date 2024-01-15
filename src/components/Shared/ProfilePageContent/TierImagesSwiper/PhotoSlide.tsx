@@ -7,6 +7,7 @@ import {
   useDisclosure,
   Box,
   Image,
+  Text
 } from "@chakra-ui/react";
 import { TierImageProps } from "../../../../utils/types";
 
@@ -99,7 +100,7 @@ const generateStyles = () => ({
   },
 });
 
-const PhotoSlide = ({ url }: TierImageProps) => {
+const PhotoSlide = (props: TierImageProps) => {
   const { onOpen, isOpen, onClose } = useDisclosure();
   const STYLES = generateStyles();
   return (
@@ -107,11 +108,25 @@ const PhotoSlide = ({ url }: TierImageProps) => {
       <Box as="div" sx={STYLES.imageContainer}>
         <Image
           sx={STYLES.image}
-          src={`/cdn/${url}`}
+          src={`/cdn/${props.url}`}
           alt="A tier image"
           onClick={onOpen}
           objectFit="fill"
         />
+        <Box
+          sx={{
+            backgroundColor: "rgba(45, 55, 72, 0.7)",
+            position: "absolute",
+            bottom: 0 ,
+            left:0,
+            right: 0,
+            textAlign: "center",
+            color: "white",
+          }}
+        >
+          <Text>{props.title}</Text>
+        </Box>
+        
       </Box>
       <Modal isOpen={isOpen} onClose={onClose}>
         <ModalOverlay />
@@ -119,7 +134,7 @@ const PhotoSlide = ({ url }: TierImageProps) => {
           <Box as="div" sx={STYLES.modalImageContainer}>
             <Image
               sx={{ ...STYLES.modalImage, ...STYLES.image }}
-              src={`/cdn/${url}`}
+              src={`/cdn/${props.url}`}
               alt="A tier image"
               objectFit="fill"
             />

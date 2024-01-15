@@ -23,6 +23,10 @@ const MemberCard = (props: MemberProps) => {
 
   const { loggedUser } = useContext(Context)
 
+  const DATE_JOINED = new Date(props.dateJoined)
+  const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
+  const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
+
   return (
     <StyledBox
       sx={STYLES.mainCardWrapper}
@@ -47,9 +51,9 @@ const MemberCard = (props: MemberProps) => {
       </Text>
       <Text as="p">
         <Text as="span" mr="0.5rem">
-          Joined at: 
+          Joined on: 
         </Text>
-        {props.dateJoined ?? new Date().toLocaleDateString()} 
+        {`${DATE_JOINED.getDate()}.${DATE_JOINED_MONTH_VALUE}.${DATE_JOINED.getFullYear()}`}
       </Text>
       <Flex 
         justifyContent="space-between" 
@@ -63,27 +67,27 @@ const MemberCard = (props: MemberProps) => {
             <Text as="span" mr="0.5rem">
               Games: 
             </Text>
-            {props.gamesPlayed ?? 0} 
+            {props.gamesPlayed} 
           </Text>
           <Text as="p">
             <Text as="span" mr="0.5rem">
               Level: 
             </Text>
-            {props.level ?? 0} 
+            {props.level} 
           </Text>
           <Text as="p">
             <Text as="span" mr="0.5rem">
               XP: 
             </Text>
-            {props.experience ?? 0} 
+            {props.exp} 
           </Text>
         </Box>
         <Box w="-webkit-fit-content">
           <Image
             htmlWidth="60px"
             htmlHeight="60px"
-            src={props.teamEmblem ?? Logo}
-            alt={`Team ${props.teamName} emblem`}
+            src={props.rankEmblem ?? Logo}
+            alt={`Team ${props.rank} emblem`}
           />
         </Box>
       </Flex>

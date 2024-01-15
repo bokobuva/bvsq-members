@@ -131,7 +131,6 @@ const AddItemDialog = ({
       const file = element?.files[0];
       const reader = new FileReader();
       reader.onloadend = function () {
-        console.log("RESULT", reader.result);
         setStateBaseImage(reader.result);
       };
 

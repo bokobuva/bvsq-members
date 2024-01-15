@@ -11,7 +11,6 @@ const ProtectedRoute = () => {
     localStorage.setItem("desiredRoute", pathname)
     navigate("/login")
   }
-  
 
   useEffect(() => {
     handleGetSession(() => null, () => handleGetSessionError())

@@ -71,42 +71,53 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
     <>
       {isTiersLoading && <Text>Loading...</Text>}
       {isPendingCreateTier && <Text>Creating tier...</Text>}
-      {tiers?.map((tier, tierIndex) => ( // rendering each tier
-        <Box
-          key={tierIndex}
-          sx={{
-            minHeight: "208px",
-            marginBottom: "1.5rem",
-            padding: "0.5rem",
-            backgroundColor: "rgba(11, 13, 13, 0.7)",
-            width: "100%",
-            borderRadius: "0.25rem",
-            "@media (min-width: 400px) and (max-width: 500px)":{
-              width: "350px",
-              margin: "0 auto 1.5rem auto"
-            }
-          }}
-          id={`${tier.id}`}
-        >
-          <Box sx={{
-            display: isMyProfile ? "flex" : "initial",
-            justifyContent: isMyProfile && "space-between"
-          }}>
-            <Text display="inline-block"as="p">
-              TIER {tierIndex + 1}
-            </Text>
-            {isMyProfile && ( // tier add / delete buttons appear only in my profile
-              <Box textAlign="end">
-                {isMobile ?
+      
+      {tiers && tiers.length > 0 ?
+        tiers.map((tier, tierIndex) => ( // rendering each tier
+          <Box
+            key={tierIndex}
+            sx={{
+              minHeight: "208px",
+              marginBottom: "1.5rem",
+              padding: "0.5rem",
+              backgroundColor: "rgba(11, 13, 13, 0.7)",
+              width: "100%",
+              borderRadius: "0.25rem",
+              "@media (min-width: 400px) and (max-width: 500px)":{
+                width: "350px",
+                margin: "0 auto 1.5rem auto"
+              }
+            }}
+            id={`${tier.id}`}
+          >
+            <Box sx={{
+              display: isMyProfile ? "flex" : "initial",
+              justifyContent: isMyProfile && "space-between"
+            }}>
+              <Text display="inline-block"as="p">
+                TIER {tierIndex + 1}
+              </Text>
+              {isMyProfile && ( // tier add / delete buttons appear only in my profile
+                <Box textAlign="end">
+                  {isMobile ?
 
-                  <>
-                    <Tooltip label="Add item" size="xs" placement="top">
-                      <IconButton aria-label="Add item" 
-                        sx={{...STYLES.iconBtnStyles, minWidth: "1.5rem", marginRight: "0.5rem"}}
-                        onClick={() => (setSelectedTier(tier), onOpenAddImageDialog())}
-                        icon={<AddIcon />}
-                      />
-                    </Tooltip>
+                    <>
+                      <Tooltip label="Add item" size="xs" placement="top">
+                        <IconButton aria-label="Add item" 
+                          sx={{...STYLES.iconBtnStyles, minWidth: "1.5rem", marginRight: "0.5rem"}}
+                          onClick={() => (setSelectedTier(tier), onOpenAddImageDialog())}
+                          icon={<AddIcon />}
+                        />
+                      </Tooltip>
+                      <Tooltip label="Delete Tier" size="xs" placement="top">
+                        <IconButton aria-label="Delete Tier btn" 
+                          sx={{...STYLES.iconBtnStyles, minWidth: "1.5rem"}}
+                          onClick={() => (setSelectedTier(tier), openTierAlertDialog())}
+                          icon={<CloseIcon />}
+                        />
+                      </Tooltip>
+                    </>
+                    :
                     <Tooltip label="Delete Tier" size="xs" placement="top">
                       <IconButton aria-label="Delete Tier btn" 
                         sx={{...STYLES.iconBtnStyles, minWidth: "1.5rem"}}
@@ -114,62 +125,56 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
                         icon={<CloseIcon />}
                       />
                     </Tooltip>
-                  </>
-                  :
-                  <Tooltip label="Delete Tier" size="xs" placement="top">
-                    <IconButton aria-label="Delete Tier btn" 
-                      sx={{...STYLES.iconBtnStyles, minWidth: "1.5rem"}}
-                      onClick={() => (setSelectedTier(tier), openTierAlertDialog())}
-                      icon={<CloseIcon />}
-                    />
-                  </Tooltip>
-                }
-              </Box>
-            )}
-          </Box>
-          
-          {isMobile ?
-            // rendering images in mobile phones
-            <TierImagesSwiper>
-              {tier.images.map((image: TierImageProps, index: number) => (
-                  <SwiperSlide key={index} className={photoSlideStyles.swiperSlide}>
-                    <PhotoSlide
-                      id={image.id}
-                      url={image.url}
-                     
-                    />
-                  </SwiperSlide>
-              ))}
+                  }
+                </Box>
+              )}
+            </Box>
+            
+            {isMobile ?
+              // rendering images in mobile phones
+              <TierImagesSwiper>
+                {tier.images.map((image: TierImageProps, index: number) => (
+                    <SwiperSlide key={index} className={photoSlideStyles.swiperSlide}>
+                      <PhotoSlide
+                        // id={image.id}
+                        {...image}
 
-            </TierImagesSwiper>
-            :
-            // rendering images in tablet and higher viewport devices
-            <SimpleGrid
-              columns={{ base: 1, sm: isTabletmobileBreak ? 3 : 2, md: 3, lg: 4, xl: 5 }}
-              spacing={{ base: 2, sm: 4 }}
-              mb="1rem"
-              mt="0.5rem"
-              sx={{borderRadius: "0.25rem"}}
-            >
-            {tier.images.map((image: TierImageProps, index: number) => (
-              <TierImageCard
-                isMyprofile={isMyProfile}
-                key={index}
-                image={image}
-                refetchTiers={refetchTiers}
-              />
-            ))}
-            {
-              isMyProfile && 
-                <AddItemCard
-                  onOpenAddImageDialog={onOpenAddImageDialog}
+                      />
+                    </SwiperSlide>
+                ))}
+
+              </TierImagesSwiper>
+              :
+              // rendering images in tablet and higher viewport devices
+              <SimpleGrid
+                columns={{ base: 1, sm: isTabletmobileBreak ? 3 : 2, md: 3, lg: 4, xl: 5 }}
+                spacing={{ base: 2, sm: 4 }}
+                mb="1rem"
+                mt="0.5rem"
+                sx={{borderRadius: "0.25rem"}}
+              >
+              {tier.images.map((image: TierImageProps, index: number) => (
+                <TierImageCard
+                  isMyprofile={isMyProfile}
+                  key={index}
+                  image={image}
+                  refetchTiers={refetchTiers}
                 />
+              ))}
+              {
+                isMyProfile && 
+                  <AddItemCard
+                    onOpenAddImageDialog={onOpenAddImageDialog}
+                  />
+              }
+            </SimpleGrid>
             }
-          </SimpleGrid>
-          }
-          
-        </Box>
-      ))}
+            
+          </Box>
+        ))
+        :
+        <Text fontStyle="italic">You haven't shared any Gear yet.</Text>
+      }
       {isMyProfile && (
         <Box textAlign="center">
           <Button

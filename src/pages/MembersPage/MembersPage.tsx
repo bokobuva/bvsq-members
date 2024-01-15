@@ -1,15 +1,21 @@
-// import { useEffect, useState } from "react"
-// import { AxiosResponse } from "axios"
+
 import StyledBox from "../../components/Shared/StyledBox/StyledBox"
 import { Heading } from "@chakra-ui/react"
 // import { MemberProps } from "../../utils/types"
-import { Members } from "../../mock/dummyData"
+// import { Members } from "../../mock/dummyData"
 import TeamMembers from "./TeamMembers"
-import { useFetchAllMemebers } from "../../hooks/hooks"
+// import { useFetchAllMemebers } from "../../hooks/hooks"
+import axios from "axios"
+import { MemberProps } from "../../utils/types"
+import { useQuery } from "@tanstack/react-query"
 
 const MembersPage = () => {
   
-  const  { dataArr } = useFetchAllMemebers(Members)
+  const {data: membersList, error, isLoading} = useQuery<MemberProps[], Error>({ 
+    queryKey: ["members"], 
+    queryFn: () =>
+      axios.get<MemberProps[]>(`/api/members`).then((res) => res.data),
+  });
 
   return (
     <>
@@ -20,18 +26,10 @@ const MembersPage = () => {
           BVSQ Members
         </Heading>
       </StyledBox>
-      {
-        <>
-          <TeamMembers 
-            membersList={dataArr}
-            teamName="Vipera"
-          />
-          <TeamMembers 
-            membersList={dataArr}
-            teamName="Ammodytes"
-          />
-        </>
-      }
+      {membersList && <TeamMembers 
+        membersList={membersList}
+        teamName="Vipera"
+      />}
     </>
   )
 }

@@ -5,7 +5,7 @@ import {
   ReactNode,
   useState,
   Dispatch,
-  SetStateAction
+  SetStateAction,
 } from "react";
 // import { reducer, initialState } from "./reducer";
 // import { constants } from "../constants/FEConstants";
@@ -17,8 +17,6 @@ import { SessionProps, TierProps } from "../utils/types";
 interface ContextProviderProps {
   children: ReactNode;
 }
-
-
 
 const initialSession = {
   email: "",
@@ -42,17 +40,14 @@ const initialLoggedUser = {
   password: "",
 };
 
-type SessionArg = (() => void) | (() => null)
+type SessionArg = (() => void) | (() => null);
 
 interface ContextState {
   loggedUser: UserProfileProps;
   session: SessionProps;
-  handleGetSession: (
-    arg1: SessionArg ,
-    arg2: SessionArg 
-  ) => void;
-  tierData: TierProps[]
-  setTierData: Dispatch<SetStateAction<TierProps[]>>
+  handleGetSession: (arg1: SessionArg, arg2: SessionArg) => void;
+  tierData: TierProps[];
+  setTierData: Dispatch<SetStateAction<TierProps[]>>;
 }
 
 export const Context = createContext<ContextState>({
@@ -60,46 +55,43 @@ export const Context = createContext<ContextState>({
   session: initialSession,
   handleGetSession: () => {},
   tierData: [],
-  setTierData: () => []
+  setTierData: () => [],
 });
 
 export const ContextProvider: React.FC<ContextProviderProps> = ({
   children,
 }: ContextProviderProps) => {
-  const [loggedUser, setLoggedUser] = useState<UserProfileProps>(initialLoggedUser);
+  const [loggedUser, setLoggedUser] =
+    useState<UserProfileProps>(initialLoggedUser);
   const [session, setSession] = useState<SessionProps>(initialSession);
-  const [tierData, setTierData] = useState<TierProps[]>([])
+  const [tierData, setTierData] = useState<TierProps[]>([]);
 
-  const handleGetSession = (navigateToSuccess: SessionArg, navigateToError: SessionArg) => {
+  const handleGetSession = (
+    navigateToSuccess: SessionArg,
+    navigateToError: SessionArg
+  ) => {
     axios
       .get("/api/session")
-        .then((res) => {
-          if (res?.statusText === "OK") {
-            setLoggedUser(USER);
-            // setSession({
-            //   data: res.data,
-            //   status: res.status,
-            //   statusText: res.statusText,
-            // });
-            setSession({...res.data});
-            navigateToSuccess();
-          }
-        })
-        .catch((error) => {
-          if (error.response?.statusText === "Unauthorized") {
-            // setLoggedUser(initialLoggedUser);
-            setSession(initialSession);
-            navigateToError();
-          }
-        });
+      .then((res) => {
+        if (res?.statusText === "OK") {
+          setLoggedUser(USER);
+          setSession({ ...res.data });
+          navigateToSuccess();
+        }
+      })
+      .catch((error) => {
+        if (error.response?.statusText === "Unauthorized") {
+          navigateToError();
+        }
+      });
   };
 
   const contextObj = {
     loggedUser,
     session,
     handleGetSession,
-    tierData, 
-    setTierData
+    tierData,
+    setTierData,
   };
 
   return <Context.Provider value={contextObj}>{children}</Context.Provider>;

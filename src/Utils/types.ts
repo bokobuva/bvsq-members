@@ -3,14 +3,16 @@ export interface MemberProps {
   image: string | null, // string ke bide url-to od baza
   name: string,
   role: string, // ke se trgne
-  dateJoined: string | null,
+  dateJoined?: string | number | Date | undefined,
   gamesPlayed: number | null,
-  teamName: string | null,
-  // rank: string | null
-  teamEmblem: string | null,
-  //rankEmblem: string | null
-  level: number | null,
-  experience: number | null
+  // teamName: string | null,
+  rank: string | null
+  // teamEmblem: string | null,
+  rankEmblem: string | null
+  level: number,
+  experience: number
+  last_active?: string
+  exp?: number
 }
 
 export interface IsMyProfileProps extends MemberProps{
