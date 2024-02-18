@@ -1,26 +1,20 @@
-import { useContext, useEffect, useState } from "react";
-// import { USER } from "../../mock/dummyData"
+import { useContext } from "react";
 import ProfilePageContent from "../../components/Shared/ProfilePageContent/ProfilePageContent"
-// import { useFetchUserProfileData } from "../../hooks/hooks";
 import { Context } from "../../context/ContextProvider";
 import { MemberProps } from "../../utils/types";
-import { Members } from "../../mock/dummyData";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import { IsMyProfileProps } from "../../utils/types";
 
 const MyProfile = () => {
-  const [userData, setUserData] = useState<MemberProps>();
 
   const { session } = useContext(Context)
 
-  const handleFetchUserData = async (data: MemberProps[]): Promise<void> => {
-    const response = await data.find((member => member.id === session.id))
-    setUserData(response);
-  };
-
-  useEffect(() => {
-
-    session && handleFetchUserData(Members)
-
-  }, [session])
+  const { data: userData } = useQuery<MemberProps, Error>({ 
+    queryKey: ["member", session.id], 
+    queryFn: () =>
+      axios.get<IsMyProfileProps>(`/api/members/${session.id}`).then((res) => res.data),
+  });
 
   return (
       userData &&

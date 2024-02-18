@@ -31,6 +31,13 @@ const STYLES = {
       verticalAlign: "sub",
     },
   },
+  menuItemStyles: {
+    border: "1px solid lightgrey",
+    borderRadius: "0.5rem",
+    "&:not(:last-of-type)": {
+      marginBottom: "0.25rem",
+    },
+  },
 }
 
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
@@ -38,7 +45,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
 
   const [isMissingReason, setIsMissingReason] = useState<boolean | undefined>();
 
-  const {data: promotionList , error: experienceError, isLoading} = useQuery<ExperiencePromotionDataProps[], Error>({
+  const {data: promotionList , isLoading} = useQuery<ExperiencePromotionDataProps[], Error>({
     queryKey: ["promotionList"],
     queryFn: () => 
       axios
@@ -90,7 +97,15 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
           <ModalBody>
             <Menu>
               {promotionList?.map((experienceItem: ExperiencePromotionDataProps) => (
-                <MenuItemOption as="button" key={experienceItem.id} onClick={() => setSelectedReason(experienceItem)}>
+                <MenuItemOption
+                  sx={STYLES.menuItemStyles}
+                  as="button" 
+                  key={experienceItem.id} 
+                  onClick={() => setSelectedReason(experienceItem)}
+                  _focus={{
+                    backgroundColor: "main.armyGreenLight"
+                  }}
+                >
                   {experienceItem.name}
                 </MenuItemOption>
               ))}

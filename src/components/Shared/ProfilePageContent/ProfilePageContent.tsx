@@ -1,8 +1,10 @@
 import MemberInfoSection from "../MemberInfoSection/MemberInfoSection";
 import { IsMyProfileProps } from "../../../utils/types";
-import { Flex, Heading, Box } from "@chakra-ui/react";
+import { Flex, Heading } from "@chakra-ui/react";
 import StyledBox from "../StyledBox/StyledBox";
 import Tier from "./Tier";
+import HistoryBox from "./HistoryBox";
+import { HistoryDummyData } from "../../../mock/dummyData";
 
 const ProfilePageContent = (props: IsMyProfileProps) => {
 
@@ -12,42 +14,20 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
       <MemberInfoSection {...props} />
 
       {/* all the history and tier related data of the profile page*/}
+      
       <Flex
         width="100%"
-        flexDirection={{ base: "column", md: "row" }}
+        flexDirection={{ base: "column", lg: "row" }}
         as="section"
         mb={{ base: "1rem", lg: 0 }}
       >
         {/* history data */}
-        <StyledBox
-          as="div"
-          sx={{
-            marginRight: 0,
-            minH: "300px",
-            "@media(min-width: 769px)": {
-              marginRight: "0.5rem",
-            },
-          }}
-        >
-          <Heading as="h6" fontSize="1.275rem">
-            History of Activities
-          </Heading>
-        </StyledBox>
-        <StyledBox
-          as="div"
-          sx={{
-            marginLeft: 0,
-            minH: "300px",
-            "@media(min-width: 769px)": {
-              marginLeft: "0.5rem",
-            },
-          }}
-        >
-          <Box />
-        </StyledBox>
+        <HistoryBox title="My History of Activities" history={HistoryDummyData}/>
+        <HistoryBox title="Club's History of Activities" history={HistoryDummyData}/>
 
-      {/* tiers */}
       </Flex>
+      
+      {/* tiers */}
       <StyledBox as="section">
         <Heading as="h6" fontSize="1.275rem">
           Gear

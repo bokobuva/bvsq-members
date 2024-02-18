@@ -30,28 +30,33 @@ const STYLES = {
       verticalAlign: "sub",
     },
   },
-}
+  menuItemStyles: {
+    border: "1px solid lightgrey",
+    borderRadius: "0.5rem",
+    "&:not(:last-of-type)": {
+      marginBottom: "0.25rem",
+    },
+  },
+};
 
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
-  const [selectedReason, setSelectedReason] = useState<ExperiencePromotionDataProps>()
+  const [selectedReason, setSelectedReason] = useState<ExperiencePromotionDataProps>();
 
   const [isMissingReason, setIsMissingReason] = useState<boolean | undefined>();
 
-  const {data: experienceList , error: experienceError, isLoading} = useQuery<ExperiencePromotionDataProps[], Error>({
+  const { data: experienceList, isLoading } = useQuery<ExperiencePromotionDataProps[], Error>({
     queryKey: ["data"],
-    queryFn: () => 
+    queryFn: () =>
       axios
         .get<ExperiencePromotionDataProps[]>(`/api/reasons/experience`)
         .then((res) => res.data),
-
-    
   });
 
   const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({
     mutationFn: async (reasonId: number): Promise<unknown> =>
       axios.post(`/api/reasons/${reasonId}`, {
         type: selectedReason && selectedReason.type,
-        name: selectedReason && selectedReason.name
+        name: selectedReason && selectedReason.name,
       }),
     onError: () => {
       console.error(requestError);
@@ -60,9 +65,8 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
   });
 
   useEffect(() => {
-    isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000)
-  }, [isMissingReason])
-
+    isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000);
+  }, [isMissingReason]);
 
   return (
     <Modal
@@ -87,11 +91,21 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
           )}
           <ModalBody>
             <Menu>
-              {experienceList?.map((experienceItem: ExperiencePromotionDataProps) => (
-                <MenuItemOption as="button" key={experienceItem.id} onClick={() => setSelectedReason(experienceItem)}>
-                  {experienceItem.name}
-                </MenuItemOption>
-              ))}
+              {experienceList?.map(
+                (experienceItem: ExperiencePromotionDataProps) => (
+                  <MenuItemOption
+                    sx={STYLES.menuItemStyles}
+                    as="button"
+                    key={experienceItem.id}
+                    onClick={() => setSelectedReason(experienceItem)}
+                    _focus={{
+                      backgroundColor: "main.armyGreenLight"
+                    }}
+                  >
+                    {experienceItem.name}
+                  </MenuItemOption>
+                )
+              )}
             </Menu>
             {isMissingReason && !selectedReason && (
               <Text color="red" sx={STYLES.reasonMissingWarning}>
@@ -106,7 +120,11 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
                 backgroundColor: "main.armyGreen",
                 marginLeft: 3,
               }}
-              onClick={() => {selectedReason ? sendRequest(selectedReason.id) : setIsMissingReason(true)}}
+              onClick={() => {
+                selectedReason
+                  ? sendRequest(selectedReason.id)
+                  : setIsMissingReason(true);
+              }}
             >
               Send Request
             </DefaultButton>

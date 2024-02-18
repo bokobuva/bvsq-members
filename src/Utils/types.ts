@@ -75,3 +75,19 @@ export interface ExperiencePromotionDataProps {
   created_at: string;
   updated_at: string;
 }
+
+export interface HistoryMessageProps {
+  id: number
+  user: string,
+  messageTitle: string
+  reward?: string
+  clubInfo: string,
+  playerInfo?: string
+  date: string
+}
+
+export interface HistoryBoxProps {
+  title: string
+  history?: HistoryMessageProps[]
+}
+

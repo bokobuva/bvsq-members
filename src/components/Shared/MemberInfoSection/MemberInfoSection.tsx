@@ -17,13 +17,11 @@ import StyledBox from "../StyledBox/StyledBox";
 import Logo from "../../../static/logo.png";
 import DefaultButton from "../DefaultButton/DefaultButton";
 import ProfileImage from "../ProfileImage/ProfileImage";
-import { IsMyProfileProps, MemberProps } from "../../../utils/types";
+import { IsMyProfileProps } from "../../../utils/types";
 import { PromotionIcon, ExperienceIcon } from "../../../utils/icons";
 import { Dict } from '@chakra-ui/utils';
 import ExperienceModal from "./Modals/ExperienceModal";
 import PromotionModal from "./Modals/PromotionModal";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 
 const generateStyles = (theme: WithCSSVar<Dict>) => ({
   simpleGridStyles: {
@@ -62,13 +60,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
   const { isOpen: isOpenExperienceDialog, onOpen: openExperienceDialog, onClose: closeExperienceDialog } = useDisclosure()
   const { isOpen: isOpenPromotionDialog, onOpen: openPromotionDialog, onClose: closePromotionDialog } = useDisclosure()
 
-  const {data: member, error, isLoading} = useQuery<MemberProps, Error>({ 
-    queryKey: ["member", props.id], 
-    queryFn: () =>
-      axios.get<IsMyProfileProps>(`/api/members/${props.id}`).then((res) => res.data),
-  });
-
-  const DATE_JOINED = new Date(member?.dateJoined)
+  const DATE_JOINED = new Date(props?.dateJoined)
   const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
   const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
 
@@ -81,7 +73,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
           pb="1rem"
         >
           {/* profile picture*/}
-          <ProfileImage image={member?.image} fromMembers={false} />
+          <ProfileImage image={props?.image} fromMembers={false} />
           <SimpleGrid
             columns={{ base: 1, sm: 1, md: 1, lg: 1 }}
             spacing={4}
@@ -97,7 +89,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
               w="100%"
               flexDirection={{ base: "column", sm: "row" }}
             >
-              <Heading variant="h2">{member?.name}</Heading>
+              <Heading variant="h2">{props?.name}</Heading>
               <Text as="p" ml={{ base: "0", sm: "1.5rem" }}>
                 <Text as="span" mr="0.5rem">
                   Joined on:
@@ -131,7 +123,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 margin="0 auto"
               >
                 <Text as="p" textAlign="center" px="0.15rem">
-                  {member?.gamesPlayed}
+                  {props?.gamesPlayed}
                   <Text as="span" display="block">
                     Games played
                   </Text>
@@ -147,12 +139,12 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                   }}
                 >
                   <Text as="p" display="inline-block">
-                    {member?.rank ?? "Alpha company"}
+                    {props?.rank ?? "Alpha company"}
                   </Text>
                   <Image
                     htmlWidth={50}
                     htmlHeight={50}
-                    src={member?.rankEmblem ?? Logo}
+                    src={props?.rankEmblem ?? Logo}
                     alt="Teams' emblem"
                   />
                 </Box>
@@ -168,7 +160,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 <Progress
                   borderRadius="0.25rem"
                   height="0.5rem"
-                  value={member?.level}
+                  value={props?.level}
                   width="100%"
                   display="block"
                 />
@@ -177,13 +169,13 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                     <Text as="span" mr="0.5rem">
                       Lvl:
                     </Text>
-                    {member?.level}
+                    {props?.level}
                   </Text>
                   <Text as="p">
                     <Text as="span" mr="0.5rem">
                       Exp:
                     </Text>
-                    {member?.experience}
+                    {props?.experience}
                   </Text>
                 </Flex>
               </GridItem>
@@ -232,7 +224,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 sx={{
                 backgroundColor: "orange.600",
                 "&:hover": {
-                  backgroundColor: "orange.800",
+                  backgroundColor: "orange.400",
                   "& p":{
                     color: "black"
                   }

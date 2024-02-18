@@ -21,7 +21,7 @@ const STYLES = {
 
 const MemberCard = (props: MemberProps) => {
 
-  const { loggedUser } = useContext(Context)
+  const { session } = useContext(Context)
 
   const DATE_JOINED = new Date(props.dateJoined)
   const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
@@ -31,7 +31,7 @@ const MemberCard = (props: MemberProps) => {
     <StyledBox
       sx={STYLES.mainCardWrapper}
       as='link'
-      to={loggedUser.id === props.id ? "/auth/my-profile" : `/auth/members/${props.id}`}
+      to={session.id === props.id ? "/auth/my-profile" : `/auth/members/${props.id}`}
     >
 
       {/* profile picture*/}

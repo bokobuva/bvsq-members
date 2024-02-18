@@ -7,9 +7,14 @@ interface StyledBoxProps {
   children?: ReactNode,
   sx?: object
   rest?: object,
-  isLink?: boolean
-  to?: string
-  target?: string
+  isLink?: boolean,
+  to?: string,
+  target?: string,
+  key?: number,
+  overflow?: string,
+  maxH?: object,
+  padding?: string
+  headingMB?: string
 }
 
 const StyledBox = ( props: StyledBoxProps ) => {
@@ -21,8 +26,8 @@ const StyledBox = ( props: StyledBoxProps ) => {
     height: "100%",
     bg: "main.darkGrey",
     borderRadius: "0.5rem",
-    overflow: "hidden",
-    padding: "1rem",
+    overflow: props.overflow || "hidden",
+    padding: props.padding || "1rem",
     "&:last-child":{
       marginBottom: "0",
     },
@@ -30,7 +35,7 @@ const StyledBox = ( props: StyledBoxProps ) => {
       color: "#E4E6EB",
     },
     "& h6":{
-      marginBottom: props.isLink ? "0.5rem" : "1.5rem",
+      marginBottom: props.isLink ? "0.5rem" : props.headingMB ? props.headingMB : "1.5rem",
     },
     "& h6 ~ p":{
       margin: "0",
@@ -46,7 +51,7 @@ const StyledBox = ( props: StyledBoxProps ) => {
   }
   
   return (
-      <>
+    <>
       {props.as === "link" ?
         <Box 
           as={Link} 
@@ -60,7 +65,8 @@ const StyledBox = ( props: StyledBoxProps ) => {
         </Box>
         :
         <Box 
-          as={props.as} 
+          as={props.as}
+          key={props?.key}
           padding="initial"
           sx={{...SECTION_STYLES, ...props.sx}} 
           {...props.rest}

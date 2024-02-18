@@ -4,7 +4,7 @@ import Member3Image from "../static/profile_img_1.jpg"
 import LargeImage from "../static/large_img.jpg"
 import Gun from "../static/gun.avif"
 import Gun2 from "../static/gun2.avif"
-import { MemberProps, UserProfileProps, TierImageProps } from "../utils/types"
+import { UserProfileProps, TierImageProps, HistoryMessageProps } from "../utils/types"
 
 export const USER: UserProfileProps = {
   email : "username_1@email.com",
@@ -20,117 +20,6 @@ export const USER: UserProfileProps = {
   level: null,
   experience: null,
 }
-
-export const Members: MemberProps[] = [
-  {
-    id: 1,
-    image: Member2Image,
-    name: "Member 1",
-    role:"Commander",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  },
-  {
-    id: 2,
-    image: Member1Image,
-    name: "Member 2",
-    role: "Sergeant",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  },
-  {
-    id: 12,
-    image: Member3Image,
-    name: "Member 3",
-    role:"user",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  },
-  {
-    id: 4,
-    image: Member3Image,
-    name: "Member 4",
-    role:"Lieutenant",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  },
-  {
-    id: 5,
-    image: Member2Image,
-    name: "Member 5",
-    role:"Commander",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  },
-  {
-    id: 6,
-    image: Member1Image,
-    name: "Member 6",
-    role: "Sergeant",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  },
-  {
-    id: 7,
-    image: Member2Image,
-    name: "Member 7",
-    role:"user",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  },
-  {
-    id: 8,
-    image: Member3Image,
-    name: "Member 8",
-    role:"Lieutenant",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  },
-  {
-    id: 3,
-    image: Member1Image,
-    name: "User",
-    role: "Member",
-    dateJoined: null,
-    gamesPlayed: null,
-    teamName: null,
-    teamEmblem: null,
-    level: null,
-    experience: null,
-  }
-]
 
 
 export const Tier1: TierImageProps[] = [
@@ -186,3 +75,42 @@ export const TierData: string = JSON.stringify([
   { id: 2, images: Tier2 },
   { id: 3, images: Tier3 },
 ])
+
+export const HistoryDummyData: HistoryMessageProps[] = [
+  {
+    id: 1,
+    user: "Aleksandar",
+    messageTitle: "received",
+    reward: "1300 XP",
+    clubInfo: "1 CLUB POINT for for buying one of our latest BVSQ helmets",
+    playerInfo: "for buying the BVSQ helmet",
+    date: "18.02.2024"
+  },
+  {
+    id: 2,
+    user: "Boko",
+    messageTitle: "received",
+    reward: "1500 XP",
+    clubInfo: "1 CLUB POINT for for buying one of our latest BVSQ shotguns",
+    playerInfo: "for buying the BVSQ shotgun",
+    date: "18.02.2024"
+  },
+  {
+    id: 3,
+    user: "Mladen",
+    messageTitle: "received",
+    reward: "1700 XP",
+    clubInfo: "1 CLUB POINT for for buying one of our latest BVSQ kevlar vests",
+    playerInfo: "for buying the BVSQ kevlar vest",
+    date: "18.02.2024"
+  },
+  {
+    id: 4,
+    user: "Aleksandar",
+    messageTitle: "received",
+    reward: "2300 XP",
+    clubInfo: "1 CLUB POINT for for buying one of our latest BVSQ machine gun",
+    playerInfo: "for buying the BVSQ machine gun",
+    date: "18.02.2024"
+  },
+]

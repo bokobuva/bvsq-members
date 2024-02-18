@@ -1,24 +1,19 @@
-import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 import ProfilePageContent from "../../components/Shared/ProfilePageContent/ProfilePageContent"
-// import { useFetchUserProfileData } from "../../hooks/hooks"
 import { MemberProps } from "../../utils/types"
-import { Members } from "../../mock/dummyData"
+import { useQuery } from "@tanstack/react-query"
+import axios from "axios"
+import { IsMyProfileProps } from "../../utils/types"
 
 const MemberProfilePage = () => {
   const { id } = useParams()
-  const [userData, setUserData] = useState<MemberProps>();
 
-  const handleFetchUserData = async (data: MemberProps[], userId: number): Promise<void> => {
-    const response = await data.find((member => member.id === userId))
-    setUserData(response);
-  };
+  const { data: userData } = useQuery<MemberProps, Error>({ 
+    queryKey: ["member", id], 
+    queryFn: () =>
+      axios.get<IsMyProfileProps>(`/api/members/${id}`).then((res) => res.data),
+  });
 
-  useEffect(() => {
-
-    id && handleFetchUserData(Members, +id)
-
-  }, [])
 
   return (userData && 
     <ProfilePageContent isMyProfile={false} {...userData} />
