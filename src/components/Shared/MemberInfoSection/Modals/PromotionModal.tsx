@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import {
   Text,
   Modal,
@@ -7,69 +6,52 @@ import {
   ModalFooter,
   ModalOverlay,
   ModalHeader,
-  Menu,
-  MenuItemOption,
   Spinner,
   Flex,
 } from "@chakra-ui/react";
 import DefaultButton from "../../DefaultButton/DefaultButton";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
-import { ExperiencePromotionDataProps } from "../../../../utils/types";
-import { WarningIcon } from "@chakra-ui/icons";
-
 interface ExperienceProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const STYLES = {
-  reasonMissingWarning: {
-    "& svg": {
-      fontSize: "13px",
-      margin: "0 0.25rem 0.25rem 0",
-      verticalAlign: "sub",
-    },
-  },
-  menuItemStyles: {
-    border: "1px solid lightgrey",
-    borderRadius: "0.5rem",
-    "&:not(:last-of-type)": {
-      marginBottom: "0.25rem",
-    },
-  },
-}
+
 
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
-  const [selectedReason, setSelectedReason] = useState<ExperiencePromotionDataProps>()
 
-  const [isMissingReason, setIsMissingReason] = useState<boolean | undefined>();
+  // const {data: promotionList , isLoading} = useQuery<ExperiencePromotionDataProps[], Error>({
+  //   queryKey: ["promotionList"],
+  //   queryFn: () => 
+  //     axios
+  //       .get<ExperiencePromotionDataProps[]>(`/api/reasons/promotion`)
+  //       .then((res) => res.data),
+  // });
 
-  const {data: promotionList , isLoading} = useQuery<ExperiencePromotionDataProps[], Error>({
-    queryKey: ["promotionList"],
-    queryFn: () => 
-      axios
-        .get<ExperiencePromotionDataProps[]>(`/api/reasons/promotion`)
-        .then((res) => res.data),
-
-    
-  });
-
+  // const { mutate: sendRequest, error: requestError, isPending: isSendingRequest} = useMutation({
+  //   mutationFn: async (reasonId: number): Promise<unknown> =>
+  //     axios.post(`/api/reasons/${reasonId}`, {
+  //       type: selectedReason && selectedReason.type,
+  //       name: selectedReason && selectedReason.name
+  //     }),
+  //   onError: () => {
+  //     console.error(requestError);
+  //   },
+  //   onSuccess: () => onClose(),
+  // });
   const { mutate: sendRequest, error: requestError, isPending: isSendingRequest} = useMutation({
-    mutationFn: async (reasonId: number): Promise<unknown> =>
-      axios.post(`/api/reasons/${reasonId}`, {
-        type: selectedReason && selectedReason.type,
-        name: selectedReason && selectedReason.name
-      }),
+    mutationFn: async (): Promise<unknown> =>
+      axios.post(`/api/reasons`),
     onError: () => {
       console.error(requestError);
     },
     onSuccess: () => onClose(),
   });
 
-  useEffect(() => {
-    isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000)
-  }, [isMissingReason])
+  // useEffect(() => {
+  //   isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000)
+  // }, [isMissingReason])
 
 
 
@@ -82,19 +64,20 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
     >
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Experience</ModalHeader>
-        <>
-          {(isLoading || isSendingRequest) && (
+        <ModalHeader>Are you sure you are ready enough to ask for a promotion?</ModalHeader>
+        {/* <ModalBody>Are you sure you are ready enough to ask for a promotion?</ModalBody> */}
+        
+          {isSendingRequest && (
             <ModalBody>
               <Flex justify="center">
                 <Spinner size="lg" />
                 <Text ml="1.5rem">
-                  {isLoading ? "Loading..." : "Sending Request..."}
+                  "Sending Request..."
                 </Text>
               </Flex>
             </ModalBody>
           )}
-          <ModalBody>
+          {/* <ModalBody>
             <Menu>
               {promotionList?.map((experienceItem: ExperiencePromotionDataProps) => (
                 <MenuItemOption
@@ -138,8 +121,29 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
             >
               Close
             </DefaultButton>
-          </ModalFooter>
-        </>
+          </ModalFooter> */}
+        <ModalFooter>
+          <DefaultButton
+            sx={{
+              backgroundColor: "main.armyGreen",
+              marginLeft: 3,
+            }}
+            onClick={() => sendRequest()}
+            >
+            Yes
+          </DefaultButton>
+          <DefaultButton
+            sx={{
+              marginLeft: 3,
+              "&:hover": {
+                backgroundColor: "main.logoGrey",
+              },
+            }}
+            onClick={() => onClose()}
+          >
+            Close
+          </DefaultButton>
+        </ModalFooter>
       </ModalContent>
     </Modal>
   );

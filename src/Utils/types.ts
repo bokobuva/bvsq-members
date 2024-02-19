@@ -3,7 +3,7 @@ export interface MemberProps {
   image: string | null, // string ke bide url-to od baza
   name: string,
   role: string, // ke se trgne
-  dateJoined?: string | number | Date | undefined,
+  dateJoined: string | number | Date | undefined,
   gamesPlayed: number | null,
   // teamName: string | null,
   rank: string | null
@@ -90,4 +90,3 @@ export interface HistoryBoxProps {
   title: string
   history?: HistoryMessageProps[]
 }
-

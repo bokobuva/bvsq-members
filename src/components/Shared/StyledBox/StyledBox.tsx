@@ -13,8 +13,8 @@ interface StyledBoxProps {
   key?: number,
   overflow?: string,
   maxH?: object,
-  padding?: string
-  headingMB?: string
+  padding?: string,
+  headingMB?: string,
 }
 
 const StyledBox = ( props: StyledBoxProps ) => {

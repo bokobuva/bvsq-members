@@ -17,10 +17,15 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { ExperiencePromotionDataProps } from "../../../../utils/types";
 import { WarningIcon } from "@chakra-ui/icons";
+import { CheckIcon } from "@chakra-ui/icons";
 
 interface ExperienceProps {
   isOpen: boolean;
   onClose: () => void;
+}
+interface SubmitDataProps {
+  type: string,
+  name: string,
 }
 const STYLES = {
   reasonMissingWarning: {
@@ -40,9 +45,11 @@ const STYLES = {
 };
 
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
-  const [selectedReason, setSelectedReason] = useState<ExperiencePromotionDataProps>();
+  const [selectedReasons, setSelectedReasons] = useState<ExperiencePromotionDataProps[]>([]);
 
   const [isMissingReason, setIsMissingReason] = useState<boolean | undefined>();
+
+  const [submitData, setSubmitData] = useState<SubmitDataProps[]>([])
 
   const { data: experienceList, isLoading } = useQuery<ExperiencePromotionDataProps[], Error>({
     queryKey: ["data"],
@@ -52,12 +59,21 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
         .then((res) => res.data),
   });
 
+  // const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({
+  //   mutationFn: async (reasonId: number): Promise<unknown> =>
+  //     axios.post(`/api/reasons/${reasonId}`, { 
+  //       data: { selectedReasons.map    
+  //       type: selectedReason && selectedReason.type,
+  //       name: selectedReason && selectedReason.name,
+  //     }}),
+  //   onError: () => {
+  //     console.error(requestError);
+  //   },
+  //   onSuccess: () => onClose(),
+  // });
   const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({
-    mutationFn: async (reasonId: number): Promise<unknown> =>
-      axios.post(`/api/reasons/${reasonId}`, {
-        type: selectedReason && selectedReason.type,
-        name: selectedReason && selectedReason.name,
-      }),
+    mutationFn: async (data: SubmitDataProps[]): Promise<unknown> =>
+      axios.post(`/api/reasons`, data),
     onError: () => {
       console.error(requestError);
     },
@@ -66,7 +82,19 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
 
   useEffect(() => {
     isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000);
-  }, [isMissingReason]);
+
+    selectedReasons.length > 0 && setSubmitData(selectedReasons.map(reason => ({
+      type: reason.type,
+      name: reason.name
+    })))
+  }, [isMissingReason, selectedReasons]);
+
+  const addRemoveReason = (item: ExperiencePromotionDataProps) => {
+    const foundItem = selectedReasons.find(arrItem => item.id === arrItem.id)
+
+    foundItem ? setSelectedReasons(selectedReasons.filter(arrItem => arrItem.id !== item.id)):
+    setSelectedReasons([...selectedReasons, item])
+  }
 
   return (
     <Modal
@@ -94,20 +122,19 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
               {experienceList?.map(
                 (experienceItem: ExperiencePromotionDataProps) => (
                   <MenuItemOption
-                    sx={STYLES.menuItemStyles}
+                    sx={{...STYLES.menuItemStyles,
+                      backgroundColor: selectedReasons.includes(experienceItem) ? "main.armyGreenLight" : "none"
+                    }}
                     as="button"
                     key={experienceItem.id}
-                    onClick={() => setSelectedReason(experienceItem)}
-                    _focus={{
-                      backgroundColor: "main.armyGreenLight"
-                    }}
+                    onClick={() => addRemoveReason(experienceItem)}
                   >
-                    {experienceItem.name}
+                   {selectedReasons.includes(experienceItem) && <CheckIcon />} {experienceItem.name}
                   </MenuItemOption>
                 )
               )}
             </Menu>
-            {isMissingReason && !selectedReason && (
+            {isMissingReason && selectedReasons.length === 0 && (
               <Text color="red" sx={STYLES.reasonMissingWarning}>
                 <WarningIcon />
                 You need to choose your reason for requesting experience
@@ -121,8 +148,8 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
                 marginLeft: 3,
               }}
               onClick={() => {
-                selectedReason
-                  ? sendRequest(selectedReason.id)
+                selectedReasons.length > 0
+                  ? sendRequest(submitData)
                   : setIsMissingReason(true);
               }}
             >

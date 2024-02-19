@@ -19,7 +19,7 @@ const HistoryBox = ({title, history}: HistoryBoxProps) => {
           marginRight: IS_LEFT ? "0.5rem" : "none",
         }
       }}
-      padding="1rem 0"
+      padding="0 0 1rem 0"
       headingMB="none"
     >
       <Heading as="h6" sx={{
@@ -51,18 +51,16 @@ const HistoryBox = ({title, history}: HistoryBoxProps) => {
             bg: "#929292",
           },
           "@media(min-width: 550px)":{
-            maxH: "270px",
+            maxH: "267px",
           },
           "@media(min-width: 992px) and (max-width: 1140px)":{
             maxH: "310px",
           }
         }}
       >
-        <>
           {history?.map(historyItem => (
             <HistoryMessage key={historyItem.id} {...historyItem}/>
           ))}
-        </>
       </Box>
       
     </StyledBox>
