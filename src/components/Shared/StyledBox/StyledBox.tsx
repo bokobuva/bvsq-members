@@ -15,6 +15,7 @@ interface StyledBoxProps {
   maxH?: object,
   padding?: string,
   headingMB?: string,
+  paragraphColor?: string
 }
 
 const StyledBox = ( props: StyledBoxProps ) => {
@@ -31,8 +32,11 @@ const StyledBox = ( props: StyledBoxProps ) => {
     "&:last-child":{
       marginBottom: "0",
     },
-    "& h2, h4, h6, p":{
+    "& h2, h4, h6":{
       color: "#E4E6EB",
+    },
+    "& p":{
+      color: props.paragraphColor || "main.lightGrey"
     },
     "& h6":{
       marginBottom: props.isLink ? "0.5rem" : props.headingMB ? props.headingMB : "1.5rem",

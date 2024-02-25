@@ -16,10 +16,11 @@ interface DefaultButtonProps {
   sx?: {}
   props?: {}
   bg?: string
-  type?: "button" | "submit" | "reset" | undefined
+  type?: "button" | "submit" | "reset" | undefined,
+  isDisabled?: boolean
 }
 
-const DefaultButton = ({ onClick, children, sx, type, ...props }: DefaultButtonProps) => {
+const DefaultButton = ({ onClick, children, sx, type, isDisabled, ...props }: DefaultButtonProps) => {
 
   return (
     <Button 
@@ -27,6 +28,7 @@ const DefaultButton = ({ onClick, children, sx, type, ...props }: DefaultButtonP
       as={'button'} 
       onClick={onClick}
       type={type}
+      isDisabled={isDisabled}
       {...props}
     >
       {children}

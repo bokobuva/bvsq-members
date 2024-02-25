@@ -3,7 +3,7 @@ import { Swiper } from 'swiper/react';
 import 'swiper/css';
 import { EffectCards } from "swiper/modules";
 
-const TierImagesSwiper = ({ children }: JSX.Element[]) => {
+const TierImagesSwiper = ({ children }: JSX.Element) => {
 
     return (
       <Swiper

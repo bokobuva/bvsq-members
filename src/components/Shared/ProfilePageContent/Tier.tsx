@@ -82,39 +82,40 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
     <>
       {isTiersLoading && <Text>Loading...</Text>}
       {isPendingCreateTier && <Text>Creating tier...</Text>}
+      {isNoImages && (tiers?.[tiers.length -1] ) && 
+        <Text 
+          sx={{
+          paddingLeft: "0.5rem",
+          fontStyle: "italic",
+          color: "main.darkGrey !important",
+          bg: "main.customGrey",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderRadius: "0.25rem",
+          }}>There aren't any images in your last tier!!!
+        <Tooltip label="Close info" size="xs" placement="top" marginLeft="auto">
+          <IconButton aria-label="Close info btn" 
+            sx={{
+              paddingInlineStart: "none !important",
+              background: "transparent",
+              fontSize: "0.75rem",
+              marginLeft: "auto"
+            }}
+            _hover={{
+              paddingInlineStart: "none !important",
+              color: "white"
+            }}
+            onClick={() => setIsNoImages(false)}
+            icon={<CloseIcon />}
+          />
+        </Tooltip>
+        </Text>
+      }
       {tiers && tiers.length > 0 ?
         tiers.map((tier, tierIndex) => ( // rendering each tier
           <>
-            {isNoImages && (tierIndex === tiers.length -1 ) && 
-              <Text 
-               sx={{
-                paddingLeft: "0.5rem",
-                fontStyle: "italic",
-                color: "main.darkGrey !important",
-                bg: "main.customGrey",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                borderRadius: "0.25rem",
-               }}>There aren't any images in your last tier!!!
-              <Tooltip label="Close info" size="xs" placement="top" marginLeft="auto">
-                <IconButton aria-label="Close info btn" 
-                  sx={{
-                    paddingInlineStart: "none !important",
-                    background: "transparent",
-                    fontSize: "0.75rem",
-                    marginLeft: "auto"
-                  }}
-                  _hover={{
-                    paddingInlineStart: "none !important",
-                    color: "white"
-                  }}
-                  onClick={() => setIsNoImages(false)}
-                  icon={<CloseIcon />}
-                />
-              </Tooltip>
-              </Text>
-            }
+            
             <Box
               key={tier.id}
               sx={{

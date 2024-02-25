@@ -1,4 +1,3 @@
-import { useContext } from "react";
 import axios from "axios";
 import {
   Wrap,
@@ -15,9 +14,8 @@ import {
 } from "@chakra-ui/react";
 import { Link, useNavigate } from "react-router-dom";
 import AvatarImage from "../../../static/avatar.jpg";
-import { UserProfileProps } from "../../../utils/types";
+import { SessionProps } from "../../../utils/types";
 import { useMutation } from "@tanstack/react-query";
-import { Context } from "../../../context/ContextProvider";
 
 const STYLES = {
   avatarStyles: {
@@ -42,10 +40,10 @@ const STYLES = {
   },
 };
 
-const AvatarComponent = (props: UserProfileProps) => {
-  const { session } = useContext(Context)
+const AvatarComponent = (props: SessionProps) => {
   const [, setIsOpenDropDown] = useBoolean();
   const navigate = useNavigate()
+  const sessionImage = props.image ? `/cdn/${props.image}` : AvatarImage
 
   const handleLogoutFromServer = useMutation({
     mutationFn: () =>
@@ -59,7 +57,7 @@ const AvatarComponent = (props: UserProfileProps) => {
       <Wrap as={MenuButton}>
         <WrapItem>
           <Avatar
-            src={session.image ?? AvatarImage}
+            src={sessionImage}
             _hover={{ cursor: "pointer" }}
             onClick={setIsOpenDropDown.toggle}
           />

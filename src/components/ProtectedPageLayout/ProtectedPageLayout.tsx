@@ -4,7 +4,7 @@ import ProtectedPageDrawer from "./ProtectedPageDrawer/ProtectedPageDrawer";
 import ProtectedPageFooter from "./ProtectedPageFooter/ProtectedPageFooter";
 import ProtectedPageHeader from "./ProtectedPageHeader/ProtectedPageHeader";
 import { useDisclosure } from "@chakra-ui/react";
-import { USER } from "../../mock/dummyData";
+// import { USER } from "../../mock/dummyData";
 import { Context } from "../../context/ContextProvider";
 
 const STYLES = {
@@ -45,7 +45,7 @@ const ProtectedPageLayout = ({ children, isTierImage }: ChildrenProps) => {
             <>
               <ProtectedPageDrawer isOpen={isOpen} onClose={onClose} />
               <Box sx={STYLES.mainWrapper}>
-                <ProtectedPageHeader onOpen={onOpen} loggedUserData={USER} />
+                <ProtectedPageHeader onOpen={onOpen} userSession={session} />
                 <Box paddingTop="4rem">
                   <Box as="main" sx={STYLES.boxWrapper}>
                     {children}

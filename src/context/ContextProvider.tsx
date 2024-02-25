@@ -1,17 +1,12 @@
 import {
   createContext,
-  // useReducer,
-  // useEffect,
   ReactNode,
   useState,
   Dispatch,
   SetStateAction,
 } from "react";
-// import { reducer, initialState } from "./reducer";
-// import { constants } from "../constants/FEConstants";
 import axios from "axios";
-import { UserProfileProps } from "../utils/types";
-import { USER } from "../mock/dummyData";
+import { MemberProps } from "../utils/types";
 import { SessionProps, TierProps } from "../utils/types";
 
 interface ContextProviderProps {
@@ -20,34 +15,40 @@ interface ContextProviderProps {
 
 const initialSession = {
   email: "",
-  id: 0,
+  id: 1,
   image: null,
   last_active: "",
   name: "",
   ranks: [],
   role: "",
+  isPending: {
+    promotion: false,
+    experience: false
+  }
 };
 
+
 const initialLoggedUser = {
-  ...initialSession,
-  dateJoined: "",
+  id: 1,
+  image: null, // string ke bide url-to od baza
+  name: "",
+  dateJoined: new Date(),
   gamesPlayed: 0,
-  teamName: "",
-  teamEmblem: "",
+  rank: null,
+  rankEmblem: null,
   level: 0,
-  experience: 0,
-  emailVerified: null,
-  password: "",
+  experience: 0
 };
 
 type SessionArg = (() => void) | (() => null);
 
 interface ContextState {
-  loggedUser: UserProfileProps;
+  loggedUser: MemberProps;
   session: SessionProps;
   handleGetSession: (arg1: SessionArg, arg2: SessionArg) => void;
   tierData: TierProps[];
   setTierData: Dispatch<SetStateAction<TierProps[]>>;
+  setSelectedUser: Dispatch<SetStateAction<MemberProps>>;
 }
 
 export const Context = createContext<ContextState>({
@@ -56,13 +57,11 @@ export const Context = createContext<ContextState>({
   handleGetSession: () => {},
   tierData: [],
   setTierData: () => [],
+  setSelectedUser: () => {}
 });
 
-export const ContextProvider: React.FC<ContextProviderProps> = ({
-  children,
-}: ContextProviderProps) => {
-  const [loggedUser, setLoggedUser] =
-    useState<UserProfileProps>(initialLoggedUser);
+export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: ContextProviderProps) => {
+  const [loggedUser, setSelectedUser] = useState<MemberProps>(initialLoggedUser);
   const [session, setSession] = useState<SessionProps>(initialSession);
   const [tierData, setTierData] = useState<TierProps[]>([]);
 
@@ -74,7 +73,6 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
       .get("/api/session")
       .then((res) => {
         if (res?.statusText === "OK") {
-          setLoggedUser(USER);
           setSession({ ...res.data });
           navigateToSuccess();
         }
@@ -92,6 +90,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
     handleGetSession,
     tierData,
     setTierData,
+    setSelectedUser
   };
 
   return <Context.Provider value={contextObj}>{children}</Context.Provider>;

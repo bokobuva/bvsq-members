@@ -3,8 +3,6 @@ import { Heading, Box } from '@chakra-ui/react'
 import { HistoryBoxProps } from '../../../utils/types'
 import HistoryMessage from './HistoryMessage'
 
-
-
 const HistoryBox = ({title, history}: HistoryBoxProps) => {
 
   const IS_LEFT = title === "My History of Activities"
@@ -13,7 +11,7 @@ const HistoryBox = ({title, history}: HistoryBoxProps) => {
     <StyledBox
       as="div"
       sx={{
-        marginRight: 0,
+        // marginRight: 0,
         "@media(min-width: 992px)":{
           marginLeft: IS_LEFT ? "none" : "0.5rem",
           marginRight: IS_LEFT ? "0.5rem" : "none",

@@ -7,8 +7,6 @@
 .swiperSlide {
     background-position: center;
     background-size: cover;
-    /* width: 30% !important; */
-    /* aspect-ratio: 16/9; */
 }
 
 .swiperSlide img {
@@ -17,7 +15,6 @@
 }
 
 @media screen and (max-width: 700px) {
-
     .swiperSlide {
         width: 80% !important;
      }

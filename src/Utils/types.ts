@@ -2,42 +2,17 @@ export interface MemberProps {
   id: number,
   image: string | null, // string ke bide url-to od baza
   name: string,
-  role: string, // ke se trgne
-  dateJoined: string | number | Date | undefined,
+  dateJoined: Date,
   gamesPlayed: number | null,
-  // teamName: string | null,
   rank: string | null
-  // teamEmblem: string | null,
   rankEmblem: string | null
   level: number,
   experience: number
-  last_active?: string
-  exp?: number
 }
 
-export interface IsMyProfileProps extends MemberProps{
-  isMyProfile: boolean
-}
-
-export interface UserProfileProps extends MemberProps {
-  email?: string,
-  emailVerified?: boolean | null,
-  password?: string,
-}
-
-export interface LoginToServerProps {
-  email: string | null,
-  password: string | null
-}
-
-export interface SessionData {
-  email: string,
-  id: number,
-  image: string | null
-  last_active: string,
-  name: string,
-  ranks: [],
-  role: string
+export interface PendingPromotionExperience {
+  promotion: boolean, 
+  experience: boolean
 }
 
 export interface SessionProps {
@@ -48,6 +23,16 @@ export interface SessionProps {
   name: string
   ranks: string[]
   role: string
+  isPending: PendingPromotionExperience
+}
+
+export interface IsMyProfileProps extends MemberProps{
+  isMyProfile: boolean
+}
+
+export interface LoginToServerProps {
+  email: string | null,
+  password: string | null
 }
 
 export interface TierImageProps {

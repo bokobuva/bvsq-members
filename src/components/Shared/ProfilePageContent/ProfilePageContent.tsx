@@ -14,7 +14,6 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
       <MemberInfoSection {...props} />
 
       {/* all the history and tier related data of the profile page*/}
-      
       <Flex
         width="100%"
         flexDirection={{ base: "column", lg: "row" }}
@@ -24,7 +23,6 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
         {/* history data */}
         <HistoryBox title="My History of Activities" history={HistoryDummyData}/>
         <HistoryBox title="Club's History of Activities" history={HistoryDummyData}/>
-
       </Flex>
       
       {/* tiers */}

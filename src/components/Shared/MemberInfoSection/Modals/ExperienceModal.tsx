@@ -23,10 +23,10 @@ interface ExperienceProps {
   isOpen: boolean;
   onClose: () => void;
 }
-interface SubmitDataProps {
-  type: string,
-  name: string,
-}
+// interface SubmitDataProps {
+//   type: string,
+//   name: string,
+// }
 const STYLES = {
   reasonMissingWarning: {
     "& svg": {
@@ -46,10 +46,11 @@ const STYLES = {
 
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
   const [selectedReasons, setSelectedReasons] = useState<ExperiencePromotionDataProps[]>([]);
+  // const [selectedReasons, setSelectedReasons] = useState<number[]>([]);
 
   const [isMissingReason, setIsMissingReason] = useState<boolean | undefined>();
 
-  const [submitData, setSubmitData] = useState<SubmitDataProps[]>([])
+  const [submitData, setSubmitData] = useState<number[]>([]) // array of id's
 
   const { data: experienceList, isLoading } = useQuery<ExperiencePromotionDataProps[], Error>({
     queryKey: ["data"],
@@ -72,7 +73,8 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
   //   onSuccess: () => onClose(),
   // });
   const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({
-    mutationFn: async (data: SubmitDataProps[]): Promise<unknown> =>
+    // mutationFn: async (data: SubmitDataProps[]): Promise<unknown> =>
+    mutationFn: async (data: number[]): Promise<unknown> =>
       axios.post(`/api/reasons`, data),
     onError: () => {
       console.error(requestError);
@@ -82,11 +84,8 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
 
   useEffect(() => {
     isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000);
-
-    selectedReasons.length > 0 && setSubmitData(selectedReasons.map(reason => ({
-      type: reason.type,
-      name: reason.name
-    })))
+    
+    selectedReasons.length > 0 && setSubmitData(selectedReasons.map(reason => reason.id))
   }, [isMissingReason, selectedReasons]);
 
   const addRemoveReason = (item: ExperiencePromotionDataProps) => {

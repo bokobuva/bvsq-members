@@ -10,17 +10,17 @@ const HistoryMessage = (props: HistoryMessageProps) => {
       marginBottom: "0.25rem",
       "& span":{
         fontWeight: "bold",
-        color: "main.armyGreenLight"
+        color: "main.armyGreenLight !important"
       },
-      "& p:last-of-type":{
-        color: "main.customGrey",
-        margin: "1rem 0 1rem 0.5rem",
-        fontSize: "0.75rem",
-        fontWeight: "bold"
-      }
     },
     titleStyles: {
       marginBottom: "0.5rem",
+    },
+    dateStyles: {
+      color: "main.customGrey !important",
+      margin: "1rem 0 1rem 0.5rem",
+      fontSize: "0.75rem",
+      fontWeight: "bold"
     }
   }
 
@@ -37,7 +37,7 @@ const HistoryMessage = (props: HistoryMessageProps) => {
       <Text as='p' marginLeft="0.5rem">
         &#9733;  <Text as="span" marginRight="0.25rem">{props.reward}</Text> {props.playerInfo}
       </Text>
-      <Text as='p'>
+      <Text as='p' sx={STYLES.dateStyles}>
         {props.date}
       </Text>
     </Box>

@@ -232,7 +232,6 @@ const AddItemDialog = ({
                               left: 0,
                               right: 0,
                               opacity: 0,
-                              
                             }}
                             onChange={(e) => (
                               encodeImageFileAsURL(e.currentTarget),

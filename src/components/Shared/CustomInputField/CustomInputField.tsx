@@ -10,7 +10,7 @@ const STYLES = {
       outline: 'none',
       outlineOffset: '0',
       '&::placeholder': {
-        color: 'main.customGrey'
+        color: 'gray.800'
       },
       '&:focus-visible': {
         borderColor: 'transparent',
@@ -25,7 +25,7 @@ const STYLES = {
   },
 }
 
-type fieldNameEnum = "password" | "confirmPassword" | "email" | "textArea" | "number"| "title"
+type fieldNameEnum = "newPassword" | "confirmPassword" | "email" | "textArea" | "number"| "title"
 interface InputFieldProps {
   fieldName: fieldNameEnum,
   placeHolder: string,
@@ -33,9 +33,11 @@ interface InputFieldProps {
   register: (fieldName: fieldNameEnum) => object,
   errors: any,
   noMb?: boolean,
+  disabled?: boolean,
+  value?: string
 }
 
-const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, type, register, errors, noMb }) => {
+const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, type, register, errors, noMb, disabled, value }) => {
 
   const [show, setShow] = useState<boolean>(false)
   const handleClick = () => setShow(!show)
@@ -50,7 +52,7 @@ const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, t
           resize="vertical"
         />
         :
-        (fieldName === 'password' || fieldName === 'confirmPassword') ?
+        (fieldName === 'newPassword' || fieldName === 'confirmPassword') ?
           <InputGroup size='md'>
             <Input
               {...register(fieldName)}
@@ -77,6 +79,8 @@ const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, t
             type="text"
             placeholder={placeHolder}
             marginBottom={errors?.[fieldName] || noMb ? 0 : "1.5rem"}
+            isDisabled={disabled}
+            value={value}
           />
         </InputGroup>
       }

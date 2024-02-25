@@ -77,12 +77,12 @@ const AddItemCard = ({ onOpenAddImageDialog }: TierImageBoxProps) => {
             textAlign: "center",
             display: "felx",
             justifyContent: "center",
-            "& a": {
-              padding: 0,
-              "&:hover": {
-                backgroundColor: "rgba(0, 0, 0, 1)",
-              },
-            },
+            // "& a": {
+            //   padding: 0,
+            //   "&:hover": {
+            //     backgroundColor: "rgba(0, 0, 0, 1)",
+            //   },
+            // },
             "& button": {
               marginTop: "2rem",
             },

@@ -3,7 +3,7 @@ import { Image } from '@chakra-ui/react'
 import AvatarImage from "../../../static/avatar.jpg"
 
 interface ProfileImageProps {
-  image: string | null | undefined
+  image: string | null
   fromMembers: boolean
 }
 

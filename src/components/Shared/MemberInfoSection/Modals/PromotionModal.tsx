@@ -17,43 +17,16 @@ interface ExperienceProps {
   onClose: () => void;
 }
 
-
-
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
 
-  // const {data: promotionList , isLoading} = useQuery<ExperiencePromotionDataProps[], Error>({
-  //   queryKey: ["promotionList"],
-  //   queryFn: () => 
-  //     axios
-  //       .get<ExperiencePromotionDataProps[]>(`/api/reasons/promotion`)
-  //       .then((res) => res.data),
-  // });
-
-  // const { mutate: sendRequest, error: requestError, isPending: isSendingRequest} = useMutation({
-  //   mutationFn: async (reasonId: number): Promise<unknown> =>
-  //     axios.post(`/api/reasons/${reasonId}`, {
-  //       type: selectedReason && selectedReason.type,
-  //       name: selectedReason && selectedReason.name
-  //     }),
-  //   onError: () => {
-  //     console.error(requestError);
-  //   },
-  //   onSuccess: () => onClose(),
-  // });
   const { mutate: sendRequest, error: requestError, isPending: isSendingRequest} = useMutation({
     mutationFn: async (): Promise<unknown> =>
-      axios.post(`/api/reasons`),
+      axios.post(`/api/promotion-request`),
     onError: () => {
       console.error(requestError);
     },
     onSuccess: () => onClose(),
   });
-
-  // useEffect(() => {
-  //   isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000)
-  // }, [isMissingReason])
-
-
 
   return (
     <Modal

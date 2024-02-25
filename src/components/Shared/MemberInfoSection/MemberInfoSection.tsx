@@ -60,7 +60,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
   const { isOpen: isOpenExperienceDialog, onOpen: openExperienceDialog, onClose: closeExperienceDialog } = useDisclosure()
   const { isOpen: isOpenPromotionDialog, onOpen: openPromotionDialog, onClose: closePromotionDialog } = useDisclosure()
 
-  const DATE_JOINED = new Date(props?.dateJoined)
+  const DATE_JOINED = new Date(props.dateJoined)
   const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
   const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
 
@@ -201,45 +201,36 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 onClick={openExperienceDialog}
                 sx={{
                   backgroundColor: "main.armyGreen",
+                  color: "main.darkGrey",
                   "&:hover": {
                     backgroundColor: "main.armyGreenLight",
                     "& p":{
                       color: "black"
                     }
                   },
-                  "& p": {
-                    color: "gray.800"
-                  },
-                  "& svg": {
-                    color: "yellow"
+                  "& svg":{
+                    marginLeft:"0.5rem"
                   }
                 }}>
-                  <Text as="p" display="inline" mr="0.25rem" >
                     REQUEST XP
-                  </Text>
-                  <Icon as={ExperienceIcon} />
+                  <Icon as={ExperienceIcon} marginLeft="0.5rem"/>
               </DefaultButton>
               <DefaultButton 
                 onClick={openPromotionDialog}
                 sx={{
                 backgroundColor: "orange.600",
+                color: "main.darkGrey",
                 "&:hover": {
                   backgroundColor: "orange.400",
                   "& p":{
                     color: "black"
                   }
                 },
-                "& p": {
-                  color: "gray.800"
-                },
-                "& svg": {
-                  color: "yellow"
+                "& svg":{
+                  marginLeft:"0.5rem"
                 }
-                
               }}> 
-                <Text as="p" display="inline" mr="0.25rem" >
                   REQUEST PROMOTION
-                </Text>
                 <Icon as={PromotionIcon} />
               </DefaultButton>
             </SimpleGrid>
