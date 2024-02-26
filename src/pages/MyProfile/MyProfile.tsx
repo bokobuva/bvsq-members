@@ -16,6 +16,8 @@ const MyProfile = () => {
       axios.get<IsMyProfileProps>(`/api/members/${session.id}`).then((res) => res.data),
   });
 
+  console.log("userData", userData)
+
   return (
       userData &&
       <ProfilePageContent isMyProfile={true} {...userData} />

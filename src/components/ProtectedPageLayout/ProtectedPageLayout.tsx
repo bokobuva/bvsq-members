@@ -4,7 +4,6 @@ import ProtectedPageDrawer from "./ProtectedPageDrawer/ProtectedPageDrawer";
 import ProtectedPageFooter from "./ProtectedPageFooter/ProtectedPageFooter";
 import ProtectedPageHeader from "./ProtectedPageHeader/ProtectedPageHeader";
 import { useDisclosure } from "@chakra-ui/react";
-// import { USER } from "../../mock/dummyData";
 import { Context } from "../../context/ContextProvider";
 
 const STYLES = {
@@ -12,6 +11,7 @@ const STYLES = {
     fontSize: "16px",
     minH: "100dvh",
     backgroundColor: "#0b0d0d",
+    position: "relative",
     overflow: "hidden",
     "@media(min-width: 768px)": {
       paddingLeft: "220px",

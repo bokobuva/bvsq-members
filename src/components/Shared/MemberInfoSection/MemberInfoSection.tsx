@@ -73,7 +73,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
           pb="1rem"
         >
           {/* profile picture*/}
-          <ProfileImage image={props?.image} fromMembers={false} />
+          <ProfileImage image={props.image} fromMembers={false} />
           <SimpleGrid
             columns={{ base: 1, sm: 1, md: 1, lg: 1 }}
             spacing={4}

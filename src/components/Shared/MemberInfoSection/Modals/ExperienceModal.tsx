@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import {
   Text,
   Modal,
@@ -18,15 +18,12 @@ import axios from "axios";
 import { ExperiencePromotionDataProps } from "../../../../utils/types";
 import { WarningIcon } from "@chakra-ui/icons";
 import { CheckIcon } from "@chakra-ui/icons";
+import { Context } from "../../../../context/ContextProvider";
 
 interface ExperienceProps {
   isOpen: boolean;
   onClose: () => void;
 }
-// interface SubmitDataProps {
-//   type: string,
-//   name: string,
-// }
 const STYLES = {
   reasonMissingWarning: {
     "& svg": {
@@ -45,14 +42,14 @@ const STYLES = {
 };
 
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
+  const { session, setSession } = useContext(Context)
   const [selectedReasons, setSelectedReasons] = useState<ExperiencePromotionDataProps[]>([]);
-  // const [selectedReasons, setSelectedReasons] = useState<number[]>([]);
 
   const [isMissingReason, setIsMissingReason] = useState<boolean | undefined>();
 
   const [submitData, setSubmitData] = useState<number[]>([]) // array of id's
 
-  const { data: experienceList, isLoading } = useQuery<ExperiencePromotionDataProps[], Error>({
+  const { data: experienceList, isLoading } = useQuery<ExperiencePromotionDataProps[], Error>({// fetching reasons list data
     queryKey: ["data"],
     queryFn: () =>
       axios
@@ -60,35 +57,22 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
         .then((res) => res.data),
   });
 
-  // const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({
-  //   mutationFn: async (reasonId: number): Promise<unknown> =>
-  //     axios.post(`/api/reasons/${reasonId}`, { 
-  //       data: { selectedReasons.map    
-  //       type: selectedReason && selectedReason.type,
-  //       name: selectedReason && selectedReason.name,
-  //     }}),
-  //   onError: () => {
-  //     console.error(requestError);
-  //   },
-  //   onSuccess: () => onClose(),
-  // });
-  const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({
-    // mutationFn: async (data: SubmitDataProps[]): Promise<unknown> =>
+  const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({// submitting a request for experience
     mutationFn: async (data: number[]): Promise<unknown> =>
-      axios.post(`/api/reasons`, data),
+      axios.post(`/api/experience-request`, {reasons: data}),
     onError: () => {
       console.error(requestError);
     },
-    onSuccess: () => onClose(),
+    onSuccess: () => (setSession({...session, pending_requests: {...session.pending_requests, experience: true} }), onClose()),
   });
 
   useEffect(() => {
     isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000);
     
-    selectedReasons.length > 0 && setSubmitData(selectedReasons.map(reason => reason.id))
+    selectedReasons.length > 0 && setSubmitData(selectedReasons.map(reason => reason.id))// getting the id's for the selected reasons before submiting the request
   }, [isMissingReason, selectedReasons]);
 
-  const addRemoveReason = (item: ExperiencePromotionDataProps) => {
+  const addRemoveReason = (item: ExperiencePromotionDataProps) => { // adding or removing a selected reason
     const foundItem = selectedReasons.find(arrItem => item.id === arrItem.id)
 
     foundItem ? setSelectedReasons(selectedReasons.filter(arrItem => arrItem.id !== item.id)):
@@ -161,7 +145,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
                   backgroundColor: "main.logoGrey",
                 },
               }}
-              onClick={() => onClose()}
+              onClick={onClose}
             >
               Close
             </DefaultButton>

@@ -1,6 +1,7 @@
 import { useEffect, useContext } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { Context } from '../../context/ContextProvider';
+import { Box } from '@chakra-ui/react';
 
 const ProtectedRoute = () => {
   const navigate = useNavigate();
@@ -17,9 +18,9 @@ const ProtectedRoute = () => {
   }, [])
   
   return (
-    <>
+    <Box position="relative">
       <Outlet />
-    </>
+    </Box>
   );
 };
 

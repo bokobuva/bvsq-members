@@ -10,20 +10,18 @@ export interface MemberProps {
   experience: number
 }
 
-export interface PendingPromotionExperience {
-  promotion: boolean, 
-  experience: boolean
-}
-
 export interface SessionProps {
-  email:string
+  email: string | number | readonly string[] | undefined
   id: number
   image: string | null
   last_active: string
   name: string
   ranks: string[]
   role: string
-  isPending: PendingPromotionExperience
+  pending_requests: {
+    promotion: boolean, 
+    experience: boolean
+  }
 }
 
 export interface IsMyProfileProps extends MemberProps{

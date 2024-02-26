@@ -7,7 +7,8 @@ const STYLES = {
   headerStyles: {
     position: "fixed",
     left: 0,
-    right: 0,
+    width: "calc(100dvw - 220px)",
+    // right: 0,
     display:"flex",
     alignItems: "center",
     justifyContent:"space-between",

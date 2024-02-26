@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import {
   Text,
   Modal,
@@ -12,20 +13,29 @@ import {
 import DefaultButton from "../../DefaultButton/DefaultButton";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
+import { Context } from "../../../../context/ContextProvider";
+
 interface ExperienceProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
-
+  const { session, setSession } = useContext(Context)
   const { mutate: sendRequest, error: requestError, isPending: isSendingRequest} = useMutation({
     mutationFn: async (): Promise<unknown> =>
       axios.post(`/api/promotion-request`),
     onError: () => {
       console.error(requestError);
     },
-    onSuccess: () => onClose(),
+    onSuccess: () => (
+      setSession({
+        ...session, 
+        pending_requests: {
+          ...session.pending_requests, 
+          promotion: true
+        } 
+      }), onClose())
   });
 
   return (
@@ -38,8 +48,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
       <ModalOverlay />
       <ModalContent>
         <ModalHeader>Are you sure you are ready enough to ask for a promotion?</ModalHeader>
-        {/* <ModalBody>Are you sure you are ready enough to ask for a promotion?</ModalBody> */}
-        
+
           {isSendingRequest && (
             <ModalBody>
               <Flex justify="center">
@@ -50,58 +59,13 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
               </Flex>
             </ModalBody>
           )}
-          {/* <ModalBody>
-            <Menu>
-              {promotionList?.map((experienceItem: ExperiencePromotionDataProps) => (
-                <MenuItemOption
-                  sx={STYLES.menuItemStyles}
-                  as="button" 
-                  key={experienceItem.id} 
-                  onClick={() => setSelectedReason(experienceItem)}
-                  _focus={{
-                    backgroundColor: "main.armyGreenLight"
-                  }}
-                >
-                  {experienceItem.name}
-                </MenuItemOption>
-              ))}
-            </Menu>
-            {isMissingReason && !selectedReason && (
-              <Text color="red" sx={STYLES.reasonMissingWarning}>
-                <WarningIcon />
-                You need to choose your reason for requesting promotion
-              </Text>
-            )}
-          </ModalBody>
-          <ModalFooter>
-            <DefaultButton
-              sx={{
-                backgroundColor: "main.armyGreen",
-                marginLeft: 3,
-              }}
-              onClick={() => {selectedReason ? sendRequest(selectedReason.id) : setIsMissingReason(true)}}
-              >
-              Send Request
-            </DefaultButton>
-            <DefaultButton
-              sx={{
-                marginLeft: 3,
-                "&:hover": {
-                  backgroundColor: "main.logoGrey",
-                },
-              }}
-              onClick={() => onClose()}
-            >
-              Close
-            </DefaultButton>
-          </ModalFooter> */}
         <ModalFooter>
           <DefaultButton
             sx={{
               backgroundColor: "main.armyGreen",
               marginLeft: 3,
             }}
-            onClick={() => sendRequest()}
+            onClick={sendRequest}
             >
             Yes
           </DefaultButton>
@@ -112,7 +76,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
                 backgroundColor: "main.logoGrey",
               },
             }}
-            onClick={() => onClose()}
+            onClick={onClose}
           >
             Close
           </DefaultButton>

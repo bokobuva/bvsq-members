@@ -15,13 +15,13 @@ interface ContextProviderProps {
 
 const initialSession = {
   email: "",
-  id: 1,
+  id: 0,
   image: null,
   last_active: "",
   name: "",
   ranks: [],
   role: "",
-  isPending: {
+  pending_requests: {
     promotion: false,
     experience: false
   }
@@ -29,7 +29,7 @@ const initialSession = {
 
 
 const initialLoggedUser = {
-  id: 1,
+  id: 0,
   image: null, // string ke bide url-to od baza
   name: "",
   dateJoined: new Date(),
@@ -49,6 +49,7 @@ interface ContextState {
   tierData: TierProps[];
   setTierData: Dispatch<SetStateAction<TierProps[]>>;
   setSelectedUser: Dispatch<SetStateAction<MemberProps>>;
+  setSession: Dispatch<SetStateAction<SessionProps>>;
 }
 
 export const Context = createContext<ContextState>({
@@ -57,7 +58,8 @@ export const Context = createContext<ContextState>({
   handleGetSession: () => {},
   tierData: [],
   setTierData: () => [],
-  setSelectedUser: () => {}
+  setSelectedUser: () => {},
+  setSession: () => {},
 });
 
 export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: ContextProviderProps) => {
@@ -80,6 +82,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
       .catch((error) => {
         if (error.response?.statusText === "Unauthorized") {
           navigateToError();
+          
         }
       });
   };
@@ -90,7 +93,8 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
     handleGetSession,
     tierData,
     setTierData,
-    setSelectedUser
+    setSelectedUser,
+    setSession
   };
 
   return <Context.Provider value={contextObj}>{children}</Context.Provider>;

@@ -70,7 +70,7 @@ const StyledBox = ( props: StyledBoxProps ) => {
         :
         <Box 
           as={props.as}
-          key={props?.key}
+          // key={props?.key}
           padding="initial"
           sx={{...SECTION_STYLES, ...props.sx}} 
           {...props.rest}

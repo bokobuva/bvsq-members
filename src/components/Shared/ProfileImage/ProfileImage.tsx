@@ -9,6 +9,8 @@ interface ProfileImageProps {
 
 const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
 
+  const renderImage = image ? `/cdn/${image}` : AvatarImage
+
   const STYLES = {
     mainStyles: {
       width: fromMembers ? "150px" : "160px",
@@ -41,7 +43,7 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
         <Image 
           htmlWidth={225}
           htmlHeight="auto"
-          src={image || AvatarImage}
+          src={renderImage}
           alt="Player's profile image"
         />
       </Box>

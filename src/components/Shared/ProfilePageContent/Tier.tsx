@@ -174,15 +174,22 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
               {isMobile ?
                 // rendering images in mobile phones
                 <TierImagesSwiper>
-                  {tier.images.map((image: TierImageProps) => (
-                      <SwiperSlide key={image.id} className={photoSlideStyles.swiperSlide}>
-                        <PhotoSlide
-                          // id={image.id}
-                          {...image}
+                  {tier?.images && tier?.images.length > 0 ? 
+                  <>
+                    {tier.images.map((image: TierImageProps) => (
+                        <SwiperSlide key={image.id} className={photoSlideStyles.swiperSlide}>
+                          <PhotoSlide
+                            // id={image.id}
+                            {...image}
 
-                        />
-                      </SwiperSlide>
-                  ))}
+                          />
+                        </SwiperSlide>
+                        
+                    ))}
+                  </>
+                  :
+                  <></>
+                }
 
                 </TierImagesSwiper>
                 :

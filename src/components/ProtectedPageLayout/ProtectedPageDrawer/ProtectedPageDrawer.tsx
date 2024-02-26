@@ -28,7 +28,7 @@ export default function ProtectedPageDrawer({
   onClose,
 }: ProtectedPageDrawerProps) {
   return (
-    <Box minH="100vh" width="fit-content" position="fixed">
+    <Box minH="100vh" width="fit-content" position="fixed" zIndex={99999}>
       <SidebarContent
         onClose={onClose}
         display={{ base: "none", md: "block" }}
@@ -41,7 +41,7 @@ export default function ProtectedPageDrawer({
         returnFocusOnClose={false}
         onOverlayClick={onClose}
       >
-        <DrawerContent maxW="220px" zIndex={111}>
+        <DrawerContent maxW="220px" zIndex={99999}>
           <SidebarContent onClose={onClose} />
         </DrawerContent>
       </Drawer>
