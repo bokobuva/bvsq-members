@@ -8,8 +8,6 @@ import { HistoryDummyData } from "../../../mock/dummyData";
 
 const ProfilePageContent = (props: IsMyProfileProps) => {
 
-  console.log("props", props)
-
   return (
     <>
       {/* first section in a profile page */}

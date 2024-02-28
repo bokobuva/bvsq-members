@@ -3,6 +3,7 @@ import { ChakraProvider, extendTheme } from "@chakra-ui/react";
 import {
   createBrowserRouter,
   RouterProvider,
+  Navigate
 } from "react-router-dom";
 import colors from "./theme/colors.js";
 import icons from "./theme/icons.js";
@@ -59,6 +60,11 @@ const router = createBrowserRouter([
   {
     path: "/login",
     element: <LoginPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/",
+    element: <Navigate to="/login" />,
     errorElement: <ErrorPage />,
   },
 ]);

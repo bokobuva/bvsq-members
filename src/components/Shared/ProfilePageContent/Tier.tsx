@@ -77,7 +77,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
       createTier()
     }
   }
-
+  
   return (
     <>
       {isTiersLoading && <Text>Loading...</Text>}
@@ -213,6 +213,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
                   isMyProfile && 
                     <AddItemCard
                       onOpenAddImageDialog={onOpenAddImageDialog}
+                      handleSelectTier={() => setSelectedTier(tier)}
                     />
                 }
               </SimpleGrid>

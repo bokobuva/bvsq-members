@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import axios from "axios";
 import {
   Wrap,
@@ -16,6 +17,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AvatarImage from "../../../static/avatar.jpg";
 import { SessionProps } from "../../../utils/types";
 import { useMutation } from "@tanstack/react-query";
+import { Context, initialSession } from "../../../context/ContextProvider";
 
 const STYLES = {
   avatarStyles: {
@@ -41,15 +43,17 @@ const STYLES = {
 };
 
 const AvatarComponent = (props: SessionProps) => {
+  const { setSession } = useContext(Context)
+
   const [, setIsOpenDropDown] = useBoolean();
   const navigate = useNavigate()
-  const sessionImage = props.image ? `/cdn/${props.image}` : AvatarImage
+  const sessionImage = props.image ? `/cdn/${props.image}` : AvatarImage  
 
   const handleLogoutFromServer = useMutation({
     mutationFn: () =>
       axios
         .post("/api/logout")
-        .then(() => navigate("/login")),
+        .then(() => (setSession(initialSession), navigate("/login"))),
   });
 
   return (

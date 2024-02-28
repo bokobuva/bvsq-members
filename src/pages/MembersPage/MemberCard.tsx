@@ -47,7 +47,7 @@ const MemberCard = (props: MemberProps) => {
       </Heading>
 
       <Text as="span">
-        {props.role}
+        {props.rank}
       </Text>
       <Text as="p">
         <Text as="span" mr="0.5rem">
@@ -79,7 +79,7 @@ const MemberCard = (props: MemberProps) => {
             <Text as="span" mr="0.5rem">
               XP: 
             </Text>
-            {props.exp} 
+            {props.experience} 
           </Text>
         </Box>
         <Box w="-webkit-fit-content">

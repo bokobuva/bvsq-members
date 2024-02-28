@@ -11,7 +11,8 @@ import { useQuery } from "@tanstack/react-query"
 
 const MembersPage = () => {
   
-  const {data: membersList, error, isLoading} = useQuery<MemberProps[], Error>({ 
+  // const {data: membersList, error, isLoading} = useQuery<MemberProps[], Error>({ 
+  const {data: membersList} = useQuery<MemberProps[], Error>({ 
     queryKey: ["members"], 
     queryFn: () =>
       axios.get<MemberProps[]>(`/api/members`).then((res) => res.data),

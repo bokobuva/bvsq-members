@@ -36,6 +36,7 @@ const STYLES = {
 };
 
 type fieldNameEnum =
+  | "password"
   | "newPassword"
   | "confirmPassword"
   | "email"

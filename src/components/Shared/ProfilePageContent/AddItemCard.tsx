@@ -9,6 +9,7 @@ import Logo from "../../../static/logo.png";
 
 interface TierImageBoxProps {
   onOpenAddImageDialog: () => void,
+  handleSelectTier:() => void
 }
 
 const STYLES = {
@@ -32,7 +33,7 @@ const STYLES = {
   },
 };
 
-const AddItemCard = ({ onOpenAddImageDialog }: TierImageBoxProps) => {
+const AddItemCard = ({ onOpenAddImageDialog, handleSelectTier }: TierImageBoxProps) => {
 
   return (
     <StyledBox
@@ -77,17 +78,11 @@ const AddItemCard = ({ onOpenAddImageDialog }: TierImageBoxProps) => {
             textAlign: "center",
             display: "felx",
             justifyContent: "center",
-            // "& a": {
-            //   padding: 0,
-            //   "&:hover": {
-            //     backgroundColor: "rgba(0, 0, 0, 1)",
-            //   },
-            // },
             "& button": {
               marginTop: "2rem",
             },
           }}
-          as="button" onClick={() => onOpenAddImageDialog()}
+          as="button" onClick={() => (handleSelectTier(), onOpenAddImageDialog())}
         >
           <Box>
             <Text>Add item</Text>

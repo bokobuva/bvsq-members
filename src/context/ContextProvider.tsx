@@ -13,7 +13,7 @@ interface ContextProviderProps {
   children: ReactNode;
 }
 
-const initialSession = {
+export const initialSession = {
   email: "",
   id: 0,
   image: null,
@@ -67,10 +67,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
   const [session, setSession] = useState<SessionProps>(initialSession);
   const [tierData, setTierData] = useState<TierProps[]>([]);
 
-  const handleGetSession = (
-    navigateToSuccess: SessionArg,
-    navigateToError: SessionArg
-  ) => {
+  const handleGetSession = ( navigateToSuccess: SessionArg, navigateToError: SessionArg) => {
     axios
       .get("/api/session")
       .then((res) => {
