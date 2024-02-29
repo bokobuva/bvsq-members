@@ -8,6 +8,8 @@ export interface MemberProps {
   rankEmblem: string | null;
   level: number;
   experience: number;
+  date_joined: Date;
+  games_played: number | null;
 }
 
 export interface SessionProps {

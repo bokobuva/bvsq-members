@@ -4,7 +4,7 @@ import AvatarImage from "../../../static/avatar.jpg"
 
 interface ProfileImageProps {
   image: string | null
-  fromMembers: boolean
+  fromMembers: boolean,
 }
 
 const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
@@ -24,9 +24,13 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
         display: "block",
         width: "100%"
       },
-      "@media(min-width: 769px)":{
+      "@media(min-width: 500px)":{
         width: fromMembers ? "150px" : "175px",
         height: fromMembers ? "150px" : "175px",
+      },
+      "@media(min-width: 769px)":{
+        width: fromMembers ? "150px" : "190px",
+        height: fromMembers ? "150px" : "190px",
       }
     },
   }

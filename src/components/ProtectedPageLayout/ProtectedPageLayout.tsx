@@ -11,7 +11,6 @@ const STYLES = {
     fontSize: "16px",
     minH: "100dvh",
     backgroundColor: "#0b0d0d",
-    position: "relative",
     overflow: "hidden",
     "@media(min-width: 768px)": {
       paddingLeft: "220px",

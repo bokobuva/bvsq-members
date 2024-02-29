@@ -66,7 +66,6 @@ const STYLES = {
 
 interface DataProps {
   email: string | number | readonly string[] | undefined;
-  // email: string | null;
   newPassword: string | null;
   confirmPassword: string | null;
   token: string | null;
@@ -286,27 +285,46 @@ const AccountSettings = () => {
           </DefaultButton>
         </SimpleGrid>
       </StyledBox>
-      {isConfirmation && <StyledBox as="section">
-        <CustomInputField
-          fieldName="token"
-          placeHolder="Confirmation Code"
-          register={() => register("token")}
-          type="text"
-          errors={errors}
-          onChange={event => handleChange(event)}
-          noMb
-        />
-        <DefaultButton
-            type="submit"
-            isDisabled={isConfirmChangingPassword}
-            sx={{
-              backgroundColor: "main.armyGreen",
-              color: "white",
-            }}
-          >
-            {isConfirmChangingPassword ? "Submitting Confirmation..." : "Confirm changes"}
-          </DefaultButton>
-      </StyledBox>}
+      {isConfirmation && 
+        <StyledBox 
+          as="section" 
+          sx={{
+            textAlign: "center",
+            
+          }}
+        >
+          <Box sx={{
+            width: "100%",
+            "@media(min-width: 1200px)":{
+              width: "50%",
+              margin: "0 auto"
+            }
+          }}>
+            <Text size='sm' fontStyle="italic" color="main.customGrey" mb="1rem">
+              You will receive an email with a six digit code. Write it in the field bellow.
+            </Text>
+            <CustomInputField
+              fieldName="token"
+              placeHolder="Confirmation Code"
+              register={() => register("token")}
+              type="text"
+              errors={errors}
+              onChange={event => handleChange(event)}
+              noMb
+              />
+            <DefaultButton
+              type="submit"
+              isDisabled={isConfirmChangingPassword}
+              sx={{
+                backgroundColor: "main.armyGreen",
+                color: "white",
+                
+              }}
+              >
+              {isConfirmChangingPassword ? "Submitting Confirmation..." : "Confirm changes"}
+            </DefaultButton>
+          </Box>
+        </StyledBox>}
     </form>
   );
 };
