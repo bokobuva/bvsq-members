@@ -3,7 +3,7 @@ import { ChakraProvider, extendTheme } from "@chakra-ui/react";
 import {
   createBrowserRouter,
   RouterProvider,
-  Navigate
+  Navigate,
 } from "react-router-dom";
 import colors from "./theme/colors.js";
 import icons from "./theme/icons.js";
@@ -17,8 +17,9 @@ import LoginPage from "./pages/LoginPage/LoginPage.js";
 import ErrorPage from "./pages/ErrorPage/ErrorPage.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.js";
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import TierPage from "./pages/TierPage/TierPage.js";
+import Ranks from "./pages/Ranks/Ranks.js";
 
 const theme = extendTheme({
   colors,
@@ -48,12 +49,16 @@ const router = createBrowserRouter([
         element: <ProtectedPageLayout children={<MemberProfilePage />} />,
       },
       {
+        path: "ranks",
+        element: <ProtectedPageLayout children={<Ranks />} />,
+      },
+      {
         path: ":imageId",
-        element: <ProtectedPageLayout children={<TierPage />} isTierImage/>,
+        element: <ProtectedPageLayout children={<TierPage />} isTierImage />,
       },
       {
         path: "*",
-        element: <ErrorPage />
+        element: <ErrorPage />,
       },
     ],
   },
@@ -69,12 +74,9 @@ const router = createBrowserRouter([
   },
 ]);
 
-
-const queryClient = new QueryClient()
-
+const queryClient = new QueryClient();
 
 const App: React.FC = () => {
-
   return (
     <QueryClientProvider client={queryClient}>
       <ContextProvider>
