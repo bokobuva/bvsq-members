@@ -6,7 +6,6 @@ import {
   Divider,
   VStack,
 } from "@chakra-ui/react";
-import smokeBackground from "../../../static/smoke.jpg";
 import { Link } from "react-router-dom";
 import { Image } from "@chakra-ui/react";
 import Logo from "../../../static/logo.png";
@@ -32,7 +31,7 @@ export default function ProtectedPageDrawer({
       <SidebarContent
         onClose={onClose}
         display={{ base: "none", md: "block" }}
-        bg="main.darkGrey"
+        bg="main.black"
       />
       <Drawer
         isOpen={isOpen}
@@ -41,7 +40,7 @@ export default function ProtectedPageDrawer({
         returnFocusOnClose={false}
         onOverlayClick={onClose}
       >
-        <DrawerContent maxW="220px" zIndex={99999}>
+        <DrawerContent maxW="220px" zIndex={99999} bg={"main.black"}>
           <SidebarContent onClose={onClose} />
         </DrawerContent>
       </Drawer>
@@ -52,15 +51,11 @@ export default function ProtectedPageDrawer({
 const SidebarContent = ({ onClose, bg, display }: SidebarContentProps) => {
   const STYLES = {
     dimmedDiv: {
-      backgroundImage: `url(${smokeBackground})`,
-      backgroundPosition: "center",
-      backgroundSize: "cover",
-      filter: "brightness(0.75)",
       position: "relative",
       minHeight: "100vh",
     },
     bringToFront: {
-      zIndex: "100 !important",
+      zIndex: "100!important",
     },
     logoBoxStyles: {
       width: "70%",
@@ -74,6 +69,7 @@ const SidebarContent = ({ onClose, bg, display }: SidebarContentProps) => {
     { name: "My Profile", href: "/auth/my-profile" },
     { name: "Account Settings", href: "/auth/account-settings" },
     { name: "Members", href: "/auth/members" },
+    { name: "Ranks", href: "/auth/ranks" },
   ];
   const PublicRoutes = [
     { name: "Gallery", href: "/gallery" },

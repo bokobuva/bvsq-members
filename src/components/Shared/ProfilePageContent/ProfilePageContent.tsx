@@ -7,7 +7,6 @@ import HistoryBox from "./HistoryBox";
 import { HistoryDummyData } from "../../../mock/dummyData";
 
 const ProfilePageContent = (props: IsMyProfileProps) => {
-
   return (
     <>
       {/* first section in a profile page */}
@@ -21,16 +20,22 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
         mb={{ base: "1rem", lg: 0 }}
       >
         {/* history data */}
-        <HistoryBox title="My History of Activities" history={HistoryDummyData}/>
-        <HistoryBox title="Club's History of Activities" history={HistoryDummyData}/>
+        <HistoryBox
+          title="My History of Activities"
+          history={HistoryDummyData}
+        />
+        <HistoryBox
+          title="Club's History of Activities"
+          history={HistoryDummyData}
+        />
       </Flex>
-      
+
       {/* tiers */}
       <StyledBox as="section">
         <Heading as="h6" fontSize="1.275rem">
           Gear
         </Heading>
-        <Tier userId={props.id} isMyProfile={props.isMyProfile}/>
+        <Tier userId={props.id} isMyProfile={props.isMyProfile} />
       </StyledBox>
     </>
   );

@@ -1,25 +1,25 @@
-import { ReactNode } from 'react'
-import { Box } from "@chakra-ui/react"
-import { Link, } from 'react-router-dom'
+import { ReactNode } from "react";
+import { Box } from "@chakra-ui/react";
+import { Link } from "react-router-dom";
 
 interface StyledBoxProps {
-  as: "link" | "div" | "section"
-  children?: ReactNode,
-  sx?: object
-  rest?: object,
-  isLink?: boolean,
-  to?: string,
-  target?: string,
-  key?: number,
-  overflow?: string,
-  maxH?: object,
-  padding?: string,
-  headingMB?: string,
-  paragraphColor?: string
+  id?: string;
+  as: "link" | "div" | "section";
+  children?: ReactNode;
+  sx?: object;
+  rest?: object;
+  isLink?: boolean;
+  to?: string;
+  target?: string;
+  key?: number;
+  overflow?: string;
+  maxH?: object;
+  padding?: string;
+  headingMB?: string;
+  paragraphColor?: string;
 }
 
-const StyledBox = ( props: StyledBoxProps ) => {
-
+const StyledBox = (props: StyledBoxProps) => {
   const SECTION_STYLES = {
     maxWidth: props.isLink ? "280px" : "100%",
     width: "100%",
@@ -29,57 +29,62 @@ const StyledBox = ( props: StyledBoxProps ) => {
     borderRadius: "0.5rem",
     overflow: props.overflow || "hidden",
     padding: props.padding || "1rem",
-    "&:last-child":{
+    "&:last-child": {
       marginBottom: "0",
     },
-    "& h2, h4, h6":{
+    "& h2, h4, h6": {
       color: "#E4E6EB",
     },
-    "& p":{
-      color: props.paragraphColor || "main.lightGrey"
+    "& p": {
+      color: props.paragraphColor || "main.lightGrey",
     },
-    "& h6":{
-      marginBottom: props.isLink ? "0.5rem" : props.headingMB ? props.headingMB : "1.5rem",
+    "& h6": {
+      marginBottom: props.isLink
+        ? "0.5rem"
+        : props.headingMB
+        ? props.headingMB
+        : "1.5rem",
     },
-    "& h6 ~ p":{
+    "& h6 ~ p": {
       margin: "0",
       marginBottom: "0.5rem",
-      "&:not(:last-child)":{
-        marginBottom: "0 !important"
-      }
+      "&:not(:last-child)": {
+        marginBottom: "0 !important",
+      },
     },
-    "& span":{
+    "& span": {
       color: "main.customGrey",
       fontWeight: "bold",
     },
-  }
-  
+  };
+
   return (
     <>
-      {props.as === "link" ?
-        <Box 
-          as={Link} 
+      {props.as === "link" ? (
+        <Box
+          as={Link}
           to={props.to}
           target={props.target || "_self"}
           padding="1rem"
-          sx={{...SECTION_STYLES, ...props.sx}} 
+          sx={{ ...SECTION_STYLES, ...props.sx }}
+          id={props.id}
           {...props.rest}
         >
           {props.children}
         </Box>
-        :
-        <Box 
+      ) : (
+        <Box
           as={props.as}
-          // key={props?.key}
+          id={props.id}
           padding="initial"
-          sx={{...SECTION_STYLES, ...props.sx}} 
+          sx={{ ...SECTION_STYLES, ...props.sx }}
           {...props.rest}
         >
           {props.children}
         </Box>
-      }
+      )}
     </>
-  )
-}
+  );
+};
 
-export default StyledBox
+export default StyledBox;
