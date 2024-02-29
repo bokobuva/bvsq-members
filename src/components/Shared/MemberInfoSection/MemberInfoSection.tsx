@@ -10,7 +10,7 @@ import {
   useTheme,
   Icon,
   WithCSSVar,
-  useDisclosure
+  useDisclosure,
 } from "@chakra-ui/react";
 import { Image } from "@chakra-ui/react";
 import StyledBox from "../StyledBox/StyledBox";
@@ -19,7 +19,7 @@ import DefaultButton from "../DefaultButton/DefaultButton";
 import ProfileImage from "../ProfileImage/ProfileImage";
 import { IsMyProfileProps } from "../../../utils/types";
 import { PromotionIcon, ExperienceIcon } from "../../../utils/icons";
-import { Dict } from '@chakra-ui/utils';
+import { Dict } from "@chakra-ui/utils";
 import ExperienceModal from "./Modals/ExperienceModal";
 import PromotionModal from "./Modals/PromotionModal";
 
@@ -56,17 +56,31 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
   const theme = useTheme();
   const STYLES = generateStyles(theme);
 
+  const {
+    isOpen: isOpenExperienceDialog,
+    onOpen: openExperienceDialog,
+    onClose: closeExperienceDialog,
+  } = useDisclosure();
+  const {
+    isOpen: isOpenPromotionDialog,
+    onOpen: openPromotionDialog,
+    onClose: closePromotionDialog,
+  } = useDisclosure();
 
-  const { isOpen: isOpenExperienceDialog, onOpen: openExperienceDialog, onClose: closeExperienceDialog } = useDisclosure()
-  const { isOpen: isOpenPromotionDialog, onOpen: openPromotionDialog, onClose: closePromotionDialog } = useDisclosure()
-
-  const DATE_JOINED = new Date(props.dateJoined)
-  const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
-  const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
+  const DATE_JOINED = new Date(props.dateJoined);
+  const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1;
+  const DATE_JOINED_MONTH_VALUE =
+    DATE_JOINED_MONTH === 12 ? 1 : DATE_JOINED_MONTH;
 
   return (
     <>
-      <StyledBox as="section">
+      <StyledBox
+        as="section"
+        overflow="unset"
+        sx={{
+          height: "max-content",
+        }}
+      >
         <Flex
           direction={{ base: "column", lg: "row" }}
           alignItems="flex-end"
@@ -100,7 +114,6 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
 
             {/* player's achivements within their team*/}
             <Grid
-              height="100%"
               templateRows={{
                 base: "repeat(3, 1fr)",
                 sm: "repeat(2, 1fr)",
@@ -133,9 +146,9 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                     textAlign: "center",
                     padding: "1rem 0",
                     "& img": { margin: "0 auto" },
-                    "@media(min-width: 992px) and (max-width: 1012px)":{
-                      padding: "0.25rem 0"
-                    }
+                    "@media(min-width: 992px) and (max-width: 1012px)": {
+                      padding: "0.25rem 0",
+                    },
                   }}
                 >
                   <Text as="p" display="inline-block">
@@ -197,58 +210,60 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
               ml={{ base: 0, lg: "auto" }}
               paddingBottom="0"
             >
-              <DefaultButton 
+              <DefaultButton
                 onClick={openExperienceDialog}
                 sx={{
                   backgroundColor: "main.armyGreen",
                   color: "main.darkGrey",
                   "&:hover": {
                     backgroundColor: "main.armyGreenLight",
-                    "& p":{
-                      color: "black"
-                    }
+                    "& p": {
+                      color: "black",
+                    },
                   },
-                  "& svg":{
-                    marginLeft:"0.5rem"
-                  }
-                }}>
-                    REQUEST XP
-                  <Icon as={ExperienceIcon} marginLeft="0.5rem"/>
+                  "& svg": {
+                    marginLeft: "0.5rem",
+                  },
+                }}
+              >
+                REQUEST XP
+                <Icon as={ExperienceIcon} marginLeft="0.5rem" />
               </DefaultButton>
-              <DefaultButton 
+              <DefaultButton
                 onClick={openPromotionDialog}
                 sx={{
-                backgroundColor: "orange.600",
-                color: "main.darkGrey",
-                "&:hover": {
-                  backgroundColor: "orange.400",
-                  "& p":{
-                    color: "black"
-                  }
-                },
-                "& svg":{
-                  marginLeft:"0.5rem"
-                }
-              }}> 
-                  REQUEST PROMOTION
+                  backgroundColor: "orange.600",
+                  color: "main.darkGrey",
+                  "&:hover": {
+                    backgroundColor: "orange.400",
+                    "& p": {
+                      color: "black",
+                    },
+                  },
+                  "& svg": {
+                    marginLeft: "0.5rem",
+                  },
+                }}
+              >
+                REQUEST PROMOTION
                 <Icon as={PromotionIcon} />
               </DefaultButton>
             </SimpleGrid>
           )}
         </Flex>
       </StyledBox>
-      {isOpenExperienceDialog &&
+      {isOpenExperienceDialog && (
         <ExperienceModal
           isOpen={isOpenExperienceDialog}
           onClose={closeExperienceDialog}
         />
-      }
-      {isOpenPromotionDialog &&
+      )}
+      {isOpenPromotionDialog && (
         <PromotionModal
           isOpen={isOpenPromotionDialog}
           onClose={closePromotionDialog}
         />
-      }
+      )}
     </>
   );
 };
