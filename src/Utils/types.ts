@@ -7,7 +7,9 @@ export interface MemberProps {
   rank: string | null
   rankEmblem: string | null
   level: number,
-  experience: number
+  experience: number,
+  date_joined: Date,
+  games_played: number | null,
 }
 
 export interface SessionProps {

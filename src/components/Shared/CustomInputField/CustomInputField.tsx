@@ -113,7 +113,7 @@ const CustomInputField: React.FC<InputFieldProps> = ({
         </InputGroup>
       )}
       <Text
-        color="red"
+        color="red !important"
         role="alert"
         textAlign="left"
         marginBottom="0.75rem"

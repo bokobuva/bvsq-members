@@ -23,7 +23,7 @@ const MemberCard = (props: MemberProps) => {
 
   const { session } = useContext(Context)
 
-  const DATE_JOINED = new Date(props.dateJoined)
+  const DATE_JOINED = new Date(props.date_joined)
   const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
   const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
 
@@ -67,7 +67,7 @@ const MemberCard = (props: MemberProps) => {
             <Text as="span" mr="0.5rem">
               Games: 
             </Text>
-            {props.gamesPlayed} 
+            {props.games_played} 
           </Text>
           <Text as="p">
             <Text as="span" mr="0.5rem">
