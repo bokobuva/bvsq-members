@@ -157,6 +157,7 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
               <>
                 <CustomInputField
                   fieldName="title"
+                  type="text"
                   placeHolder="Image title"
                   register={() => register("title")}
                   errors={errors}
@@ -179,7 +180,7 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
                           <IconButton
                             aria-label="Delete Item btn"
                             sx={STYLES.iconBtnStyles}
-                            onClick={() => setStateBaseImage(null)}
+                            onClick={() => (setStateBaseImage(null), setIsMissingImage(true))}
                             icon={<CloseIcon />}
                           />
                         </Tooltip>
@@ -238,7 +239,7 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
                 {isMissingImage && !baseImage && (
                   <Text color="red" sx={STYLES.imageMissingWarning}>
                     <WarningIcon />
-                    You need to choose the desired image
+                    You need to choose your image
                   </Text>
                 )}
               </>
@@ -250,7 +251,7 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
                   marginLeft: 3,
                 }}
                 type="submit"
-                onClick={() => setIsMissingImage(true)}
+                onClick={() => setIsMissingImage(baseImage ? false : true)}
               >
                 Upload Image
               </DefaultButton>

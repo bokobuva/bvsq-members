@@ -35,41 +35,22 @@ const STYLES = {
   },
 };
 
-type fieldNameEnum =
-  | "password"
-  | "newPassword"
-  | "confirmPassword"
-  | "email"
-  | "textArea"
-  | "number"
-  | "title"
-  | "token";
+
 interface InputFieldProps {
-  fieldName: fieldNameEnum;
+  fieldName: string;
   placeHolder: string;
-  type?: string;
-  register: (fieldName: fieldNameEnum) => object;
+  type: string;
+  register: (fieldName: string) => object;
   errors: any;
   noMb?: boolean;
-  disabled?: boolean;
   value?: string | number | readonly string[] | undefined;
   onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
 }
 
-const CustomInputField: React.FC<InputFieldProps> = ({
-  fieldName,
-  placeHolder,
-  type,
-  register,
-  errors,
-  noMb,
-  disabled,
-  value,
-  onChange
-}) => {
+const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, type, register, errors, noMb, value, onChange }) => {
   const [show, setShow] = useState<boolean>(false);
   const handleClick = () => setShow(!show);
-
+  
   return (
     <FormControl sx={STYLES.inputStyles}>
       {type === "textArea" ? (
@@ -78,7 +59,9 @@ const CustomInputField: React.FC<InputFieldProps> = ({
           placeholder={placeHolder}
           resize="vertical"
         />
-      ) : fieldName === "newPassword" || fieldName === "confirmPassword" ? (
+      )
+      : 
+      type === "password" ? (
         <InputGroup size="md">
           <Input
             {...register(fieldName)}
@@ -103,10 +86,9 @@ const CustomInputField: React.FC<InputFieldProps> = ({
           {fieldName === "number" && <InputLeftAddon children="+389" />}
           <Input
             {...register(fieldName)}
-            type={type && type === "email" ? "email" : "text"}
+            type={type}
             placeholder={placeHolder}
             marginBottom={errors?.[fieldName] || noMb ? 0 : "1.5rem"}
-            isDisabled={disabled}
             value={value}
             onChange={onChange}
           />

@@ -13,7 +13,7 @@ import StyledBox from "../../components/Shared/StyledBox/StyledBox";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import CustomInputField from "../../components/Shared/CustomInputField/CustomInputField";
-import { emailRegex, passwordRegex } from "../../utils/regexes";
+import { emailRegex, passwordRegex, numberRegex } from "../../utils/regexes";
 import * as Yup from "yup";
 import DefaultButton from "../../components/Shared/DefaultButton/DefaultButton";
 import { Link } from "react-router-dom";
@@ -99,12 +99,12 @@ const AccountSettings = () => {
       .required("E-mail address is required")
       .matches(
         emailRegex,
-        "Email should be of typical e-mail construct such as email@domain.com"
+        'Email should be of typical e-mail construct such as: email@domain.com'
       )
       .nullable(),
     newPassword: Yup.string()
       .required("Password is required")
-      .min(8, "Password should be atleast 8 characters long")
+      .min(8, "Password should be at least 8 characters long")
       .max(24, "Password should not be longer than 24 characters")
       .matches(
         passwordRegex,
@@ -115,13 +115,15 @@ const AccountSettings = () => {
       .required("You need to confirm your password")
       .oneOf([Yup.ref("newPassword"), ""], "Passwords don't match")
       .nullable(),
-    token: isConfirmation ? 
-          Yup.string()
-            .required("You have to put in the confirmation code you just received on your email")
-            .length(6, "Confirmation code consists of 6 characters only")
-            .nullable()
-          :
-          Yup.string().notRequired().nullable(),
+    token: 
+      isConfirmation ? 
+        Yup.string()
+          .required("You have to enter the confirmation code you just received on your email")
+          .matches(numberRegex, "Please enter digits only")
+          .length(6, "Confirmation code consists of 6 digits only")
+          .nullable()
+        :
+        Yup.string().notRequired().nullable(),
   });
 
   const { register, handleSubmit, formState: { errors } } = useForm({
@@ -182,7 +184,7 @@ const AccountSettings = () => {
             <Box
               onClick={onOpen}
               width="fit-content"
-              marginRight={{ base: "0", lg: "auto" }}
+              margin={{base: "0 auto", lg: "0 auto 0 0" }}
               sx={{
                 position: "relative",
                 "&:hover": {
@@ -239,16 +241,17 @@ const AccountSettings = () => {
             <CustomInputField
               fieldName="email"
               placeHolder="E-mail"
+              type="email"
               register={() => register("email")}
               errors={errors}
               value={formData.email}
               onChange={handleChange}
-              type="email"
               noMb
             />
             <CustomInputField
               fieldName="newPassword"
               placeHolder="Password"
+              type="password"
               register={() => register("newPassword")}
               errors={errors}
               onChange={handleChange}
@@ -257,6 +260,7 @@ const AccountSettings = () => {
             <CustomInputField
               fieldName="confirmPassword"
               placeHolder="Confirm Password"
+              type="password"
               register={() => register("confirmPassword")}
               errors={errors}
               onChange={handleChange}
@@ -305,13 +309,13 @@ const AccountSettings = () => {
             </Text>
             <CustomInputField
               fieldName="token"
+              type="text"
               placeHolder="Confirmation Code"
               register={() => register("token")}
-              type="text"
               errors={errors}
               onChange={event => handleChange(event)}
               noMb
-              />
+            />
             <DefaultButton
               type="submit"
               isDisabled={isConfirmChangingPassword}

@@ -22,7 +22,7 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
         verticalAlign: "middle",
         filter: image ? "none" : "grayscale(200%) brightness(60%)",
         display: "block",
-        width: "100%"
+        width: "100%",
       },
       "@media(min-width: 500px)":{
         width: fromMembers ? "150px" : "175px",
