@@ -1,17 +1,37 @@
 import StyledBox from '../StyledBox/StyledBox'
 import { Heading, Box } from '@chakra-ui/react'
-import { HistoryBoxProps } from '../../../utils/types'
 import HistoryMessage from './HistoryMessage'
+import { HistoryMessageProps } from '../../../utils/types'
+// // import { HistoryDummyData } from '../../../mock/dummyData'
+// // import { useQuery, useInfiniteQuery } from '@tanstack/react-query'
+// import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query'
+// import axios from 'axios'
+// import { InfiniteData } from '@tanstack/react-query'
+import { useFetchHistory } from '../../../hooks/hooks'
+import DefaultButton from '../DefaultButton/DefaultButton'
 
-const HistoryBox = ({title, history}: HistoryBoxProps) => {
+interface HistoryBoxProps {
+  title: string;
+}
+
+
+
+const HistoryBox = ({ title }: HistoryBoxProps) => {
 
   const IS_LEFT = title === "My History of Activities"
+
+  const { data: playerHistory, fetchNextPage } = useFetchHistory("todos")
   
+
+  console.log("playerHistory", playerHistory)
+
   return (
     <StyledBox
       as="div"
       sx={{
-        // marginRight: 0,
+        // marginLeft: "none",
+        // marginRight: "none",
+        // marginBottom: "1rem",
         "@media(min-width: 992px)":{
           marginLeft: IS_LEFT ? "none" : "0.5rem",
           marginRight: IS_LEFT ? "0.5rem" : "none",
@@ -56,9 +76,18 @@ const HistoryBox = ({title, history}: HistoryBoxProps) => {
           }
         }}
       >
-          {history?.map(historyItem => (
+          {/* {playerHistory && playerHistory?.map((historyItem: HistoryMessageProps) => (
             <HistoryMessage key={historyItem.id} {...historyItem}/>
-          ))}
+          ))} */}
+          {playerHistory && playerHistory?.map((value: TQueryFnData, index: number, array: TQueryFnData[]) => 
+            <Box key={index}>
+              {array.map((historyItem: HistoryMessageProps) =>
+                <HistoryMessage key={historyItem.id} {...historyItem}/>
+              )}
+            </Box>
+
+          )}
+          <DefaultButton onClick={fetchNextPage}>Load more...</DefaultButton>
       </Box>
       
     </StyledBox>

@@ -4,9 +4,9 @@ import { Flex, Heading } from "@chakra-ui/react";
 import StyledBox from "../StyledBox/StyledBox";
 import Tier from "./Tier";
 import HistoryBox from "./HistoryBox";
-import { HistoryDummyData } from "../../../mock/dummyData";
 
 const ProfilePageContent = (props: IsMyProfileProps) => {
+
   return (
     <>
       {/* first section in a profile page */}
@@ -22,12 +22,11 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
         {/* history data */}
         <HistoryBox
           title="My History of Activities"
-          history={HistoryDummyData}
         />
-        <HistoryBox
+        {/* <HistoryBox
           title="Club's History of Activities"
-          history={HistoryDummyData}
-        />
+          // history={clubHistory}
+        /> */}
       </Flex>
 
       {/* tiers */}

@@ -22,6 +22,7 @@ import { PromotionIcon, ExperienceIcon } from "../../../utils/icons";
 import { Dict } from '@chakra-ui/utils';
 import ExperienceModal from "./Modals/ExperienceModal";
 import PromotionModal from "./Modals/PromotionModal";
+import { convertDateFormat } from "../../../utils/helper_functions";
 
 const generateStyles = (theme: WithCSSVar<Dict>) => ({
   simpleGridStyles: {
@@ -60,9 +61,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
   const { isOpen: isOpenExperienceDialog, onOpen: openExperienceDialog, onClose: closeExperienceDialog } = useDisclosure()
   const { isOpen: isOpenPromotionDialog, onOpen: openPromotionDialog, onClose: closePromotionDialog } = useDisclosure()
 
-  const DATE_JOINED = new Date(props.dateJoined)
-  const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
-  const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
+  const DATE_JOINED = convertDateFormat(props.dateJoined)
 
   return (
     <>
@@ -94,7 +93,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 <Text as="span" mr="0.5rem">
                   Joined on:
                 </Text>
-                {`${DATE_JOINED.getDate()}.${DATE_JOINED_MONTH_VALUE}.${DATE_JOINED.getFullYear()}`}
+                {DATE_JOINED}
               </Text>
             </Box>
 
