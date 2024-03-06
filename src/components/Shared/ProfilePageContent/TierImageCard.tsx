@@ -31,9 +31,7 @@ const TierImageCard = ({ isMyprofile,image, refetchTiers }: TierImageBoxProps) =
     },
   };
 
-  const [selectedTierImage, setSelectedTierImage] = useState<
-    TierImageProps | undefined
-  >();
+  const [selectedTierImage, setSelectedTierImage] = useState<TierImageProps | undefined>();
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (

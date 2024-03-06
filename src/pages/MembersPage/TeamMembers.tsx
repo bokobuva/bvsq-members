@@ -16,7 +16,7 @@ const TeamMembers = ({ membersList, teamName}: TeamMembersProps ) => {
         as="div"
       >
         <Heading size='md'>
-          {`Team ${teamName}`}
+          {teamName}
         </Heading>
       </StyledBox>
       

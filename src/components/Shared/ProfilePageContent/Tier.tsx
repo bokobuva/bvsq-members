@@ -22,6 +22,7 @@ import PhotoSlide from "./TierImagesSwiper/PhotoSlide";
 import photoSlideStyles from "./TierImagesSwiper/photosSwiper.module.css";
 import AddItemDialog from "./Modals/AddItemDialog";
 import { AddIcon } from "@chakra-ui/icons";
+import { TrashCanIcon } from "../../../utils/icons";
 
 interface Tier {
   userId: number;
@@ -174,7 +175,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
                     <Box textAlign="end">
                       {isMobile ? (
                         <>
-                          <Tooltip label="Add item" size="xs" placement="top">
+                          {!(tier.images.length === 0) && <Tooltip label="Add item" size="xs" placement="top">
                             <IconButton
                               aria-label="Add item"
                               sx={{
@@ -187,7 +188,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
                               )}
                               icon={<AddIcon />}
                             />
-                          </Tooltip>
+                          </Tooltip>}
                           <Tooltip
                             label="Delete Tier"
                             size="xs"
@@ -222,28 +223,50 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
                   )}
                 </Box>
 
-                {isMobile ? (
-                  // rendering images in mobile phones
-                  <TierImagesSwiper>
-                    {tier?.images && tier?.images.length > 0 ? (
+                {isMobile ? // rendering images in mobile phones
+                  <>
+                    {tier?.images.length <= 0 ?
                       <>
-                        {tier.images.map((image: TierImageProps) => (
-                          <SwiperSlide
-                            key={image.id}
-                            className={photoSlideStyles.swiperSlide}
-                          >
-                            <PhotoSlide
-                              // id={image.id}
-                              {...image}
-                            />
-                          </SwiperSlide>
-                        ))}
+                      {isMyProfile && (
+                        <AddItemCard
+                          onOpenAddImageDialog={onOpenAddImageDialog}
+                          handleSelectTier={() => setSelectedTier(tier)}
+                        />
+                      )}
                       </>
-                    ) : (
-                      <></>
-                    )}
-                  </TierImagesSwiper>
-                ) : (
+                    :
+                    <TierImagesSwiper>
+                      {/* {tier?.images && tier?.images.length > 0 && ( */}
+                        <>
+                          {tier.images.map((image: TierImageProps) => (
+                                <SwiperSlide
+                                  key={image.id}
+                                  className={photoSlideStyles.swiperSlide}
+                                >
+                                  <PhotoSlide
+                                    key={image.id}
+                                    isMyprofile={isMyProfile}
+                                    image={image}
+                                  />
+                                  <Tooltip label="Delete Tier" size="xs" placement="top">
+                                    <IconButton
+                                      aria-label="Delete Tier btn"
+                                      sx={{ ...STYLES.iconBtnStyles, minWidth: "1.5rem", marginLeft: "auto" }}
+                                      onClick={() => (
+                                        setSelectedTier(tier), openTierAlertDialog()
+                                      )}
+                                      icon={<TrashCanIcon />}
+                                    />
+                                  </Tooltip>
+                                </SwiperSlide>
+                          ))}
+                          
+                        </>
+
+                      {/* )} */}
+                    </TierImagesSwiper>}
+                  </>
+                 : (
                   // rendering images in tablet and higher viewport devices
                   <SimpleGrid
                     columns={{

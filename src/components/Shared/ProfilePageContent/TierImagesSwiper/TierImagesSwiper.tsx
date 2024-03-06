@@ -18,7 +18,7 @@ const TierImagesSwiper = ({ children }: TierImagesSwiperProps ) => {
           slidesPerView="auto"
           loop={true}
         >
-            {children}
+          {children}
       </Swiper>
   )
 }

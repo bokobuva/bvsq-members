@@ -1,10 +1,40 @@
+export interface RankData {
+    user_id: number, 
+    rank_id: number, 
+    type: string, 
+    created_at: Date,
+    updated_at: Date,
+}
+export interface Rank {
+  created_at: Date,
+  data: RankData,
+  id: number,
+  image: string
+  minimum_experience: number,
+  name: string,
+  order: number,
+  requirements: string,
+  updated_at: Date
+}
+
+// export interface Rank {
+//   id: number;
+//   name: string;
+//   minimum_experience: number;
+//   requirements: string;
+//   order: number;
+//   created_at: string;
+//   updated_at: string;
+//   image: string;
+// }
+
 export interface MemberProps {
   id: number;
   image: string | null; // string ke bide url-to od baza
   name: string;
   dateJoined: Date;
   gamesPlayed: number | null;
-  rank: string | null;
+  ranks: Rank[];
   rankEmblem: string | null;
   level: number;
   experience: number;
@@ -76,13 +106,4 @@ export interface HistoryBoxProps {
   history?: HistoryMessageProps[];
 }
 
-export interface Rank {
-  id: number;
-  name: string;
-  minimum_experience: number;
-  requirements: string;
-  order: number;
-  created_at: string;
-  updated_at: string;
-  image: string;
-}
+

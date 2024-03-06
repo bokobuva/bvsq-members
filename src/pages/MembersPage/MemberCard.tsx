@@ -23,6 +23,8 @@ const MemberCard = (props: MemberProps) => {
 
   const { session } = useContext(Context)
 
+  const memberRank = props.ranks[0]
+
   const DATE_JOINED = new Date(props.date_joined)
   const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
   const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
@@ -45,10 +47,6 @@ const MemberCard = (props: MemberProps) => {
       >
         {props.name}
       </Heading>
-
-      <Text as="span">
-        {props.rank}
-      </Text>
       <Text as="p">
         <Text as="span" mr="0.5rem">
           Joined on: 
@@ -86,8 +84,8 @@ const MemberCard = (props: MemberProps) => {
           <Image
             htmlWidth="60px"
             htmlHeight="60px"
-            src={props.rankEmblem ?? Logo}
-            alt={`Team ${props.rank} emblem`}
+            src={`/cdn/${memberRank.image}` ?? Logo}
+            alt={`Team ${memberRank.name} emblem`}
           />
         </Box>
       </Flex>

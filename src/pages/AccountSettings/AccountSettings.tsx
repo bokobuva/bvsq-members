@@ -2,7 +2,6 @@ import { useState, useContext } from "react";
 import {
   Box,
   Heading,
-  Button,
   SimpleGrid,
   Grid,
   GridItem,
@@ -16,7 +15,6 @@ import CustomInputField from "../../components/Shared/CustomInputField/CustomInp
 import { emailRegex, passwordRegex, numberRegex } from "../../utils/regexes";
 import * as Yup from "yup";
 import DefaultButton from "../../components/Shared/DefaultButton/DefaultButton";
-import { Link } from "react-router-dom";
 import AvatarImageComponent from "../../components/AvatarImageComponent/AvatarImageComponent";
 import ProfileImage from "../../components/Shared/ProfileImage/ProfileImage";
 import { AddIcon } from "@chakra-ui/icons";
@@ -269,14 +267,15 @@ const AccountSettings = () => {
           </GridItem>
         </Grid>
         <SimpleGrid
-          columns={{ base: 2, sm: 2 }}
+          // columns={{ base: 2, sm: 2 }}
+          columns={1}
           spacing={2}
-          maxWidth="400px"
+          maxWidth="250px"
           ml="auto"
         >
-          <Button as={Link} to="/auth/my-profile">
+          {/* <Button as={Link} to="/auth/my-profile">
             Cancel
-          </Button>
+          </Button> */}
           <DefaultButton
             type="submit"
             isDisabled={isCallChangePassword}
