@@ -1,12 +1,11 @@
 import StyledBox from '../StyledBox/StyledBox'
-import { Heading, Box } from '@chakra-ui/react'
+import { Heading, Box, Text } from '@chakra-ui/react'
 import HistoryMessage from './HistoryMessage'
 import { HistoryMessageProps } from '../../../utils/types'
 // // import { HistoryDummyData } from '../../../mock/dummyData'
 // // import { useQuery, useInfiniteQuery } from '@tanstack/react-query'
 // import { InfiniteData, useInfiniteQuery } from '@tanstack/react-query'
 // import axios from 'axios'
-// import { InfiniteData } from '@tanstack/react-query'
 import { useFetchHistory } from '../../../hooks/hooks'
 import DefaultButton from '../DefaultButton/DefaultButton'
 
@@ -20,10 +19,10 @@ const HistoryBox = ({ title }: HistoryBoxProps) => {
 
   const IS_LEFT = title === "My History of Activities"
 
-  const { data: playerHistory, fetchNextPage } = useFetchHistory("todos")
+  const { history, fetchNextPage, isFetchingNextPage } = useFetchHistory("todos")
   
 
-  console.log("playerHistory", playerHistory)
+  console.log("history", history)
 
   return (
     <StyledBox
@@ -76,17 +75,15 @@ const HistoryBox = ({ title }: HistoryBoxProps) => {
           }
         }}
       >
-          {/* {playerHistory && playerHistory?.map((historyItem: HistoryMessageProps) => (
-            <HistoryMessage key={historyItem.id} {...historyItem}/>
-          ))} */}
-          {playerHistory && playerHistory?.map((value: TQueryFnData, index: number, array: TQueryFnData[]) => 
-            <Box key={index}>
-              {array.map((historyItem: HistoryMessageProps) =>
-                <HistoryMessage key={historyItem.id} {...historyItem}/>
-              )}
-            </Box>
-
-          )}
+          {history && history?.map((array: HistoryMessageProps[], index: number, ) => 
+              <Box key={index}>
+                {array.map((historyItem: HistoryMessageProps) =>
+                  <HistoryMessage key={historyItem.id} {...historyItem}/>
+                )}
+              </Box>
+            )
+           }
+           {isFetchingNextPage && <Text>Loading..</Text>}
           <DefaultButton onClick={fetchNextPage}>Load more...</DefaultButton>
       </Box>
       
