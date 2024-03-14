@@ -22,6 +22,7 @@ import { PromotionIcon, ExperienceIcon } from "../../../utils/icons";
 import { Dict } from '@chakra-ui/utils';
 import ExperienceModal from "./Modals/ExperienceModal";
 import PromotionModal from "./Modals/PromotionModal";
+import { convertDateFormat } from "../../../utils/helper_functions";
 
 const generateStyles = (theme: WithCSSVar<Dict>) => ({
   simpleGridStyles: {
@@ -60,9 +61,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
   const { isOpen: isOpenExperienceDialog, onOpen: openExperienceDialog, onClose: closeExperienceDialog } = useDisclosure()
   const { isOpen: isOpenPromotionDialog, onOpen: openPromotionDialog, onClose: closePromotionDialog } = useDisclosure()
 
-  const DATE_JOINED = new Date(props.dateJoined)
-  const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
-  const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
+  const DATE_JOINED = convertDateFormat(props.dateJoined)
 
   return (
     <>
@@ -89,12 +88,12 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
               w="100%"
               flexDirection={{ base: "column", sm: "row" }}
             >
-              <Heading variant="h2">{props?.name}</Heading>
+              <Heading variant="h2">{props.name}</Heading>
               <Text as="p" ml={{ base: "0", sm: "1.5rem" }}>
                 <Text as="span" mr="0.5rem">
                   Joined on:
                 </Text>
-                {`${DATE_JOINED.getDate()}.${DATE_JOINED_MONTH_VALUE}.${DATE_JOINED.getFullYear()}`}
+                {DATE_JOINED}
               </Text>
             </Box>
 
@@ -123,7 +122,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 margin="0 auto"
               >
                 <Text as="p" textAlign="center" px="0.15rem">
-                  {props?.gamesPlayed}
+                  {props.gamesPlayed}
                   <Text as="span" display="block">
                     Games played
                   </Text>
@@ -139,12 +138,12 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                   }}
                 >
                   <Text as="p" display="inline-block">
-                    {props?.rank}
+                    {props.rank}
                   </Text>
                   <Image
                     htmlWidth={50}
                     htmlHeight={50}
-                    src={props?.rankEmblem ? `/cdn/${props?.rankEmblem}` : Logo}
+                    src={props.rankEmblem ? `/cdn/${props.rankEmblem}` : Logo}
                     alt="Teams' emblem"
                   />
                 </Box>
@@ -160,7 +159,7 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                 <Progress
                   borderRadius="0.25rem"
                   height="0.5rem"
-                  value={props?.level}
+                  value={props.level}
                   width="100%"
                   display="block"
                 />
@@ -169,13 +168,13 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                     <Text as="span" mr="0.5rem">
                       Lvl:
                     </Text>
-                    {props?.level}
+                    {props.level}
                   </Text>
                   <Text as="p">
                     <Text as="span" mr="0.5rem">
                       Exp:
                     </Text>
-                    {props?.experience}
+                    {props.experience}
                   </Text>
                 </Flex>
               </GridItem>

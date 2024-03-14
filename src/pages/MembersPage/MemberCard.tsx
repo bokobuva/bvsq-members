@@ -5,6 +5,7 @@ import Logo from "../../static/logo.png"
 import ProfileImage from '../../components/Shared/ProfileImage/ProfileImage'
 import { MemberProps } from '../../utils/types'
 import StyledBox from '../../components/Shared/StyledBox/StyledBox'
+import { convertDateFormat } from '../../utils/helper_functions'
 
 const STYLES = {
   mainCardWrapper :{
@@ -23,11 +24,7 @@ const MemberCard = (props: MemberProps) => {
 
   const { session } = useContext(Context)
 
-  const memberRank = props.ranks[0]
-
-  const DATE_JOINED = new Date(props.date_joined)
-  const DATE_JOINED_MONTH = DATE_JOINED.getMonth() + 1
-  const DATE_JOINED_MONTH_VALUE = DATE_JOINED_MONTH === 12 ?  1 : DATE_JOINED_MONTH
+  const DATE_JOINED = convertDateFormat(props.date_joined)
 
   return (
     <StyledBox
@@ -51,7 +48,7 @@ const MemberCard = (props: MemberProps) => {
         <Text as="span" mr="0.5rem">
           Joined on: 
         </Text>
-        {`${DATE_JOINED.getDate()}.${DATE_JOINED_MONTH_VALUE}.${DATE_JOINED.getFullYear()}`}
+        {DATE_JOINED}
       </Text>
       <Flex 
         justifyContent="space-between" 
@@ -84,8 +81,8 @@ const MemberCard = (props: MemberProps) => {
           <Image
             htmlWidth="60px"
             htmlHeight="60px"
-            src={`/cdn/${memberRank.image}` ?? Logo}
-            alt={`Team ${memberRank.name} emblem`}
+            src={props.rankEmblem ? `/cdn/${props.rankEmblem}` : Logo}
+            alt={`Team ${props.rank} emblem`}
           />
         </Box>
       </Flex>

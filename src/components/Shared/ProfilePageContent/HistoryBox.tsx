@@ -1,17 +1,27 @@
 import StyledBox from '../StyledBox/StyledBox'
-import { Heading, Box } from '@chakra-ui/react'
-import { HistoryBoxProps } from '../../../utils/types'
+import { Heading, Box, Text } from '@chakra-ui/react'
 import HistoryMessage from './HistoryMessage'
+import { HistoryMessageProps } from '../../../utils/types'
+import { useFetchHistory } from '../../../hooks/hooks'
+import DefaultButton from '../DefaultButton/DefaultButton'
 
-const HistoryBox = ({title, history}: HistoryBoxProps) => {
+interface HistoryBoxProps {
+  title: string;
+  api: string
+}
+
+
+
+const HistoryBox = ({ title, api }: HistoryBoxProps) => {
 
   const IS_LEFT = title === "My History of Activities"
-  
+
+  const { history, fetchNextPage, isFetchingNextPage } = useFetchHistory(api)
+
   return (
     <StyledBox
       as="div"
       sx={{
-        // marginRight: 0,
         "@media(min-width: 992px)":{
           marginLeft: IS_LEFT ? "none" : "0.5rem",
           marginRight: IS_LEFT ? "0.5rem" : "none",
@@ -56,9 +66,16 @@ const HistoryBox = ({title, history}: HistoryBoxProps) => {
           }
         }}
       >
-          {history?.map(historyItem => (
-            <HistoryMessage key={historyItem.id} {...historyItem}/>
-          ))}
+          {history && history?.map((array: HistoryMessageProps[], index: number, ) => 
+              <Box key={index}>
+                {array.map((historyItem: HistoryMessageProps) =>
+                  <HistoryMessage key={historyItem.id} {...historyItem}/>
+                )}
+              </Box>
+            )
+           }
+           {isFetchingNextPage && <Text>Loading..</Text>}
+        <DefaultButton onClick={fetchNextPage}>Load more</DefaultButton>
       </Box>
       
     </StyledBox>
