@@ -40,6 +40,7 @@ export interface MemberProps {
   experience: number;
   date_joined: Date;
   games_played: number | null;
+  rank: string
 }
 
 export interface SessionProps {

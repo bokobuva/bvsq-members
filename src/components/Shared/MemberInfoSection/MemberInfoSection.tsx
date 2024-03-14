@@ -139,12 +139,12 @@ const MemberInfoSection = (props: IsMyProfileProps) => {
                   }}
                 >
                   <Text as="p" display="inline-block">
-                    {props?.rank ?? "Alpha company"}
+                    {props?.rank}
                   </Text>
                   <Image
                     htmlWidth={50}
                     htmlHeight={50}
-                    src={props?.rankEmblem ?? Logo}
+                    src={props?.rankEmblem ? `/cdn/${props?.rankEmblem}` : Logo}
                     alt="Teams' emblem"
                   />
                 </Box>

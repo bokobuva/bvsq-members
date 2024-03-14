@@ -9,17 +9,18 @@ import {
   Image,
   Text,
   Button,
-  Tooltip
+  Tooltip,
+  IconButton,
+  Flex,
 } from "@chakra-ui/react";
 import { TierImageProps } from "../../../../utils/types";
-import { FullScreenIcon, TrashCanIcon } from "../../../../utils/icons";
-import { Link } from "react-router-dom";
-import DeleteItemAlert from "../Modals/DeleteItemAlert";
+import { TrashCanIcon } from "../../../../utils/icons";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
 
 const generateStyles = () => ({
   photoSlideContainer: {
     width: "100%",
-    // aspectRatio: '16/9',
     overflow: "hidden",
 
     display: "flex",
@@ -37,7 +38,6 @@ const generateStyles = () => ({
     maxWidth: "250px",
   },
   image: {
-    // height: '100%',
     position: "absolute",
     inset: "50%!important",
     top: "70%",
@@ -45,16 +45,15 @@ const generateStyles = () => ({
     translate: "-50% -30%",
     borderRadius: "0.5rem",
     overflow: "hidden",
-    // maxHeight: "300px",
     maxWidth: "250px",
   },
   modalImageContainer: {
     width: "100%",
     aspectRatio: "1/1",
     position: "relative",
-    height: "max-content",
-    maxWidth: "65dvw",
-    maxHeight: "75dvh",
+    height: "fit-content",
+    // maxWidth: "65dvw",
+    // maxHeight: "75dvh",
   },
   modalImage: {
     objectFit: "contain",
@@ -103,19 +102,50 @@ const generateStyles = () => ({
       border: "none",
     },
   },
+  iconBtnStyles: {
+    backgroundColor: "#0b0d0d",
+    color: "white",
+    position:"absolute",
+    bottom: 0,
+    right: 0,
+    fontSize: "0.75rem",
+    paddingInlineStart: "0.25rem",
+    paddingInlineEnd: "0.25rem",
+    height: "1.5rem",
+    minWidth: "1.5rem",
+    "&:hover": {
+      color: "#000",
+    },
+  },
 });
 
 interface PhotoSlideProps {
   image: TierImageProps,
-  isMyprofile: boolean
+  isMyProfile: boolean
+  refetchTiers: () => void;
 }
 
-const PhotoSlide = ({image, isMyprofile }: PhotoSlideProps) => {
+const PhotoSlide = ({image, isMyProfile, refetchTiers}: PhotoSlideProps) => {
   const { onOpen, isOpen, onClose } = useDisclosure();
-  const { onOpenDeleteItem, isOpenDeleteItem, onCloseDeleteItem } = useDisclosure();
+  const [isDeleteImage, setIsDeleteImage] = useState<boolean>(false)
+  
+  const { mutate, error: imageError } = useMutation({
+    mutationFn: async (imageId: number) =>
+      axios.delete(`/api/tiers-image/${imageId}`),
+    onError: () => {
+      console.error(imageError);
+    },
+    onSuccess: () => (refetchTiers(), onClose()),
+  });
 
-  const [selectedTierImage, setSelectedTierImage] = useState<TierImageProps | undefined>();
-  // const { isDelete, onOpen, onClose } = useDisclosure();
+  const cancelDeleteItem = () => {
+    setIsDeleteImage(false)
+  };
+
+  const deleteImage = () => {
+    mutate(image.id)
+    onClose()
+  }
 
 
   const STYLES = generateStyles();
@@ -129,65 +159,6 @@ const PhotoSlide = ({image, isMyprofile }: PhotoSlideProps) => {
           onClick={onOpen}
           objectFit="fill"
         />
-        {/* <Box
-          sx={{
-            transition: ".5s ease",
-            opacity: 0,
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            textAlign: "center",
-            display: "felx",
-            justifyContent: "center",
-            "& a": {
-              padding: 0,
-              "&:hover": {
-                backgroundColor: "rgba(0, 0, 0, 1)",
-              },
-            },
-            "& button": {
-              marginTop: "2rem",
-            },
-          }}
-        >
-          <Tooltip
-            label="View image in full size"
-            hasArrow
-            size="xs"
-            placement="top"
-          >
-            <Box
-              maxWidth="1.5rem"
-              as={Link}
-              target="_blank"
-              to={`/auth/${image.id}`}
-            >
-              <FullScreenIcon />
-            </Box>
-          </Tooltip>
-          {isMyprofile && (
-            <Button
-              aria-label="Delete"
-              w="fit-content"
-              p="0.15rem"
-              size="xs"
-              color="white"
-              bg="none"
-              border="1px solid darkGrey"
-              textAlign="center"
-              _hover={{
-                backgroundColor: "rgba(0, 0, 0, 0.6)",
-              }}
-              onClick={() => {
-                onOpen();
-                setSelectedTierImage(image);
-              }}
-            >
-              <TrashCanIcon />
-            </Button>
-          )}
-        </Box> */}
         <Box
           sx={{
             backgroundColor: "rgba(45, 55, 72, 0.7)",
@@ -203,9 +174,17 @@ const PhotoSlide = ({image, isMyprofile }: PhotoSlideProps) => {
         </Box>
         
       </Box>
-      <Modal isOpen={isOpen} onClose={onClose}>
-        <ModalOverlay />
+      <Modal 
+        isOpen={isOpen} 
+        onClose={() => (onClose(), cancelDeleteItem())}
+      >
+        <ModalOverlay 
+          bg='blackAlpha.800'
+          opacity="0.7"
+        />
         <ModalContent sx={STYLES.modal}>
+          
+          
           <Box as="div" sx={STYLES.modalImageContainer}>
             <Image
               sx={{ ...STYLES.modalImage, ...STYLES.image }}
@@ -213,7 +192,33 @@ const PhotoSlide = ({image, isMyprofile }: PhotoSlideProps) => {
               alt="A tier image"
               objectFit="fill"
             />
+            {isMyProfile &&
+              <Tooltip label="Delete Item" size="xs" placement="top">
+                <IconButton
+                  aria-label="Delete Item"
+                  sx={{ ...STYLES.iconBtnStyles, minWidth: "1.5rem"}}
+                  onClick={() => setIsDeleteImage(true)}
+                  icon={<TrashCanIcon />}
+                  isDisabled={isDeleteImage}
+                />
+              </Tooltip>}
           </Box>
+          {isDeleteImage && (
+            <Box textAlign="center">
+              <Text color="white">Are you sure you want to delete the image?</Text>
+              <Flex justify="center">
+
+                <Button
+                  colorScheme="red"
+                  mr={3}
+                  onClick={deleteImage}
+                >
+                  Delete
+                </Button>
+                <Button onClick={cancelDeleteItem}>Cancel</Button>
+              </Flex>
+            </Box>
+          )}
           <ModalCloseButton sx={STYLES.closeButton} />
         </ModalContent>
       </Modal>

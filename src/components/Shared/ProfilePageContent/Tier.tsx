@@ -22,11 +22,11 @@ import PhotoSlide from "./TierImagesSwiper/PhotoSlide";
 import photoSlideStyles from "./TierImagesSwiper/photosSwiper.module.css";
 import AddItemDialog from "./Modals/AddItemDialog";
 import { AddIcon } from "@chakra-ui/icons";
-import { TrashCanIcon } from "../../../utils/icons";
 
 interface Tier {
   userId: number;
   isMyProfile: boolean;
+  name: string
 }
 
 const STYLES = {
@@ -45,42 +45,25 @@ const STYLES = {
   },
 };
 
-const Tier = ({ userId, isMyProfile }: Tier) => {
+const Tier = ({ userId, isMyProfile, name }: Tier) => {
   const [isMobile] = useMediaQuery("(max-width: 500px)");
   const [isTabletmobileBreak] = useMediaQuery("(min-width: 650px)");
 
-  const {
-    isOpen: isOpenTierAlertDialog,
-    onOpen: openTierAlertDialog,
-    onClose: onCloseTierAlertDialog,
-  } = useDisclosure(); // dialog for deleting a tier
+  const { isOpen: isOpenTierAlertDialog, onOpen: openTierAlertDialog, onClose: onCloseTierAlertDialog } = useDisclosure(); // dialog for deleting a tier
 
-  const {
-    isOpen: isOpenAddImageDialog,
-    onOpen: onOpenAddImageDialog,
-    onClose: onCloseAddImageDialog,
-  } = useDisclosure(); // dialog for adding an item (image)
+  const { isOpen: isOpenAddImageDialog, onOpen: onOpenAddImageDialog, onClose: onCloseAddImageDialog } = useDisclosure(); // dialog for adding an item (image)
 
   const [selectedTier, setSelectedTier] = useState<TierProps | undefined>();
 
   const [isNoImages, setIsNoImages] = useState<boolean>(false);
 
-  const {
-    data: tiers,
-    isLoading: isTiersLoading,
-    refetch: refetchTiers,
-  } = useQuery<TierProps[], Error>({
-    // fetching tiers for the corresponding profile
+  const { data: tiers, isLoading: isTiersLoading, refetch: refetchTiers } = useQuery<TierProps[], Error>({ // fetching tiers for the corresponding profile
     queryKey: ["tierData", userId],
     queryFn: () =>
       axios.get<TierProps[]>(`/api/tiers/${userId}`).then((res) => res.data),
   });
 
-  const {
-    mutate: createTier,
-    error: createTierError,
-    isPending: isPendingCreateTier,
-  } = useMutation({
+  const { mutate: createTier, error: createTierError, isPending: isPendingCreateTier } = useMutation({
     // adding new tier
     mutationFn: () => axios.post("/api/tiers"),
     onError: () => {
@@ -227,43 +210,31 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
                   <>
                     {tier?.images.length <= 0 ?
                       <>
-                      {isMyProfile && (
-                        <AddItemCard
-                          onOpenAddImageDialog={onOpenAddImageDialog}
-                          handleSelectTier={() => setSelectedTier(tier)}
-                        />
-                      )}
+                        {isMyProfile && (
+                          <AddItemCard
+                            onOpenAddImageDialog={onOpenAddImageDialog}
+                            handleSelectTier={() => setSelectedTier(tier)}
+                          />
+                        )}
                       </>
                     :
                     <TierImagesSwiper>
-                      {/* {tier?.images && tier?.images.length > 0 && ( */}
-                        <>
-                          {tier.images.map((image: TierImageProps) => (
-                                <SwiperSlide
-                                  key={image.id}
-                                  className={photoSlideStyles.swiperSlide}
-                                >
-                                  <PhotoSlide
-                                    key={image.id}
-                                    isMyprofile={isMyProfile}
-                                    image={image}
-                                  />
-                                  <Tooltip label="Delete Tier" size="xs" placement="top">
-                                    <IconButton
-                                      aria-label="Delete Tier btn"
-                                      sx={{ ...STYLES.iconBtnStyles, minWidth: "1.5rem", marginLeft: "auto" }}
-                                      onClick={() => (
-                                        setSelectedTier(tier), openTierAlertDialog()
-                                      )}
-                                      icon={<TrashCanIcon />}
-                                    />
-                                  </Tooltip>
-                                </SwiperSlide>
-                          ))}
-                          
-                        </>
-
-                      {/* )} */}
+                      <>
+                        {tier.images.map((image: TierImageProps) => (
+                          <SwiperSlide
+                            key={image.id}
+                            className={photoSlideStyles.swiperSlide}
+                          >
+                            <PhotoSlide
+                              key={image.id}
+                              isMyProfile={isMyProfile}
+                              image={image}
+                              refetchTiers={refetchTiers}
+                            />
+                            
+                          </SwiperSlide>
+                        ))}
+                      </>
                     </TierImagesSwiper>}
                   </>
                  : (
@@ -302,7 +273,7 @@ const Tier = ({ userId, isMyProfile }: Tier) => {
           )
         )
       ) : (
-        <Text fontStyle="italic">You haven't shared any Gear yet.</Text>
+        <Text fontStyle="italic">{isMyProfile ? "You haven't shared any Gear yet." : `${name} hasn't shared any Gear yet.`}</Text>
       )}
       {isMyProfile && (
         <Box textAlign="center">

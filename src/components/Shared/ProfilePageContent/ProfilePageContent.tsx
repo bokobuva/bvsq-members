@@ -1,17 +1,39 @@
+import { useContext } from "react";
 import MemberInfoSection from "../MemberInfoSection/MemberInfoSection";
 import { IsMyProfileProps } from "../../../utils/types";
-import { Flex, Heading } from "@chakra-ui/react";
+import { Flex, Heading, Text } from "@chakra-ui/react";
 import StyledBox from "../StyledBox/StyledBox";
 import Tier from "./Tier";
 import HistoryBox from "./HistoryBox";
 import { HistoryDummyData } from "../../../mock/dummyData";
+import { Context } from "../../../context/ContextProvider";
+
 
 const ProfilePageContent = (props: IsMyProfileProps) => {
+
+  const { session } = useContext(Context)
+
+  const { pending_requests } = session
+
+  const experiencePromotionMessage = pending_requests.experience && pending_requests.promotion ? "both experience and promotion":
+                                     pending_requests.experience && !pending_requests.promotion ? "experience" :
+                                     "promotion"
   return (
     <>
       {/* first section in a profile page */}
       <MemberInfoSection {...props} />
-
+      {pending_requests.experience || pending_requests.promotion &&
+        <StyledBox 
+          as="section" 
+          sx={{
+            borderLeft: "1px solid orange"
+          }}
+        >
+          <Text fontStyle="italic">
+            You have a pending request for {experiencePromotionMessage}
+          </Text>
+        </StyledBox>   
+      }
       {/* all the history and tier related data of the profile page*/}
       <Flex
         width="100%"
@@ -35,7 +57,7 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
         <Heading as="h6" fontSize="1.275rem">
           Gear
         </Heading>
-        <Tier userId={props.id} isMyProfile={props.isMyProfile} />
+        <Tier userId={props.id} isMyProfile={props.isMyProfile} name={props.name}/>
       </StyledBox>
     </>
   );

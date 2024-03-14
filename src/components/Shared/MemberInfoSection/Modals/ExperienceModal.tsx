@@ -101,31 +101,39 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
             </ModalBody>
           )}
           <ModalBody>
-            <Menu>
-              {experienceList?.map(
-                (experienceItem: ExperiencePromotionDataProps) => (
-                  <MenuItemOption
-                    sx={{...STYLES.menuItemStyles,
-                      backgroundColor: selectedReasons.includes(experienceItem) ? "main.armyGreenLight" : "none"
-                    }}
-                    as="button"
-                    key={experienceItem.id}
-                    onClick={() => addRemoveReason(experienceItem)}
-                  >
-                   {selectedReasons.includes(experienceItem) && <CheckIcon />} {experienceItem.name}
-                  </MenuItemOption>
-                )
-              )}
-            </Menu>
-            {isMissingReason && selectedReasons.length === 0 && (
-              <Text color="red" sx={STYLES.reasonMissingWarning}>
-                <WarningIcon />
-                You need to choose your reason for requesting experience
-              </Text>
-            )}
+            {session.pending_requests.experience ?
+            <>
+              You already have a request for experience waiting for an approval
+            </>
+            :
+              <>
+                <Menu>
+                  {experienceList?.map(
+                    (experienceItem: ExperiencePromotionDataProps) => (
+                      <MenuItemOption
+                        sx={{...STYLES.menuItemStyles,
+                          backgroundColor: selectedReasons.includes(experienceItem) ? "main.armyGreenLight" : "none"
+                        }}
+                        as="button"
+                        key={experienceItem.id}
+                        onClick={() => addRemoveReason(experienceItem)}
+                      >
+                      {selectedReasons.includes(experienceItem) && <CheckIcon />} {experienceItem.name}
+                      </MenuItemOption>
+                    )
+                  )}
+                </Menu>
+                {isMissingReason && selectedReasons.length === 0 && (
+                  <Text color="red" sx={STYLES.reasonMissingWarning}>
+                    <WarningIcon />
+                    You need to choose your reason for requesting experience
+                  </Text>
+                )}
+              </>
+            }
           </ModalBody>
           <ModalFooter>
-            <DefaultButton
+            {!session.pending_requests.experience && <DefaultButton
               sx={{
                 backgroundColor: "main.armyGreen",
                 marginLeft: 3,
@@ -137,7 +145,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
               }}
             >
               Send Request
-            </DefaultButton>
+            </DefaultButton>}
             <DefaultButton
               sx={{
                 marginLeft: 3,

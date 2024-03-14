@@ -47,9 +47,13 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
     >
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Are you sure you are ready enough to ask for a promotion?</ModalHeader>
+        <ModalHeader>{session.pending_requests.promotion ? 
+                      "You already have a request for promotion waiting for an approval" :
+                      "Are you sure you are ready enough to ask for a promotion"
+                    }
+        </ModalHeader>
 
-          {isSendingRequest && (
+          {!session.pending_requests.promotion && isSendingRequest && (
             <ModalBody>
               <Flex justify="center">
                 <Spinner size="lg" />
@@ -60,7 +64,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
             </ModalBody>
           )}
         <ModalFooter>
-          <DefaultButton
+          {!session.pending_requests.promotion && <DefaultButton
             sx={{
               backgroundColor: "main.armyGreen",
               marginLeft: 3,
@@ -68,7 +72,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
             onClick={sendRequest}
             >
             Yes
-          </DefaultButton>
+          </DefaultButton>}
           <DefaultButton
             sx={{
               marginLeft: 3,
