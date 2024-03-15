@@ -66,16 +66,15 @@ const HistoryBox = ({ title, api }: HistoryBoxProps) => {
           }
         }}
       >
-          {history && history?.map((array: HistoryMessageProps[], index: number, ) => 
-              <Box key={index}>
-                {array.map((historyItem: HistoryMessageProps) =>
-                  <HistoryMessage key={historyItem.id} {...historyItem}/>
-                )}
-              </Box>
-            )
-           }
-           {isFetchingNextPage && <Text>Loading..</Text>}
-        <DefaultButton onClick={fetchNextPage}>Load more</DefaultButton>
+        {history && history?.map((array: HistoryMessageProps[], index: number, ) => 
+          <Box key={index}>
+            {array.map((historyItem: HistoryMessageProps) =>
+              <HistoryMessage key={historyItem.id} {...historyItem}/>
+            )}
+          </Box>
+        )}
+        {isFetchingNextPage && <Text>Loading..</Text>}
+        <DefaultButton onClick={fetchNextPage} sx={{marginTop: "0.5rem"}}>Load more</DefaultButton>
       </Box>
       
     </StyledBox>
