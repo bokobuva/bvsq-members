@@ -14,9 +14,9 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
 
   const { pending_requests } = session
 
-  const experiencePromotionMessage = pending_requests.experience && pending_requests.promotion ? "both experience and promotion":
-                                     pending_requests.experience && !pending_requests.promotion ? "experience" :
-                                     "promotion"
+  const experiencePromotionMessage =  pending_requests.experience && pending_requests.promotion ? "both experience and promotion":
+                                      pending_requests.experience && !pending_requests.promotion ? "experience" :
+                                      "promotion"
   return (
     <>
       {/* first section in a profile page */}
@@ -42,12 +42,14 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
       >
         {/* history data */}
         <HistoryBox
-          title="My History of Activities"
-          api="todos"
+          title={props.isMyProfile ? "My History of Activities" : `${props.name}'s History of Activities`}
+          api="history"
+          id={props.id}
         />
         <HistoryBox
           title="Club's History of Activities"
-          api="todos"
+          api="club-history"
+          id={props.id}
         />
       </Flex>
 

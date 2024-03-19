@@ -101,12 +101,20 @@ export interface ExperiencePromotionDataProps {
 //   playerInfo?: string;
 //   date: string;
 // }
+// export interface HistoryMessageProps {
+//   userId: number,
+//   id: number,
+//   title?: string,
+//   body?: string
+//   completed?: boolean
+// }
 export interface HistoryMessageProps {
-  userId: number,
+  text: string,
+  name: string,
   id: number,
-  title?: string,
-  body?: string
-  completed?: boolean
+  user_id: number,
+  member?: MemberProps,
+  created_at: Date
 }
 
 

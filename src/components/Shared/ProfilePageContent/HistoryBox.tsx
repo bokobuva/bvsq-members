@@ -1,22 +1,34 @@
 import StyledBox from '../StyledBox/StyledBox'
-import { Heading, Box, Text } from '@chakra-ui/react'
+import { Heading, Box } from '@chakra-ui/react'
 import HistoryMessage from './HistoryMessage'
 import { HistoryMessageProps } from '../../../utils/types'
 import { useFetchHistory } from '../../../hooks/hooks'
 import DefaultButton from '../DefaultButton/DefaultButton'
 
 interface HistoryBoxProps {
-  title: string;
-  api: string
+  title: string,
+  api: string,
+  id: number
 }
 
 
-
-const HistoryBox = ({ title, api }: HistoryBoxProps) => {
-
+const HistoryBox = ({ title, api, id, }: HistoryBoxProps) => {
   const IS_LEFT = title === "My History of Activities"
+  const { history, fetchNextPage, isFetchingNextPage, isLoadMoreBtnDisabled } = useFetchHistory(id, api)
 
-  const { history, fetchNextPage, isFetchingNextPage } = useFetchHistory(api)
+  const STYLES = {
+    loadMoreBtnStyles: {
+      marginTop: "1rem",
+      backgroundColor: "transparent",
+      color: "white",
+      border: "1px solid white",
+      "&:hover":{
+        backgroundColor: "transparent !important",
+        textDecoration: "underline"
+      }
+    }
+  }
+
 
   return (
     <StyledBox
@@ -66,15 +78,22 @@ const HistoryBox = ({ title, api }: HistoryBoxProps) => {
           }
         }}
       >
-        {history && history?.map((array: HistoryMessageProps[], index: number, ) => 
-          <Box key={index}>
-            {array.map((historyItem: HistoryMessageProps) =>
-              <HistoryMessage key={historyItem.id} {...historyItem}/>
-            )}
-          </Box>
+        {          history && history?.map((array: HistoryMessageProps[], index: number, ) => 
+            <Box key={index}>
+              {array.map((historyItem: HistoryMessageProps) =>
+                <HistoryMessage key={historyItem.id} {...historyItem}/>
+              )}
+            </Box>
         )}
-        {isFetchingNextPage && <Text>Loading..</Text>}
-        <DefaultButton onClick={fetchNextPage} sx={{marginTop: "0.5rem"}}>Load more</DefaultButton>
+        {!isLoadMoreBtnDisabled && <Box textAlign="center">
+          <DefaultButton 
+            onClick={fetchNextPage} 
+            sx={STYLES.loadMoreBtnStyles}
+          >
+            {isFetchingNextPage ? "Loading..." : "Load more"}
+          </DefaultButton >
+        
+        </Box>}
       </Box>
       
     </StyledBox>

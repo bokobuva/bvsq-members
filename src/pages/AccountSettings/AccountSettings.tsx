@@ -267,15 +267,11 @@ const AccountSettings = () => {
           </GridItem>
         </Grid>
         <SimpleGrid
-          // columns={{ base: 2, sm: 2 }}
           columns={1}
           spacing={2}
           maxWidth="250px"
           ml="auto"
         >
-          {/* <Button as={Link} to="/auth/my-profile">
-            Cancel
-          </Button> */}
           <DefaultButton
             type="submit"
             isDisabled={isCallChangePassword}
