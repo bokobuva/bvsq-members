@@ -34,10 +34,13 @@ const initialLoggedUser = {
   name: "",
   dateJoined: new Date(),
   gamesPlayed: 0,
-  rank: null,
+  ranks: [],
   rankEmblem: null,
   level: 0,
-  experience: 0
+  experience: 0,
+  date_joined: new Date(),
+  games_played: 0,
+  rank: ""
 };
 
 type SessionArg = (() => void) | (() => null);

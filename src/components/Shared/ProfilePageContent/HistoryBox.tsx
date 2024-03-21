@@ -11,7 +11,6 @@ interface HistoryBoxProps {
   id: number
 }
 
-
 const HistoryBox = ({ title, api, id, }: HistoryBoxProps) => {
   const IS_LEFT = title === "My History of Activities"
   const { history, fetchNextPage, isFetchingNextPage, isLoadMoreBtnDisabled } = useFetchHistory(id, api)
@@ -28,7 +27,6 @@ const HistoryBox = ({ title, api, id, }: HistoryBoxProps) => {
       }
     }
   }
-
 
   return (
     <StyledBox
@@ -78,21 +76,22 @@ const HistoryBox = ({ title, api, id, }: HistoryBoxProps) => {
           }
         }}
       >
-        {          history && history?.map((array: HistoryMessageProps[], index: number, ) => 
-            <Box key={index}>
-              {array.map((historyItem: HistoryMessageProps) =>
-                <HistoryMessage key={historyItem.id} {...historyItem}/>
-              )}
-            </Box>
+        {history && history?.map((array: HistoryMessageProps[], index: number, ) => 
+          <Box key={index}>
+            {array.map((historyItem: HistoryMessageProps) =>
+              <HistoryMessage key={historyItem.id} {...historyItem}/>
+            )}
+          </Box>
         )}
-        {!isLoadMoreBtnDisabled && <Box textAlign="center">
+        {(!isLoadMoreBtnDisabled || (history && history[0].length > 0)) && 
+        <Box textAlign="center">
           <DefaultButton 
             onClick={fetchNextPage} 
             sx={STYLES.loadMoreBtnStyles}
+            isDisabled={isLoadMoreBtnDisabled}
           >
             {isFetchingNextPage ? "Loading..." : "Load more"}
           </DefaultButton >
-        
         </Box>}
       </Box>
       

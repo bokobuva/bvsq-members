@@ -65,6 +65,10 @@ export interface LoginToServerProps {
   email: string | null;
   password: string | null;
 }
+export interface SignUpProps {
+  name: string | null;
+  password: string | null;
+}
 
 export interface TierImageProps {
   id: number;

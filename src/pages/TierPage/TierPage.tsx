@@ -6,8 +6,7 @@ import axios from "axios";
 
 const TierPage = () => {
   const { imageId } = useParams();
-
-  // const {data: tierImage, error: tiersError, isLoading: isTiersLoading} = useQuery<TierImageProps, Error>({
+  
   const {data: tierImage} = useQuery<TierImageProps, Error>({
     queryKey: ["tierImage", imageId],
     queryFn: () =>
