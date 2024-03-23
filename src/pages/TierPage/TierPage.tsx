@@ -20,7 +20,6 @@ const TierPage = () => {
           backgroundColor: "transparent",
           padding: "none",
         }}
-        
       >
         <Image
           loading="lazy"

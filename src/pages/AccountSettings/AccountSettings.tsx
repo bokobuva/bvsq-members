@@ -80,7 +80,6 @@ interface ConfirmChangeProps {
 
 const AccountSettings = () => {
   const { session } = useContext(Context);
-  const [profileImg, setProfileImg] = useState<string | null>(session.image);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [isConfirmation, setIsConfirmation] = useState<boolean>(false)
   const [ formData, setFormData ] = useState<DataProps>({
@@ -215,13 +214,12 @@ const AccountSettings = () => {
                 <Text>Change image</Text>
                 <AddIcon color="white" />
               </Box>
-              <ProfileImage image={profileImg} fromMembers={false} />
+              <ProfileImage image={session.image} fromMembers={false} />
             </Box>
 
             {/* modal component that pops-up once change prof image button is clicked */}
             {isOpen && (
               <AvatarImageComponent
-                setProfileImg={setProfileImg}
                 onClose={onClose}
                 isOpen={isOpen}
               />

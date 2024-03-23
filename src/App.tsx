@@ -17,7 +17,6 @@ import LoginPage from "./pages/LoginPage/LoginPage.js";
 import ErrorPage from "./pages/ErrorPage/ErrorPage.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.js";
-// import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import TierPage from "./pages/TierPage/TierPage.js";
 import Ranks from "./pages/Ranks/Ranks.js";
 import SignUpPage from "./pages/SignUpPage/SignUpPage.js";
@@ -90,7 +89,6 @@ const App: React.FC = () => {
           <RouterProvider router={router} />
         </ChakraProvider>
       </ContextProvider>
-      {/* <ReactQueryDevtools /> */}
     </QueryClientProvider>
   );
 };

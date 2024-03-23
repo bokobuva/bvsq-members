@@ -4,7 +4,6 @@ import { RANKS_ROUTE } from "../../components/routes/routes";
 import { Box, Button, Heading, Text } from "@chakra-ui/react";
 import { Rank } from "../../utils/types";
 import StyledBox from "../../components/Shared/StyledBox/StyledBox";
-// import { createImageSrc } from "../../Utils/utils";
 import { createImageSrc } from "../../utils/utils";
 
 const Ranks: React.FC = () => {

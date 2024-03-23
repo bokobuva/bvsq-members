@@ -18,39 +18,15 @@ const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const [isValidToken, setIsValidToken] = useState<boolean>(false)
 
-  // name: Mel Gibson, password: LethalWeapon1!
-  // name: Tango & Cash, password: Tango&Cash2
-  //mladenaleksic21+test@gmail.com
-
-  // { mutate: uploadImage, error: uploadImageError, isPending: isUploadLoading }
-
-  // const handleRegister = useMutation({
-  //   mutationFn: (signupData: SignUpProps) =>
-  //     axios.post(`/api/members/setup/${token}`, signupData).then((res) => {
-  //       if (res.status === 200) {
-  //         navigate("/login");
-  //       }
-  //     }),
-  // });
-
   const { mutate: handleRegister, error: handleRegisterError } = useMutation({
     mutationFn: (signupData: SignUpProps) =>  axios.post(`/api/members/setup/${token}`, signupData),
-
     onError: () => {
       console.error(handleRegisterError);
     },
     onSuccess: () => navigate("/login")
   });
 
-  // const handleCheckToken = useMutation({
   const { mutate: handleCheckToken, error: handleCheckTokenError, isPending: handleRegisterLoading } = useMutation({
-    // mutationFn: (token: string) => 
-    //   axios.post("/api/members/token/check", { token: token}).then(res => {
-    //     if(res.status === 200) {
-    //       setIsValidToken(true)
-    //     }
-    //     else setIsValidToken(false)
-    //   })
     mutationFn: (token: string) => axios.post("/api/members/token/check", { token: token}),
 
     onError: () => {setIsValidToken(false); console.log(handleCheckTokenError)},
@@ -82,11 +58,8 @@ const LoginPage: React.FC = () => {
 
   useEffect(() => {
 
-    
-    // token && handleCheckToken.mutate(token)
     token && handleCheckToken(token)
     
-  // }, [token, isValidToken, handleRegisterLoading]);
   }, [token, isValidToken]);
 
   return (

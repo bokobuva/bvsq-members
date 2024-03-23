@@ -52,8 +52,6 @@ const generateStyles = () => ({
     aspectRatio: "1/1",
     position: "relative",
     height: "fit-content",
-    // maxWidth: "65dvw",
-    // maxHeight: "75dvh",
   },
   modalImage: {
     objectFit: "contain",
@@ -182,9 +180,7 @@ const PhotoSlide = ({image, isMyProfile, refetchTiers}: PhotoSlideProps) => {
           bg='blackAlpha.800'
           opacity="0.7"
         />
-        <ModalContent sx={STYLES.modal}>
-          
-          
+        <ModalContent sx={STYLES.modal}>          
           <Box as="div" sx={STYLES.modalImageContainer}>
             <Image
               sx={{ ...STYLES.modalImage, ...STYLES.image }}

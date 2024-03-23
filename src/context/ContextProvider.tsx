@@ -70,7 +70,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
   const [session, setSession] = useState<SessionProps>(initialSession);
   const [tierData, setTierData] = useState<TierProps[]>([]);
 
-  const handleGetSession = ( navigateToSuccess: SessionArg, navigateToError: SessionArg) => {
+  const handleGetSession = (navigateToSuccess: SessionArg, navigateToError: SessionArg) => {
     axios
       .get("/api/session")
       .then((res) => {
@@ -82,7 +82,6 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
       .catch((error) => {
         if (error.response?.statusText === "Unauthorized") {
           navigateToError();
-          
         }
       });
   };

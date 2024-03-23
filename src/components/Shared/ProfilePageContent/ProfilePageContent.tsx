@@ -9,14 +9,12 @@ import { Context } from "../../../context/ContextProvider";
 
 
 const ProfilePageContent = (props: IsMyProfileProps) => {
-
   const { session } = useContext(Context)
-
   const { pending_requests } = session
-
   const experiencePromotionMessage =  pending_requests.experience && pending_requests.promotion ? "both experience and promotion":
                                       pending_requests.experience && !pending_requests.promotion ? "experience" :
                                       "promotion"
+                                      
   return (
     <>
       {/* first section in a profile page */}

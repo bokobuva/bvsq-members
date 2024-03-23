@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 import { Modal, ModalBody, ModalContent, ModalFooter, Button, ModalOverlay, Flex, Spinner, Text } from '@chakra-ui/react'
 import Avatar from 'react-avatar-edit'
 import axios from 'axios'
 import { useMutation } from '@tanstack/react-query'
 import { WarningIcon } from '@chakra-ui/icons'
+import { Context } from '../../context/ContextProvider'
 
 const STYLES = {
   imageMissingWarning: {
@@ -16,17 +17,19 @@ const STYLES = {
 }
 
 interface AvatarImageProps {
-  setProfileImg: (arg: string | null) => void,
   isOpen: boolean,
   onClose: () => void
 }
 
-const AvatarImageComponent = ( { setProfileImg, isOpen, onClose }: AvatarImageProps ) => {
+interface ImageResponseProps {
+  data: string
+}
 
+const AvatarImageComponent = ({isOpen, onClose }: AvatarImageProps ) => {
+  const { session, setSession } = useContext(Context)
   const [preview, setPreview] = useState<string | null>(null)
   const [src] = useState()
   const [isMissingImage, setIsMissingImage] = useState<boolean>(false)
-
   const onCrop = (view: string) => setPreview(view)
   
   const handleCloseModal = () => {
@@ -35,11 +38,11 @@ const AvatarImageComponent = ( { setProfileImg, isOpen, onClose }: AvatarImagePr
   }
 
   const { mutate: uploadImage, error: requestError, isPending: isSendingRequest} = useMutation({
-    mutationFn: async (image: string | null): Promise<unknown> => axios.post(`/api/members/set-image`, {image}),
+    mutationFn: async (image: string): Promise<ImageResponseProps> =>  axios.post(`/api/members/set-image`, {image}),
     onError: () => {
       console.error(requestError);
     },
-    onSuccess: () => (setProfileImg(preview), handleCloseModal()),
+    onSuccess: (res:ImageResponseProps) => (setSession({...session, image: res.data}), handleCloseModal()),
   });
 
   const handleUploadImage = () => {

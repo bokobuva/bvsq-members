@@ -62,8 +62,8 @@ export interface IsMyProfileProps extends MemberProps {
 }
 
 export interface LoginToServerProps {
-  email: string | null;
-  password: string | null;
+  email: string | number | readonly string[] | undefined;
+  password: string | number | readonly string[] | undefined;
 }
 export interface SignUpProps {
   name: string | null;

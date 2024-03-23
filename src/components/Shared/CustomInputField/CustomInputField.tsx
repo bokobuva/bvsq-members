@@ -35,7 +35,6 @@ const STYLES = {
   },
 };
 
-
 interface InputFieldProps {
   fieldName: string;
   placeHolder: string;
@@ -50,7 +49,6 @@ interface InputFieldProps {
 const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, type, register, errors, noMb, value, onChange }) => {
   const [show, setShow] = useState<boolean>(false);
   const handleClick = () => setShow(!show);
-  
   return (
     <FormControl sx={STYLES.inputStyles}>
       {type === "textArea" ? (
@@ -69,6 +67,7 @@ const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, t
             placeholder={placeHolder}
             marginBottom={errors?.[fieldName] || noMb ? 0 : "1.5rem"}
             onChange={onChange}
+            // ref={ref}
           />
           <InputRightElement>
             <IconButton
@@ -91,6 +90,7 @@ const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, t
             marginBottom={errors?.[fieldName] || noMb ? 0 : "1.5rem"}
             value={value}
             onChange={onChange}
+            // ref={ref}
           />
         </InputGroup>
       )}

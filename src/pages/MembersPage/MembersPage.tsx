@@ -8,7 +8,6 @@ import { useQuery } from "@tanstack/react-query"
 
 const MembersPage = () => {
   const [displayRanks, setDisplayRanks] = useState<number[] | any>([])
-
   const {data: fetchedMembersList} = useQuery<MemberProps[], Error>({ 
     queryKey: ["members"], 
     queryFn: () =>
@@ -16,11 +15,9 @@ const MembersPage = () => {
   });
 
   useEffect(() => {
-
     if(fetchedMembersList) {
       setDisplayRanks([...new Set(fetchedMembersList.map(member => member.ranks[0].order))].sort((a, b) => b - a)) // mapping the ranks order in descending fashion
     }
-
   }, [fetchedMembersList])
 
 

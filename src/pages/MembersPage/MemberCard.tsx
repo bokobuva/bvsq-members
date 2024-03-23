@@ -21,9 +21,7 @@ const STYLES = {
 
 
 const MemberCard = (props: MemberProps) => {
-
   const { session } = useContext(Context)
-
   const DATE_JOINED = convertDateFormat(props.date_joined)
 
   return (
