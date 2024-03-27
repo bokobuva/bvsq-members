@@ -13,6 +13,16 @@ import Logo from "../../static/logo.png";
 import { LoginToServerProps } from "../../utils/types";
 
 
+const STYLES = {
+  mainWrapper:{
+    height: "100dvh",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+  }
+}
+
 const LoginPage: React.FC = () => {
   const { handleGetSession } = useContext(Context);
   const navigate = useNavigate();
@@ -54,10 +64,7 @@ const LoginPage: React.FC = () => {
 
   return (
     <Box
-      height="100dvh"
-      textAlign="center"
-      // paddingTop="10rem"
-      paddingTop="4rem"
+      sx={STYLES.mainWrapper}
       bg="main.darkGrey"
     >
       <Box
@@ -66,18 +73,23 @@ const LoginPage: React.FC = () => {
         flexDirection="column"
         alignItems="center"
       >
-        <Image src={Logo} width={154} alt="Image of the team logo" />
-        <Heading>Welcome to Black Vipers Squad!</Heading>
-        <Text mt="1.4rem" fontSize="1.2rem">
+        <Image src={Logo} width={154} alt="Image of the team logo" mb="2rem"/>
+        <Heading textAlign="center">Welcome to Black Vipers Squad!</Heading>
+        <Text marginTop="2rem" fontSize="1.2rem" textAlign="center" >
           Please Sign-in to continue
         </Text>
       </Box>
       <Box
         width="30%"
         margin="0 auto"
+        
         sx={{
+          paddingBottom: "4rem",
           "@media (max-width: 768px)": {
             width: "90%",
+          },
+          "@media (min-width: 769px)": {
+            paddingBottom: "6rem",
           },
         }}
       >
@@ -107,9 +119,11 @@ const LoginPage: React.FC = () => {
           {isInvalidCredentials && 
             <Text as="p" color='red' marginBottom="1.1rem">Invalid E-mail or Password!</Text>
           }
-          <Button bg="main.armyGreen" type="submit">
-            SIGN IN
-          </Button>
+          <Box as="div" textAlign="center">
+            <Button bg="main.armyGreen" type="submit">
+              SIGN IN
+            </Button>
+          </Box>
         </form>
       </Box>
     </Box>
