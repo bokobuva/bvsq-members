@@ -5,9 +5,10 @@ import { Link } from "react-router-dom"
 interface NavItemProps {
   name: string,
   to: string
+  onClose: () => void
 }
 
-const NavItem = ({ name, to }: NavItemProps) => {
+const NavItem = ({ name, to, onClose }: NavItemProps) => {
   const location = useLocation()
   const pathname = location.pathname
   const isActive = pathname === to
@@ -16,6 +17,7 @@ const NavItem = ({ name, to }: NavItemProps) => {
     <Box
       as={Link}
       to={to}
+      onClick={onClose}
       >
       <Flex
         align="center"

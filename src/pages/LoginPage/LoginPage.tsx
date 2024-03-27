@@ -14,13 +14,10 @@ import { LoginToServerProps } from "../../utils/types";
 
 
 const LoginPage: React.FC = () => {
-  const { session, handleGetSession } = useContext(Context);
+  const { handleGetSession } = useContext(Context);
   const navigate = useNavigate();
   const [isInvalidCredentials, setIsInvalidCredentials] = useState<boolean>(false)
   const [formData, setFormData] = useState<LoginToServerProps>({email: "", password: ""})
-
-
-  console.log("session", session)
 
   const { mutate: handleLogin } = useMutation({
     mutationFn: (loginData: FieldValues) => axios.post("/api/login", loginData),
@@ -57,9 +54,10 @@ const LoginPage: React.FC = () => {
 
   return (
     <Box
-      height="100vh"
+      height="100dvh"
       textAlign="center"
-      paddingTop="10rem"
+      // paddingTop="10rem"
+      paddingTop="4rem"
       bg="main.darkGrey"
     >
       <Box

@@ -56,7 +56,8 @@ const STYLES = {
     },
   },
   gridItemInputWrapper: {
-    "& p": {
+    "& p:has(svg)": {
+      fontSize: "14px",
       color: "red",
     },
   },
@@ -82,6 +83,8 @@ const AccountSettings = () => {
   const { session } = useContext(Context);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [isConfirmation, setIsConfirmation] = useState<boolean>(false)
+  const [isPasswordUpdated, setIsPasswordUpdated] = useState<boolean>(false)
+
   const [ formData, setFormData ] = useState<DataProps>({
     email: session.email || "",
     newPassword: null,
@@ -143,7 +146,7 @@ const AccountSettings = () => {
     onError: () => {
       console.error(confirmChangePasswordError);
     },
-    onSuccess: () => (setIsConfirmation(false), onClose()),
+    onSuccess: () => (setIsConfirmation(false), setIsPasswordUpdated(true), onClose()),
   });
 
   const handleChange = (event: React.FormEvent<HTMLInputElement>) => 
@@ -164,10 +167,14 @@ const AccountSettings = () => {
       <StyledBox as="section">
         <Heading size="lg">Account Settings</Heading>
         <Grid
-          templateRows={{ base: "repeat(2, 1fr)", md: "repeat(1, 1fr)" }}
+          templateRows={{ 
+            base: isPasswordUpdated ? "repeat(3, 1fr)" : "repeat(2, 1fr)",
+            // base: "repeat(2, 1fr)",
+            md: "repeat(1, 1fr)" 
+          }}
           templateColumns="repeat(3, 1fr)"
           mb="1.5rem"
-          py="2rem"
+          pt="2rem"
           px={{ base: 0, lg: "4rem" }}
           borderBottom="1px solid #7A7A7A"
           sx={STYLES.root}
@@ -175,7 +182,7 @@ const AccountSettings = () => {
           <GridItem
             colSpan={{ base: 3, md: 1 }}
             pr={{ base: 0, md: "0.5rem" }}
-            mb={{ base: "1.5rem", md: 0 }}
+            height="-webkit-fit-content"
           >
             {/* displaying current profile image */}
             <Box
@@ -262,17 +269,29 @@ const AccountSettings = () => {
               onChange={handleChange}
               noMb
             />
+              
           </GridItem>
+          {isPasswordUpdated && 
+            <GridItem
+              colSpan={3}
+              margin="0 auto"
+              textAlign="center"
+            >
+              <Text as="article" align="center" color="yellow !important"> You have successfully updated your password.</Text>
+            </GridItem> 
+          }
         </Grid>
+        
         <SimpleGrid
           columns={1}
           spacing={2}
           maxWidth="250px"
-          ml="auto"
+          margin={{base: "0 auto", md: "0 0 0 auto"}}
         >
           <DefaultButton
             type="submit"
-            isDisabled={isCallChangePassword}
+            onClick={() => setIsPasswordUpdated(true)}
+            isDisabled={isCallChangePassword || isConfirmation}
             sx={{
               backgroundColor: "main.armyGreen",
               color: "white",

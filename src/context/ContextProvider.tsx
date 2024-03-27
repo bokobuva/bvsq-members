@@ -27,7 +27,6 @@ export const initialSession = {
   }
 };
 
-
 const initialLoggedUser = {
   id: 0,
   image: null, // string ke bide url-to od baza

@@ -105,13 +105,13 @@ const SidebarContent = ({ onClose, bg, display }: SidebarContentProps) => {
           </Box>
           <Box>
             {PrivateRoutes.map((link) => (
-              <NavItem key={link.name} name={link.name} to={link.href} />
+              <NavItem key={link.name} name={link.name} to={link.href} onClose={onClose}/>
             ))}
           </Box>
           <Divider />
           <Box>
             {PublicRoutes.map((link) => (
-              <NavItem key={link.name} name={link.name} to={link.href} />
+              <NavItem key={link.name} name={link.name} to={link.href} onClose={onClose}/>
             ))}
           </Box>
         </VStack>

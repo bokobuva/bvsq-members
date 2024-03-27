@@ -9,8 +9,6 @@ import { IsMyProfileProps } from "../../utils/types";
 const MyProfile = () => {
   const { session } = useContext(Context)
 
-  console.log("session", session)
-
   const { data: userData } = useQuery<MemberProps, Error>({ 
     queryKey: ["member", session.id], 
     queryFn: () =>

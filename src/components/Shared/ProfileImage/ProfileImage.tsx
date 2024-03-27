@@ -37,7 +37,7 @@ const ProfileImage = ( { image, fromMembers }: ProfileImageProps) => {
 
   return (
     <Box w="fit-content" 
-      margin={fromMembers ? "0 auto" : {base: "0 auto 1rem auto", lg: "0"}}
+      margin={fromMembers ? "0 auto" : {base: "0 auto 0.5rem auto", lg: "0"}}
       flexGrow={fromMembers ? 0 : 1}
       padding="0"
     > 

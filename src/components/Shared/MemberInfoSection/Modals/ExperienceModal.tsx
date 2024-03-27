@@ -51,10 +51,12 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
 
   const { data: experienceList, isLoading } = useQuery<ExperiencePromotionDataProps[], Error>({// fetching reasons list data
     queryKey: ["data"],
-    queryFn: () =>
+    queryFn: () => 
       axios
         .get<ExperiencePromotionDataProps[]>(`/api/reasons/experience`)
         .then((res) => res.data),
+        
+    enabled: !session.pending_requests.experience
   });
 
   const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({// submitting a request for experience
@@ -88,7 +90,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
     >
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Experience</ModalHeader>
+        <ModalHeader>{session.pending_requests.experience ? "You already have a request for experience waiting for an approval!" : "Experience"}</ModalHeader>
         <>
           {(isLoading || isSendingRequest) && (
             <ModalBody>
@@ -101,11 +103,7 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
             </ModalBody>
           )}
           <ModalBody>
-            {session.pending_requests.experience ?
-            <>
-              You already have a request for experience waiting for an approval
-            </>
-            :
+            {!session.pending_requests.experience &&
               <>
                 <Menu>
                   {experienceList?.map(

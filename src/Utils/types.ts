@@ -1,10 +1,11 @@
 export interface RankData {
-    user_id: number, 
-    rank_id: number, 
-    type: string, 
-    created_at: Date,
-    updated_at: Date,
+  user_id: number, 
+  rank_id: number, 
+  type: string, 
+  created_at: Date,
+  updated_at: Date,
 }
+
 export interface Rank {
   created_at: Date,
   data: RankData,
@@ -17,20 +18,9 @@ export interface Rank {
   updated_at: Date
 }
 
-// export interface Rank {
-//   id: number;
-//   name: string;
-//   minimum_experience: number;
-//   requirements: string;
-//   order: number;
-//   created_at: string;
-//   updated_at: string;
-//   image: string;
-// }
-
 export interface MemberProps {
   id: number;
-  image: string | null; // string ke bide url-to od baza
+  image: string | null;
   name: string;
   dateJoined: Date;
   gamesPlayed: number | null;
@@ -96,22 +86,6 @@ export interface ExperiencePromotionDataProps {
   updated_at: string;
 }
 
-// export interface HistoryMessageProps {
-//   id: number;
-//   user: string;
-//   messageTitle: string;
-//   reward?: string;
-//   clubInfo: string;
-//   playerInfo?: string;
-//   date: string;
-// }
-// export interface HistoryMessageProps {
-//   userId: number,
-//   id: number,
-//   title?: string,
-//   body?: string
-//   completed?: boolean
-// }
 export interface HistoryMessageProps {
   text: string,
   name: string,
@@ -120,6 +94,3 @@ export interface HistoryMessageProps {
   member?: MemberProps,
   created_at: Date
 }
-
-
-

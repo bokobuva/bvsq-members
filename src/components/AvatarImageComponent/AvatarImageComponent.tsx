@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react'
-import { Modal, ModalBody, ModalContent, ModalFooter, Button, ModalOverlay, Flex, Spinner, Text } from '@chakra-ui/react'
+import { Modal, ModalBody, ModalContent, ModalFooter, Button, ModalOverlay, Flex, Spinner, Text, useMediaQuery } from '@chakra-ui/react'
 import Avatar from 'react-avatar-edit'
 import axios from 'axios'
 import { useMutation } from '@tanstack/react-query'
@@ -30,6 +30,10 @@ const AvatarImageComponent = ({isOpen, onClose }: AvatarImageProps ) => {
   const [preview, setPreview] = useState<string | null>(null)
   const [src] = useState()
   const [isMissingImage, setIsMissingImage] = useState<boolean>(false)
+  const [is280] = useMediaQuery('(min-width: 280px) and (max-width: 289px)')
+  const [is290] = useMediaQuery('(min-width: 290px) and (max-width: 299px)')
+  const [is300] = useMediaQuery('(min-width: 300px) and (max-width: 479px')
+  // const [isLargerThan480] = useMediaQuery('(min-width: 480px)')
   const onCrop = (view: string) => setPreview(view)
   
   const handleCloseModal = () => {
@@ -56,7 +60,7 @@ const AvatarImageComponent = ({isOpen, onClose }: AvatarImageProps ) => {
       isCentered
     >
       <ModalOverlay />
-      <ModalContent maxW={{base: "240px", sm: "320px"}} padding="1rem">
+      <ModalContent maxW={{base: "260px", sm: "320px"}} padding="1rem">
       {isSendingRequest && (
         <ModalBody>
           <Flex justify="center">
@@ -77,7 +81,7 @@ const AvatarImageComponent = ({isOpen, onClose }: AvatarImageProps ) => {
           px={{base: 0, sm: "1rem"}}
         > 
           <Avatar
-            width={255}
+            width={is280 ? 216 : is290 ? 220 : is300 ? 220 : 255}
             height={220}
             onCrop={onCrop}
             src={src}
