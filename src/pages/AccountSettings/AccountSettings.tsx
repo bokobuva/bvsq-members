@@ -175,9 +175,6 @@ const AccountSettings = () => {
 
   const onConfirmChanges = (submitData: ConfirmChangeProps) => confirmChangePassword(submitData)  // when we click confirm changes
 
-
-  console.log("formData", formData)
-
   return (
     <form onSubmit={
       isConfirmation ? 
