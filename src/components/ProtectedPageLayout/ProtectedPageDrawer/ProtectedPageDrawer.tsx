@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import {
   Box,
   CloseButton,
@@ -10,6 +11,7 @@ import { Link } from "react-router-dom";
 import { Image } from "@chakra-ui/react";
 import Logo from "../../../static/logo.png";
 import NavItem from "../ProtectedPageHeader/NavItem";
+import { Context } from "../../../context/ContextProvider";
 
 interface SidebarContentProps {
   onClose: () => void;
@@ -49,6 +51,9 @@ export default function ProtectedPageDrawer({
 }
 
 const SidebarContent = ({ onClose, bg, display }: SidebarContentProps) => {
+
+  const { session } = useContext(Context)
+
   const STYLES = {
     dimmedDiv: {
       position: "relative",
@@ -66,12 +71,13 @@ const SidebarContent = ({ onClose, bg, display }: SidebarContentProps) => {
 
   // The following two arrays represent the routes towards the corresponding public and the pages with authorized access
   const PrivateRoutes = [
-    { name: "My Profile", href: "/auth/my-profile" },
+    { name: "My Profile", href:  `/auth/members/${session.id}` },
     { name: "Account Settings", href: "/auth/account-settings" },
     { name: "Members", href: "/auth/members" },
     { name: "Ranks", href: "/auth/ranks" },
   ];
   const PublicRoutes = [
+    { name: "Home", href: "/" },
     { name: "Gallery", href: "/gallery" },
     { name: "News", href: "/news" },
     { name: "Shop", href: "/shop" },
@@ -105,13 +111,24 @@ const SidebarContent = ({ onClose, bg, display }: SidebarContentProps) => {
           </Box>
           <Box>
             {PrivateRoutes.map((link) => (
-              <NavItem key={link.name} name={link.name} to={link.href} onClose={onClose}/>
+              <NavItem 
+                key={link.name}
+                name={link.name}
+                to={link.href}
+                onClose={onClose}
+              />
             ))}
           </Box>
           <Divider />
           <Box>
             {PublicRoutes.map((link) => (
-              <NavItem key={link.name} name={link.name} to={link.href} onClose={onClose}/>
+              <NavItem 
+                key={link.name} 
+                name={link.name} 
+                to={`https://bvsq.mk${link.href}`} 
+                onClose={onClose}
+                target="_blank"
+              />
             ))}
           </Box>
         </VStack>

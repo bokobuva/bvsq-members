@@ -40,10 +40,18 @@ const STYLES = {
       color: "rgba(242, 242, 242, 0.8)",
     },
   },
+  menuItemNameStyles: {
+    backgroundColor: "#0b0d0d",
+    color: "#F2F2F2",
+    padding: "0.5rem",
+    "&:hover":{
+      cursor: "initial"
+    }
+  },
 };
 
 const AvatarComponent = (props: SessionProps) => {
-  const { setSession } = useContext(Context)
+  const { session, setSession } = useContext(Context)
 
   const [, setIsOpenDropDown] = useBoolean();
   const navigate = useNavigate()
@@ -53,7 +61,7 @@ const AvatarComponent = (props: SessionProps) => {
     mutationFn: () =>
       axios
         .post("/api/logout")
-        .then(() => (setSession(initialSession), navigate("/login"))),
+        .then(() => (setSession(initialSession), localStorage.removeItem("desiredRoute"), navigate("/login"))),
   });
 
   return (
@@ -68,14 +76,15 @@ const AvatarComponent = (props: SessionProps) => {
         </WrapItem>
       </Wrap>
       <MenuList sx={STYLES.menuListStyles}>
-        <MenuItem sx={STYLES.menuItemStyles}>
+        <MenuItem sx={STYLES.menuItemNameStyles}>
           <Text size="sm" fontWeight="bold" fontSize="1.25rem">
             {props.name}
           </Text>
         </MenuItem>
         <Divider />
         <MenuItem sx={STYLES.menuItemStyles}>
-          <Box as={Link} to="/auth/my-profile">
+          {/* <Box as={Link} to="/auth/my-profile"> */}
+          <Box as={Link} to={`/auth/members/${session.id}`}>
             My Profile
           </Box>
         </MenuItem>

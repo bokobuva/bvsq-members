@@ -13,7 +13,20 @@ import Logo from "../../static/logo.png";
 import { useParams } from "react-router-dom";
 import { passwordRegex } from "../../utils/regexes";
 
-const LoginPage: React.FC = () => {
+const STYLES = {
+  mainWrapper:{
+    height: "100dvh",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    "& .chakra-form-control":{
+      height: "fit-content",
+    }
+  }
+}
+
+const RegistrationPage: React.FC = () => {
   const { token } = useParams()
   const navigate = useNavigate();
   const [isValidToken, setIsValidToken] = useState<boolean>(false)
@@ -63,11 +76,13 @@ const LoginPage: React.FC = () => {
   }, [token, isValidToken]);
 
   return (
-    <Box
-      height="100vh"
-      textAlign="center"
-      paddingTop="10rem"
+    <Box 
+      sx={STYLES.mainWrapper}
       bg="main.darkGrey"
+      // height="100dvh"
+      // textAlign="center"
+      // paddingTop="10rem"
+      // bg="main.darkGrey"
     >
       <Box
         color="main.white"
@@ -107,7 +122,6 @@ const LoginPage: React.FC = () => {
                 type="text"
                 register={() => register("name")}
                 errors={errors}
-                noMb
               />
               <CustomInputField
                 fieldName="password"
@@ -115,7 +129,6 @@ const LoginPage: React.FC = () => {
                 type="password"
                 register={() => register("password")}
                 errors={errors}
-                noMb
               />
             </Box>
             <Button bg="main.armyGreen" type="submit">
@@ -124,12 +137,17 @@ const LoginPage: React.FC = () => {
           </form>
         </Box>
         :
-        <Box>
-          <Text>Your registration link has expired. Please contact your administrator for further instructions.</Text>
+        <Box 
+          color="white" 
+          mt="2rem" 
+          width={{base: "80%", lg: "20%"}}
+          textAlign="center"
+        >
+          <Text fontStyle="italic">Your registration link has expired. Please contact your administrator for further instructions.</Text>
         </Box>
       }
     </Box>
   );
 };
 
-export default LoginPage;
+export default RegistrationPage;

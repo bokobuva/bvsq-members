@@ -99,7 +99,7 @@ const TierImageCard = ({ isMyprofile,image, refetchTiers }: TierImageBoxProps) =
               <Box
                 maxWidth="1.5rem"
                 as={Link}
-                target="_blank"
+                // target="_blank"
                 to={`/auth/${image.id}`}
               >
                 <FullScreenIcon />

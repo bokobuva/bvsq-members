@@ -1,10 +1,11 @@
-import { ReactNode, useContext } from "react";
+import { ReactNode, useContext, useEffect } from "react";
 import { Box } from "@chakra-ui/react";
 import ProtectedPageDrawer from "./ProtectedPageDrawer/ProtectedPageDrawer";
 import ProtectedPageFooter from "./ProtectedPageFooter/ProtectedPageFooter";
 import ProtectedPageHeader from "./ProtectedPageHeader/ProtectedPageHeader";
 import { useDisclosure } from "@chakra-ui/react";
 import { Context } from "../../context/ContextProvider";
+import { useLocation } from "react-router-dom";
 
 const STYLES = {
   mainWrapper: {
@@ -35,6 +36,15 @@ interface ChildrenProps {
 const ProtectedPageLayout = ({ children, isTierImage }: ChildrenProps) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const { session } = useContext(Context);
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    
+    !session && localStorage.setItem("desiredRoute", pathname)
+
+    // session.id === pathname.
+
+  }, [pathname])
 
   return (
     <>

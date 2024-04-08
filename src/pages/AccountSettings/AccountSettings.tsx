@@ -65,16 +65,18 @@ const STYLES = {
 
 interface DataProps {
   email: string | number | readonly string[] | undefined;
-  newPassword: string | null;
-  confirmPassword: string | null;
+  currentPassword: string | null;
+  newPassword?: string | null | undefined;
+  confirmPassword?: string | null | undefined;
   token: string | null;
   isConfirmation?: boolean
 }
 
 interface ConfirmChangeProps {
   email: string | null;
-  newPassword: string | null;
-  confirmPassword: string | null;
+  currentPassword: string | null;
+  newPassword?: string | null | undefined;
+  confirmPassword?: string | null | undefined;
   token?: string | null;
   isConfirmation?: boolean
 }
@@ -84,9 +86,11 @@ const AccountSettings = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [isConfirmation, setIsConfirmation] = useState<boolean>(false)
   const [isPasswordUpdated, setIsPasswordUpdated] = useState<boolean>(false)
+  const [isNewPassword, setIsNewPassword] = useState<boolean>(false)
 
   const [ formData, setFormData ] = useState<DataProps>({
     email: session.email || "",
+    currentPassword: null,
     newPassword: null,
     confirmPassword: null,
     token: null
@@ -100,21 +104,34 @@ const AccountSettings = () => {
       .matches(
         emailRegex,
         'Email should be of typical e-mail construct such as: email@domain.com'
-      )
-      .nullable(),
-    newPassword: Yup.string()
-      .required("Password is required")
+      ),
+    currentPassword: Yup.string()
+      .required("Please enter your password")
       .min(8, "Password should be at least 8 characters long")
       .max(24, "Password should not be longer than 24 characters")
       .matches(
         passwordRegex,
         "Password should consist of at least: one capital letter, one lowercase letter, a number and a special character"
-      )
-      .nullable(),
-    confirmPassword: Yup.string()
-      .required("You need to confirm your password")
-      .oneOf([Yup.ref("newPassword"), ""], "Passwords don't match")
-      .nullable(),
+      ),
+    newPassword: 
+      isNewPassword ?
+        Yup.string()
+        .min(8, "Password should be at least 8 characters long")
+        .max(24, "Password should not be longer than 24 characters")
+        .matches(
+          passwordRegex,
+          "Password should consist of at least: one capital letter, one lowercase letter, a number and a special character"
+        )
+        :
+        Yup.string().notRequired().nullable(),
+    
+    confirmPassword:
+      isNewPassword ?
+        Yup.string()
+        .required("You need to confirm your password")
+        .oneOf([Yup.ref("newPassword"), ""], "Passwords don't match")
+        :
+        Yup.string().notRequired().nullable(),
     token: 
       isConfirmation ? 
         Yup.string()
@@ -133,7 +150,7 @@ const AccountSettings = () => {
 
   const { mutate: callChanges, error: callChangesError, isPending: isCallChangePassword } = useMutation({
     mutationFn: async (): Promise<unknown> =>
-      axios.post(`/api/members/update-token`),
+      axios.post(`/api/members/update-token`, {...formData}),
     onError: () => {
       console.error(callChangesError);
     },
@@ -151,12 +168,15 @@ const AccountSettings = () => {
 
   const handleChange = (event: React.FormEvent<HTMLInputElement>) => 
     setFormData({...formData,
-      [event.currentTarget.name]: event.currentTarget.value      
+      [event.currentTarget.name]: event.currentTarget.value
     })
 
   const onCallChanges = () => callChanges() // when we click Change settings
 
   const onConfirmChanges = (submitData: ConfirmChangeProps) => confirmChangePassword(submitData)  // when we click confirm changes
+
+
+  console.log("formData", formData)
 
   return (
     <form onSubmit={
@@ -169,7 +189,6 @@ const AccountSettings = () => {
         <Grid
           templateRows={{ 
             base: isPasswordUpdated ? "repeat(3, 1fr)" : "repeat(2, 1fr)",
-            // base: "repeat(2, 1fr)",
             md: "repeat(1, 1fr)" 
           }}
           templateColumns="repeat(3, 1fr)"
@@ -249,16 +268,22 @@ const AccountSettings = () => {
               errors={errors}
               value={formData.email}
               onChange={handleChange}
-              noMb
+            />
+            <CustomInputField
+              fieldName="currentPassword"
+              placeHolder="Current Password"
+              type="password"
+              register={() => register("currentPassword")}
+              errors={errors}
+              onChange={handleChange}
             />
             <CustomInputField
               fieldName="newPassword"
-              placeHolder="Password"
+              placeHolder="New Password"
               type="password"
               register={() => register("newPassword")}
               errors={errors}
-              onChange={handleChange}
-              noMb
+              onChange={(e) => (setIsNewPassword(true), handleChange(e))}
             />
             <CustomInputField
               fieldName="confirmPassword"
@@ -267,13 +292,12 @@ const AccountSettings = () => {
               register={() => register("confirmPassword")}
               errors={errors}
               onChange={handleChange}
-              noMb
             />
-              
           </GridItem>
           {isPasswordUpdated && 
             <GridItem
               colSpan={3}
+              rowSpan={1}
               margin="0 auto"
               textAlign="center"
             >
@@ -290,7 +314,6 @@ const AccountSettings = () => {
         >
           <DefaultButton
             type="submit"
-            onClick={() => setIsPasswordUpdated(true)}
             isDisabled={isCallChangePassword || isConfirmation}
             sx={{
               backgroundColor: "main.armyGreen",
@@ -306,7 +329,6 @@ const AccountSettings = () => {
           as="section" 
           sx={{
             textAlign: "center",
-            
           }}
         >
           <Box sx={{
@@ -326,7 +348,6 @@ const AccountSettings = () => {
               register={() => register("token")}
               errors={errors}
               onChange={event => handleChange(event)}
-              noMb
             />
             <DefaultButton
               type="submit"
@@ -334,7 +355,6 @@ const AccountSettings = () => {
               sx={{
                 backgroundColor: "main.armyGreen",
                 color: "white",
-                
               }}
               >
               {isConfirmChangingPassword ? "Submitting Confirmation..." : "Confirm changes"}

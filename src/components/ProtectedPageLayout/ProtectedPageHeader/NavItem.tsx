@@ -6,9 +6,10 @@ interface NavItemProps {
   name: string,
   to: string
   onClose: () => void
+  target?: string
 }
 
-const NavItem = ({ name, to, onClose }: NavItemProps) => {
+const NavItem = ({ name, to, onClose, target }: NavItemProps) => {
   const location = useLocation()
   const pathname = location.pathname
   const isActive = pathname === to
@@ -18,7 +19,8 @@ const NavItem = ({ name, to, onClose }: NavItemProps) => {
       as={Link}
       to={to}
       onClick={onClose}
-      >
+      target={target}
+    >
       <Flex
         align="center"
         px="4"

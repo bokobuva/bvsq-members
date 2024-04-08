@@ -20,18 +20,22 @@ const STYLES = {
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
+    "& .chakra-form-control":{
+      height: "fit-content",
+    }
   }
 }
 
 const LoginPage: React.FC = () => {
-  const { handleGetSession } = useContext(Context);
+  const { session, handleGetSession } = useContext(Context);
   const navigate = useNavigate();
   const [isInvalidCredentials, setIsInvalidCredentials] = useState<boolean>(false)
   const [formData, setFormData] = useState<LoginToServerProps>({email: "", password: ""})
+  const [ID, setID] = useState<number | undefined>()
 
   const { mutate: handleLogin } = useMutation({
     mutationFn: (loginData: FieldValues) => axios.post("/api/login", loginData),
-    onSuccess: () => (setIsInvalidCredentials(false), navigate("/auth/my-profile")),
+    onSuccess: (res) => (setIsInvalidCredentials(false), setID(res.data.id)),
     onError: () => setIsInvalidCredentials(true)
   })
 
@@ -57,10 +61,10 @@ const LoginPage: React.FC = () => {
   useEffect(() => {
 
     const desireRouteStorage = localStorage.getItem("desiredRoute");
-    const desiredRoute = desireRouteStorage || "/auth/my-profile";
+    const desiredRoute = desireRouteStorage || `/auth/members/${ID}`;
     handleGetSession(() => navigate(desiredRoute), () => null);
 
-  }, [isInvalidCredentials]);
+  }, [isInvalidCredentials, session, ID]);
 
   return (
     <Box
@@ -94,7 +98,7 @@ const LoginPage: React.FC = () => {
         }}
       >
         <form onSubmit={handleSubmit((values) => handleLogin(values))}>
-          <Box marginTop="2.5rem">
+          <Box marginTop="2.5rem" marginBottom="2rem">
             <CustomInputField
               fieldName="email"
               placeHolder="E-mail"
@@ -103,7 +107,6 @@ const LoginPage: React.FC = () => {
               errors={errors}
               onChange={handleChange}
               value={formData.email}
-              noMb
             />
             <CustomInputField
               fieldName="password"
@@ -113,12 +116,12 @@ const LoginPage: React.FC = () => {
               errors={errors}
               onChange={handleChange}
               value={formData.password}
-              noMb
             />
+            {isInvalidCredentials && 
+              <Text as="p" color='red' textAlign="center">Invalid E-mail or Password!</Text>
+            }
           </Box>
-          {isInvalidCredentials && 
-            <Text as="p" color='red' marginBottom="1.1rem">Invalid E-mail or Password!</Text>
-          }
+          
           <Box as="div" textAlign="center">
             <Button bg="main.armyGreen" type="submit">
               SIGN IN

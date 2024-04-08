@@ -19,7 +19,7 @@ const ProfilePageContent = (props: IsMyProfileProps) => {
     <>
       {/* first section in a profile page */}
       <MemberInfoSection {...props} />
-      {(pending_requests.experience || pending_requests.promotion )&&
+      {(pending_requests.experience || pending_requests.promotion ) && props.isMyProfile &&
         <StyledBox 
           as="section" 
           sx={{

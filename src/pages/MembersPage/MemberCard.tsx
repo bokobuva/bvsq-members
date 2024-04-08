@@ -28,7 +28,7 @@ const MemberCard = (props: MemberProps) => {
     <StyledBox
       sx={STYLES.mainCardWrapper}
       as='link'
-      to={session.id === props.id ? "/auth/my-profile" : `/auth/members/${props.id}`}
+      to={session.id === props.id ? `/auth/members/${session.id}` : `/auth/members/${props.id}`}
     >
 
       {/* profile picture*/}

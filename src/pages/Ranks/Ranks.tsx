@@ -18,7 +18,6 @@ const Ranks: React.FC = () => {
       const allRanks = axios
         .get(RANKS_ROUTE)
         .then((response): [] => {
-          console.log(response.data);
           return response.data.sort((a: Rank, b: Rank) => {
             if (a.order > b.order) {
               return -1;
@@ -45,7 +44,7 @@ const Ranks: React.FC = () => {
         </Box>
       ) : allRanks && allRanks.length > 0 ? (
         allRanks.map((rank: Rank) => (
-          <StyledBox id={rank.name} as="div" padding="1rem" headingMB="none">
+          <StyledBox id={rank.name} as="div" padding="1rem" headingMB="none" key={rank.id}>
             <Box
               sx={{
                 display: "flex",

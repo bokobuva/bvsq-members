@@ -161,7 +161,6 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
                   placeHolder="Image title"
                   register={() => register("title")}
                   errors={errors}
-                  noMb
                 />
                 <Box width="100%">
                   <Box sx={STYLES.inputImageBox}>

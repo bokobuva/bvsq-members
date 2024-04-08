@@ -156,23 +156,25 @@ const PhotoSlide = ({ image, isMyProfile, refetchTiers }: PhotoSlideProps) => {
           bg="transparent"
         >
           <ModalBody>
-            <Box as={Link} to={`/auth/${image.id}`}>
-              <Image
-                src={`/cdn/${image.url}`}
-                alt="A tier image"
-                objectFit="fill"
-              />
-              {
-                isMyProfile && (
-                  <IconButton
-                    aria-label="Delete Item"
-                    sx={{ ...STYLES.iconBtnStyles, minWidth: "1.5rem" }}
-                    onClick={() => setIsDeleteImage(true)}
-                    icon={<TrashCanIcon />}
-                    isDisabled={isDeleteImage}
-                  />
-                )
-              }
+            <Box>
+              <Box as={Link} to={`/auth/${image.id}`}>
+                <Image
+                  src={`/cdn/${image.url}`}
+                  alt="A tier image"
+                  objectFit="fill"
+                />
+              </Box>
+                {
+                  isMyProfile && (
+                    <IconButton
+                      aria-label="Delete Item"
+                      sx={{ ...STYLES.iconBtnStyles, minWidth: "1.5rem" }}
+                      onClick={() => setIsDeleteImage(true)}
+                      icon={<TrashCanIcon />}
+                      isDisabled={isDeleteImage}
+                    />
+                  )
+                }
             </Box>
             {isDeleteImage && (
               <Box textAlign="center">

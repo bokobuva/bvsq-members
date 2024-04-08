@@ -65,9 +65,8 @@ const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, t
             {...register(fieldName)}
             type={show ? "text" : "password"}
             placeholder={placeHolder}
-            marginBottom={errors?.[fieldName] || noMb ? 0 : "1.5rem"}
+            marginBottom={errors?.[fieldName] || noMb ? 0 : "1.75rem"}
             onChange={onChange}
-            // ref={ref}
           />
           <InputRightElement>
             <IconButton
@@ -87,10 +86,9 @@ const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, t
             {...register(fieldName)}
             type={type}
             placeholder={placeHolder}
-            marginBottom={errors?.[fieldName] || noMb ? 0 : "1.5rem"}
+            marginBottom={errors?.[fieldName] || noMb ? 0 : "1.75rem"}
             value={value}
             onChange={onChange}
-            // ref={ref}
           />
         </InputGroup>
       )}
@@ -99,9 +97,11 @@ const CustomInputField: React.FC<InputFieldProps> = ({ fieldName, placeHolder, t
         role="alert"
         textAlign="left"
         marginBottom="0.75rem"
-        visibility={errors[fieldName] ? "visible" : "hidden"}
+        fontSize="0.75rem"
+        marginTop="0.25rem"
+        display={errors[fieldName] ? "block" : "none"}
       >
-        <WarningIcon />
+        <WarningIcon verticalAlign="sub" />
         {errors[fieldName]?.message || 0}
       </Text>
     </FormControl>

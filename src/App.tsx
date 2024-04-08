@@ -8,7 +8,6 @@ import {
 import colors from "./theme/colors.js";
 import icons from "./theme/icons.js";
 import ProtectedPageLayout from "./components/ProtectedPageLayout/ProtectedPageLayout";
-import MyProfile from "./pages/MyProfile/MyProfile.js";
 import AccountSettings from "./pages/AccountSettings/AccountSettings.js";
 import MembersPage from "./pages/MembersPage/MembersPage.js";
 import MemberProfilePage from "./pages/MemberProfilePage/MemberProfilePage.js";
@@ -19,7 +18,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.js";
 import TierPage from "./pages/TierPage/TierPage.js";
 import Ranks from "./pages/Ranks/Ranks.js";
-import SignUpPage from "./pages/SignUpPage/SignUpPage.js";
+import RegistrationPage from "./pages/RegistrationPage/RegistrationPage.js";
 
 const theme = extendTheme({
   colors,
@@ -32,10 +31,6 @@ const router = createBrowserRouter([
     element: <ProtectedRoute />,
     errorElement: <ErrorPage />,
     children: [
-      {
-        path: "my-profile",
-        element: <ProtectedPageLayout children={<MyProfile />} />,
-      },
       {
         path: "account-settings",
         element: <ProtectedPageLayout children={<AccountSettings />} />,
@@ -69,7 +64,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/registration/:token",
-    element: <SignUpPage />,
+    element: <RegistrationPage />,
     errorElement: <ErrorPage />,
   },
   {

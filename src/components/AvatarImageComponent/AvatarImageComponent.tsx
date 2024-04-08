@@ -33,7 +33,6 @@ const AvatarImageComponent = ({isOpen, onClose }: AvatarImageProps ) => {
   const [is280] = useMediaQuery('(min-width: 280px) and (max-width: 289px)')
   const [is290] = useMediaQuery('(min-width: 290px) and (max-width: 299px)')
   const [is300] = useMediaQuery('(min-width: 300px) and (max-width: 479px')
-  // const [isLargerThan480] = useMediaQuery('(min-width: 480px)')
   const onCrop = (view: string) => setPreview(view)
   
   const handleCloseModal = () => {
