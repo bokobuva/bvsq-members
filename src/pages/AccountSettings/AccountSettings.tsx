@@ -280,7 +280,7 @@ const AccountSettings = () => {
               type="password"
               register={() => register("newPassword")}
               errors={errors}
-              onChange={(e) => (setIsNewPassword(true), handleChange(e))}
+              onChange={(e) => (setIsNewPassword(e.currentTarget.value.length > 0 ? true : false), handleChange(e))}
             />
             <CustomInputField
               fieldName="confirmPassword"
