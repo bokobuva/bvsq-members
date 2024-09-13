@@ -23,21 +23,22 @@ export const initialSession = {
   role: "",
   pending_requests: {
     promotion: false,
-    experience: false
-  }
+    experience: false,
+  },
 };
-
 
 const initialLoggedUser = {
   id: 0,
   image: null, // string ke bide url-to od baza
   name: "",
+  date_joined: new Date(),
+  games_played: 0,
   dateJoined: new Date(),
   gamesPlayed: 0,
   rank: null,
   rankEmblem: null,
   level: 0,
-  experience: 0
+  experience: 0,
 };
 
 type SessionArg = (() => void) | (() => null);
@@ -62,12 +63,18 @@ export const Context = createContext<ContextState>({
   setSession: () => {},
 });
 
-export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: ContextProviderProps) => {
-  const [loggedUser, setSelectedUser] = useState<MemberProps>(initialLoggedUser);
+export const ContextProvider: React.FC<ContextProviderProps> = ({
+  children,
+}: ContextProviderProps) => {
+  const [loggedUser, setSelectedUser] =
+    useState<MemberProps>(initialLoggedUser);
   const [session, setSession] = useState<SessionProps>(initialSession);
   const [tierData, setTierData] = useState<TierProps[]>([]);
 
-  const handleGetSession = ( navigateToSuccess: SessionArg, navigateToError: SessionArg) => {
+  const handleGetSession = (
+    navigateToSuccess: SessionArg,
+    navigateToError: SessionArg
+  ) => {
     axios
       .get("/api/session")
       .then((res) => {
@@ -79,7 +86,6 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
       .catch((error) => {
         if (error.response?.statusText === "Unauthorized") {
           navigateToError();
-          
         }
       });
   };
@@ -91,7 +97,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({ children }: Co
     tierData,
     setTierData,
     setSelectedUser,
-    setSession
+    setSession,
   };
 
   return <Context.Provider value={contextObj}>{children}</Context.Provider>;
