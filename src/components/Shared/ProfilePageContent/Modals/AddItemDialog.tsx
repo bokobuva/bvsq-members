@@ -61,7 +61,7 @@ const STYLES = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    position: "relative"
+    position: "relative",
   },
   iconBtnStyles: {
     position: "absolute",
@@ -82,15 +82,26 @@ const STYLES = {
   },
 };
 
-const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) => {
-  const [baseImage, setStateBaseImage] = useState<string | ArrayBuffer | null>();
+const AddItemDialog = ({
+  isOpen,
+  onClose,
+  tier,
+  refetchTiers,
+}: AddImageProps) => {
+  const [baseImage, setStateBaseImage] = useState<
+    string | ArrayBuffer | null
+  >();
   const [isMissingImage, setIsMissingImage] = useState<boolean>(false);
 
   const closeDialog = () => {
     onClose();
   };
 
-  const { mutate: uploadImage, error: uploadImageError, isPending: isUploadLoading } = useMutation({
+  const {
+    mutate: uploadImage,
+    error: uploadImageError,
+    isPending: isUploadLoading,
+  } = useMutation({
     mutationFn: async (variables: uploadImageData): Promise<unknown> =>
       axios.post(`/api/tiers/${tier?.id}/image`, {
         image: variables.image,
@@ -106,7 +117,11 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
     title: Yup.string().required("Image title is required").nullable(),
   });
 
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
     resolver: yupResolver(validationSchema),
     mode: "onSubmit",
   });
@@ -194,16 +209,14 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
                           right: 0,
                         }}
                       >
-                        <FormLabel 
-                          height="100%" 
+                        <FormLabel
+                          height="100%"
                           position="relative"
                           display="flex"
                           justifyContent="center"
                           alignItems="center"
                         >
-                          <Button 
-                            backgroundColor= "main.yellow"
-                          >
+                          <Button backgroundColor="main.yellow">
                             Browse your image
                           </Button>
                           <Input
@@ -219,9 +232,9 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
                               left: 0,
                               right: 0,
                               opacity: 0,
-                              "&:hover":{
-                                cursor: "pointer"
-                              }
+                              "&:hover": {
+                                cursor: "pointer",
+                              },
                             }}
                             onChange={(e) => (
                               encodeImageFileAsURL(e.currentTarget),
@@ -229,7 +242,6 @@ const AddItemDialog = ({isOpen, onClose, tier, refetchTiers }: AddImageProps) =>
                             )}
                           />
                         </FormLabel>
-                        
                       </FormControl>
                     )}
                   </Box>

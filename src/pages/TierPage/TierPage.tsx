@@ -8,10 +8,12 @@ const TierPage = () => {
   const { imageId } = useParams();
 
   // const {data: tierImage, error: tiersError, isLoading: isTiersLoading} = useQuery<TierImageProps, Error>({
-  const {data: tierImage} = useQuery<TierImageProps, Error>({
+  const { data: tierImage } = useQuery<TierImageProps, Error>({
     queryKey: ["tierImage", imageId],
     queryFn: () =>
-      axios.get<TierImageProps>(`/api/tiers/image/${imageId}`).then((res) => res.data),
+      axios
+        .get<TierImageProps>(`/api/tiers/image/${imageId}`)
+        .then((res) => res.data),
   });
 
   return (
@@ -21,7 +23,6 @@ const TierPage = () => {
           backgroundColor: "transparent",
           padding: "none",
         }}
-        
       >
         <Image
           loading="lazy"

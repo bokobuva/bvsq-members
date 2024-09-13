@@ -69,7 +69,7 @@ interface DataProps {
   newPassword: string | null;
   confirmPassword: string | null;
   token: string | null;
-  isConfirmation?: boolean
+  isConfirmation?: boolean;
 }
 
 interface ConfirmChangeProps {
@@ -77,21 +77,20 @@ interface ConfirmChangeProps {
   newPassword: string | null;
   confirmPassword: string | null;
   token?: string | null;
-  isConfirmation?: boolean
+  isConfirmation?: boolean;
 }
 
 const AccountSettings = () => {
   const { session } = useContext(Context);
   const [profileImg, setProfileImg] = useState<string | null>(session.image);
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const [isConfirmation, setIsConfirmation] = useState<boolean>(false)
-  const [ formData, setFormData ] = useState<DataProps>({
+  const [isConfirmation, setIsConfirmation] = useState<boolean>(false);
+  const [formData, setFormData] = useState<DataProps>({
     email: session.email || "",
     newPassword: null,
     confirmPassword: null,
-    token: null
-  })
-
+    token: null,
+  });
 
   const validationSchema = Yup.object({
     isConfirmation: Yup.boolean(),
@@ -115,21 +114,30 @@ const AccountSettings = () => {
       .required("You need to confirm your password")
       .oneOf([Yup.ref("newPassword"), ""], "Passwords don't match")
       .nullable(),
-    token: isConfirmation ? 
-          Yup.string()
-            .required("You have to put in the confirmation code you just received on your email")
-            .length(6, "Confirmation code consists of 6 characters only")
-            .nullable()
-          :
-          Yup.string().notRequired().nullable(),
+    token: isConfirmation
+      ? Yup.string()
+          .required(
+            "You have to put in the confirmation code you just received on your email"
+          )
+          .length(6, "Confirmation code consists of 6 characters only")
+          .nullable()
+      : Yup.string().notRequired().nullable(),
   });
 
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
     resolver: yupResolver(validationSchema),
     mode: "onSubmit",
   });
 
-  const { mutate: callChanges, error: callChangesError, isPending: isCallChangePassword } = useMutation({
+  const {
+    mutate: callChanges,
+    error: callChangesError,
+    isPending: isCallChangePassword,
+  } = useMutation({
     mutationFn: async (): Promise<unknown> =>
       axios.post(`/api/members/update-token`),
     onError: () => {
@@ -138,7 +146,11 @@ const AccountSettings = () => {
     onSuccess: () => setIsConfirmation(true),
   });
 
-  const { mutate: confirmChangePassword, error: confirmChangePasswordError, isPending: isConfirmChangingPassword } = useMutation({
+  const {
+    mutate: confirmChangePassword,
+    error: confirmChangePasswordError,
+    isPending: isConfirmChangingPassword,
+  } = useMutation({
     mutationFn: async (data: ConfirmChangeProps): Promise<unknown> =>
       axios.post(`/api/members/update`, { ...data }),
     onError: () => {
@@ -147,21 +159,25 @@ const AccountSettings = () => {
     onSuccess: () => (setIsConfirmation(false), onClose()),
   });
 
-  const handleChange = (event: React.FormEvent<HTMLInputElement>) => 
-    setFormData({...formData,
-      [event.currentTarget.name]: event.currentTarget.value      
-    })
+  const handleChange = (event: React.FormEvent<HTMLInputElement>) =>
+    setFormData({
+      ...formData,
+      [event.currentTarget.name]: event.currentTarget.value,
+    });
 
-  const onCallChanges = () => callChanges() // when we click Change settings
+  const onCallChanges = () => callChanges(); // when we click Change settings
 
-  const onConfirmChanges = (submitData: ConfirmChangeProps) => confirmChangePassword(submitData)  // when we click confirm changes
+  const onConfirmChanges = (submitData: ConfirmChangeProps) =>
+    confirmChangePassword(submitData); // when we click confirm changes
 
   return (
-    <form onSubmit={
-      isConfirmation ? 
-      handleSubmit(onConfirmChanges) : 
-      handleSubmit(onCallChanges)
-    }>
+    <form
+      onSubmit={
+        isConfirmation
+          ? handleSubmit(onConfirmChanges)
+          : handleSubmit(onCallChanges)
+      }
+    >
       <StyledBox as="section">
         <Heading size="lg">Account Settings</Heading>
         <Grid
@@ -285,23 +301,30 @@ const AccountSettings = () => {
           </DefaultButton>
         </SimpleGrid>
       </StyledBox>
-      {isConfirmation && 
-        <StyledBox 
-          as="section" 
+      {isConfirmation && (
+        <StyledBox
+          as="section"
           sx={{
             textAlign: "center",
-            
           }}
         >
-          <Box sx={{
-            width: "100%",
-            "@media(min-width: 1200px)":{
-              width: "50%",
-              margin: "0 auto"
-            }
-          }}>
-            <Text size='sm' fontStyle="italic" color="main.customGrey" mb="1rem">
-              You will receive an email with a six digit code. Write it in the field bellow.
+          <Box
+            sx={{
+              width: "100%",
+              "@media(min-width: 1200px)": {
+                width: "50%",
+                margin: "0 auto",
+              },
+            }}
+          >
+            <Text
+              size="sm"
+              fontStyle="italic"
+              color="main.customGrey"
+              mb="1rem"
+            >
+              You will receive an email with a six digit code. Write it in the
+              field bellow.
             </Text>
             <CustomInputField
               fieldName="token"
@@ -309,22 +332,24 @@ const AccountSettings = () => {
               register={() => register("token")}
               type="text"
               errors={errors}
-              onChange={event => handleChange(event)}
+              onChange={(event) => handleChange(event)}
               noMb
-              />
+            />
             <DefaultButton
               type="submit"
               isDisabled={isConfirmChangingPassword}
               sx={{
                 backgroundColor: "main.armyGreen",
                 color: "white",
-                
               }}
-              >
-              {isConfirmChangingPassword ? "Submitting Confirmation..." : "Confirm changes"}
+            >
+              {isConfirmChangingPassword
+                ? "Submitting Confirmation..."
+                : "Confirm changes"}
             </DefaultButton>
           </Box>
-        </StyledBox>}
+        </StyledBox>
+      )}
     </form>
   );
 };

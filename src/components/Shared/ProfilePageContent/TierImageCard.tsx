@@ -21,8 +21,11 @@ interface TierImageBoxProps {
   isMyprofile: boolean;
 }
 
-const TierImageCard = ({ isMyprofile,image, refetchTiers }: TierImageBoxProps) => {
-  
+const TierImageCard = ({
+  isMyprofile,
+  image,
+  refetchTiers,
+}: TierImageBoxProps) => {
   const STYLES = {
     imgStyles: {
       filter: image.id ? "none" : "grayscale(95%) brightness(20%)",

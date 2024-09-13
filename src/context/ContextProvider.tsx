@@ -6,8 +6,7 @@ import {
   SetStateAction,
 } from "react";
 import axios from "axios";
-import { MemberProps } from "../utils/types";
-import { SessionProps, TierProps } from "../utils/types";
+import { MemberProps, SessionProps, TierProps } from "../utils/types";
 
 interface ContextProviderProps {
   children: ReactNode;

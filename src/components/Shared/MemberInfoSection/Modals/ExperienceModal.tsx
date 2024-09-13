@@ -42,14 +42,20 @@ const STYLES = {
 };
 
 const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
-  const { session, setSession } = useContext(Context)
-  const [selectedReasons, setSelectedReasons] = useState<ExperiencePromotionDataProps[]>([]);
+  const { session, setSession } = useContext(Context);
+  const [selectedReasons, setSelectedReasons] = useState<
+    ExperiencePromotionDataProps[]
+  >([]);
 
   const [isMissingReason, setIsMissingReason] = useState<boolean | undefined>();
 
-  const [submitData, setSubmitData] = useState<number[]>([]) // array of id's
+  const [submitData, setSubmitData] = useState<number[]>([]); // array of id's
 
-  const { data: experienceList, isLoading } = useQuery<ExperiencePromotionDataProps[], Error>({// fetching reasons list data
+  const { data: experienceList, isLoading } = useQuery<
+    ExperiencePromotionDataProps[],
+    Error
+  >({
+    // fetching reasons list data
     queryKey: ["data"],
     queryFn: () =>
       axios
@@ -57,27 +63,43 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
         .then((res) => res.data),
   });
 
-  const { mutate: sendRequest, error: requestError, isPending: isSendingRequest } = useMutation({// submitting a request for experience
+  const {
+    mutate: sendRequest,
+    error: requestError,
+    isPending: isSendingRequest,
+  } = useMutation({
+    // submitting a request for experience
     mutationFn: async (data: number[]): Promise<unknown> =>
-      axios.post(`/api/experience-request`, {reasons: data}),
+      axios.post(`/api/experience-request`, { reasons: data }),
     onError: () => {
       console.error(requestError);
     },
-    onSuccess: () => (setSession({...session, pending_requests: {...session.pending_requests, experience: true} }), onClose()),
+    onSuccess: () => (
+      setSession({
+        ...session,
+        pending_requests: { ...session.pending_requests, experience: true },
+      }),
+      onClose()
+    ),
   });
 
   useEffect(() => {
     isMissingReason && setTimeout(() => setIsMissingReason(undefined), 5000);
-    
-    selectedReasons.length > 0 && setSubmitData(selectedReasons.map(reason => reason.id))// getting the id's for the selected reasons before submiting the request
+
+    selectedReasons.length > 0 &&
+      setSubmitData(selectedReasons.map((reason) => reason.id)); // getting the id's for the selected reasons before submiting the request
   }, [isMissingReason, selectedReasons]);
 
-  const addRemoveReason = (item: ExperiencePromotionDataProps) => { // adding or removing a selected reason
-    const foundItem = selectedReasons.find(arrItem => item.id === arrItem.id)
+  const addRemoveReason = (item: ExperiencePromotionDataProps) => {
+    // adding or removing a selected reason
+    const foundItem = selectedReasons.find((arrItem) => item.id === arrItem.id);
 
-    foundItem ? setSelectedReasons(selectedReasons.filter(arrItem => arrItem.id !== item.id)):
-    setSelectedReasons([...selectedReasons, item])
-  }
+    foundItem
+      ? setSelectedReasons(
+          selectedReasons.filter((arrItem) => arrItem.id !== item.id)
+        )
+      : setSelectedReasons([...selectedReasons, item]);
+  };
 
   return (
     <Modal
@@ -105,14 +127,18 @@ const ExperienceModal = ({ isOpen, onClose }: ExperienceProps) => {
               {experienceList?.map(
                 (experienceItem: ExperiencePromotionDataProps) => (
                   <MenuItemOption
-                    sx={{...STYLES.menuItemStyles,
-                      backgroundColor: selectedReasons.includes(experienceItem) ? "main.armyGreenLight" : "none"
+                    sx={{
+                      ...STYLES.menuItemStyles,
+                      backgroundColor: selectedReasons.includes(experienceItem)
+                        ? "main.armyGreenLight"
+                        : "none",
                     }}
                     as="button"
                     key={experienceItem.id}
                     onClick={() => addRemoveReason(experienceItem)}
                   >
-                   {selectedReasons.includes(experienceItem) && <CheckIcon />} {experienceItem.name}
+                    {selectedReasons.includes(experienceItem) && <CheckIcon />}{" "}
+                    {experienceItem.name}
                   </MenuItemOption>
                 )
               )}

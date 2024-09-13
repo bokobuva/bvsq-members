@@ -1,4 +1,3 @@
-// import React from "react";
 import {
   Modal,
   ModalOverlay,
@@ -7,14 +6,13 @@ import {
   useDisclosure,
   Box,
   Image,
-  Text
+  Text,
 } from "@chakra-ui/react";
 import { TierImageProps } from "../../../../utils/types";
 
 const generateStyles = () => ({
   photoSlideContainer: {
     width: "100%",
-    // aspectRatio: '16/9',
     overflow: "hidden",
 
     display: "flex",
@@ -32,7 +30,6 @@ const generateStyles = () => ({
     maxWidth: "250px",
   },
   image: {
-    // height: '100%',
     position: "absolute",
     inset: "50%!important",
     top: "70%",
@@ -117,8 +114,8 @@ const PhotoSlide = (props: TierImageProps) => {
           sx={{
             backgroundColor: "rgba(45, 55, 72, 0.7)",
             position: "absolute",
-            bottom: 0 ,
-            left:0,
+            bottom: 0,
+            left: 0,
             right: 0,
             textAlign: "center",
             color: "white",
@@ -126,7 +123,6 @@ const PhotoSlide = (props: TierImageProps) => {
         >
           <Text>{props.title}</Text>
         </Box>
-        
       </Box>
       <Modal isOpen={isOpen} onClose={onClose}>
         <ModalOverlay />
