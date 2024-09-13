@@ -1,34 +1,91 @@
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import { useState } from "react";
 import "./App.css";
+import { ChakraProvider, extendTheme } from "@chakra-ui/react";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Navigate,
+} from "react-router-dom";
+import colors from "./theme/colors.js";
+import icons from "./theme/icons.js";
+import ProtectedPageLayout from "./components/ProtectedPageLayout/ProtectedPageLayout";
+import MyProfile from "./pages/MyProfile/MyProfile.js";
+import AccountSettings from "./pages/AccountSettings/AccountSettings.js";
+import MembersPage from "./pages/MembersPage/MembersPage.js";
+import MemberProfilePage from "./pages/MemberProfilePage/MemberProfilePage.js";
+import { ContextProvider } from "./context/ContextProvider.js";
+import LoginPage from "./pages/LoginPage/LoginPage.js";
+import ErrorPage from "./pages/ErrorPage/ErrorPage.js";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.js";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import TierPage from "./pages/TierPage/TierPage.js";
+import Ranks from "./pages/Ranks/Ranks.js";
+
+const theme = extendTheme({
+  colors,
+  icons,
+});
+
+const router = createBrowserRouter([
+  {
+    path: "/auth/",
+    element: <ProtectedRoute />,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        path: "my-profile",
+        element: <ProtectedPageLayout children={<MyProfile />} />,
+      },
+      {
+        path: "account-settings",
+        element: <ProtectedPageLayout children={<AccountSettings />} />,
+      },
+      {
+        path: "members",
+        element: <ProtectedPageLayout children={<MembersPage />} />,
+      },
+      {
+        path: "members/:id",
+        element: <ProtectedPageLayout children={<MemberProfilePage />} />,
+      },
+      {
+        path: "ranks",
+        element: <ProtectedPageLayout children={<Ranks />} />,
+      },
+      {
+        path: ":imageId",
+        element: <ProtectedPageLayout children={<TierPage />} isTierImage />,
+      },
+      {
+        path: "*",
+        element: <ErrorPage />,
+      },
+    ],
+  },
+  {
+    path: "/login",
+    element: <LoginPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/",
+    element: <Navigate to="/login" />,
+    errorElement: <ErrorPage />,
+  },
+]);
+
+const queryClient = new QueryClient();
 
 const App: React.FC = () => {
-  const [count, setCount] = useState<number>(0);
-
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <QueryClientProvider client={queryClient}>
+      <ContextProvider>
+        <ChakraProvider theme={theme}>
+          <RouterProvider router={router} />
+        </ChakraProvider>
+      </ContextProvider>
+      <ReactQueryDevtools />
+    </QueryClientProvider>
   );
 };
 
